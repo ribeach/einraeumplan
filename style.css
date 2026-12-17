@@ -52,7 +52,8 @@ main {
 }
 
 /* Sprungziele nicht unter der festen Navigation verstecken */
-[id] { scroll-margin-top: 64px; }
+:root { --nav-h: 57px; }
+[id] { scroll-margin-top: calc(var(--nav-h) + 11px); }
 
 /* Sichtbarer Tastatur-Fokus */
 a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
@@ -75,19 +76,23 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
   overflow-x: auto;
   white-space: nowrap;
   -webkit-overflow-scrolling: touch;
+  display: flex;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
 }
 .topnav ul {
   display: flex;
+  flex: 1 0 auto;
   gap: 4px;
   list-style: none;
   margin: 0 auto;
-  padding: 8px 10px;
+  padding: 6px 10px;
   max-width: 1100px;
 }
 .topnav a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;      /* Tap-Ziel */
+  min-height: 44px;      /* Tap-Ziel */
   padding: 6px 12px;
   border-radius: 999px;
   color: var(--ink);
@@ -101,6 +106,15 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
   color: #fff;
   border-color: var(--ink);
 }
+.topnav::-webkit-scrollbar { display: none; }
+/* Fade am rechten Rand, solange die Nav wischbar ist (Overlay, keine Maske) */
+.topnav::after {
+  content: ""; position: sticky; right: 0; flex: 0 0 28px; margin-left: -28px;
+  background: linear-gradient(to right, rgba(246,245,241,0), rgb(246,245,241) 85%);
+  pointer-events: none;
+}
+@media (max-width: 839px) { .topnav ul { padding-right: 30px; } }
+@media (min-width: 840px) { .topnav::after { display: none; } }
 
 h1 { font-size: 1.55rem; line-height: 1.2; margin: 14px 0 6px; }
 h2 { font-size: 1.25rem; margin: 28px 0 10px; }
@@ -116,7 +130,7 @@ p  { margin: 6px 0 10px; }
 .toc {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 10px 0 4px;
   padding: 0;
   list-style: none;
@@ -124,7 +138,9 @@ p  { margin: 6px 0 10px; }
 .toc a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;      /* Tap-Ziel */
+  justify-content: center;
+  min-height: 44px;      /* Tap-Ziel */
+  min-width: 44px;
   font-size: 14px;
   padding: 6px 12px;
   border-radius: 8px;
@@ -163,19 +179,13 @@ p  { margin: 6px 0 10px; }
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
-@media (min-width: 860px) {
-  .cab-section { grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); }
+@media (min-width: 1000px) {
+  .cab-section { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
 }
 
 /* Rasterzellen dürfen schmaler werden als ihr Inhalt (Tabellen, SVG),
    sonst sprengt eine breite Tabelle auf dem Handy die Seitenbreite. */
 .cab-section > *, .grid > *, main, .card, .callout { min-width: 0; }
-
-/* Handy: weniger Rand, damit Zeichnungen und Tabellen mehr Platz haben */
-@media (max-width: 600px) {
-  .card { padding: 12px 10px; }
-  figure.drawing { padding: 6px 4px; }
-}
 
 /* Kacheln auf der Übersicht */
 .tiles { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin: 10px 0; }
@@ -200,7 +210,8 @@ a.tile .ids { font-size: 12px; color: var(--muted); }
   vertical-align: middle;
   white-space: nowrap;
 }
-.badge.neu       { color: var(--neu);       background: var(--neu-bg); }
+td .badge { white-space: normal; line-height: 1.2; }
+.badge.neu      { color: var(--neu);       background: var(--neu-bg); }
 .badge.umgesetzt { color: var(--umgesetzt); background: var(--umgesetzt-bg); }
 .badge.vorhanden { color: #555;             background: var(--vorhanden-bg); }
 .badge.raus      { color: var(--raus);      background: var(--raus-bg); }
@@ -239,7 +250,7 @@ details > summary {
   color: var(--umgesetzt);
   font-size: 14px;
   font-weight: 600;
-  padding: 10px 0;       /* Tap-Ziel ca. 40 px */
+  padding: 12px 0;       /* Tap-Ziel ca. 44 px */
 }
 details[open] > summary { margin-bottom: 4px; }
 details.wie { font-size: 14px; }
@@ -300,6 +311,15 @@ tr.is-raus td         { color: var(--raus); }
 tr.is-offen td.nr     { color: var(--offen-text); }
 table.kompakt { font-size: 14px; }
 table.kompakt th, table.kompakt td { padding: 6px 5px; }
+.table-wrap { overflow-y: hidden; }
+.table-wrap td a { padding-block: 14px; }   /* Trefferfläche ca. 44 px (inline, Layout unverändert) */
+.h-zeile { font-size: 13px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 480px) {
+  .cab-section table th, .cab-section table td { padding: 6px 4px; }
+  .cab-section td.nr, .cab-section th.nr { width: 1.6em; }
+  .cab-section td.h { font-size: 13px; }
+  .cab-section tr:has(> td.h) > td:nth-child(3) { font-size: 14px; color: var(--muted); }
+}
 h3.sub { margin-top: 16px; }
 
 /* ---------- Zeichnungen (SVG) ---------- */
@@ -322,6 +342,36 @@ figure.drawing figcaption {
   color: var(--muted);
   margin-top: 6px;
 }
+/* Handy: Zeichnung randlos bis an den Kartenrand */
+@media (max-width: 600px) {
+  main { padding-left: 8px; padding-right: 8px; }
+  .card { padding: 12px 10px; }
+  figure.drawing { padding: 6px 4px; }
+  .card figure.drawing { margin-left: -10px; margin-right: -10px; border-left: 0; border-right: 0; border-radius: 0; }
+  .card figure.drawing figcaption, .card figure.drawing .wisch-hinweis { padding: 0 8px; }
+}
+/* iPad hochkant / Handy quer, einspaltig: Schrank-Zeichnungen nicht bildschirmfüllend */
+@media screen and (min-width: 601px) and (max-width: 999px) {
+  .cab-section > figure.drawing:not(.breit) svg { max-width: 440px; margin-inline: auto; }
+}
+/* Handy quer: Höhe nicht deckeln, Nav scrollt mit weg */
+@media (orientation: landscape) and (max-height: 500px) {
+  figure.drawing svg { max-height: none !important; }
+  .cab-section > figure.drawing:not(.breit) svg, .vn figure.drawing svg { max-width: 440px; margin-inline: auto; }
+  .topnav { position: static; }
+  [id] { scroll-margin-top: 8px; }
+}
+/* Wisch-Container für breite Zeichnungen. min-width der SVG setzt jede Seite selbst. */
+.plan-scroll, .flow-scroll, .scroll-x, div.wisch { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+/* Fade am Rand, nur dort, wo wirklich gewischt wird. Das Padding sorgt dafür, dass am Ende nichts verdeckt bleibt. */
+@media (max-width: 999px) { .plan-scroll { padding-right: 28px; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px); mask-image: linear-gradient(to left, transparent 0, #000 28px); } }
+@media (max-width: 759px) { div.wisch { padding-right: 28px; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px); mask-image: linear-gradient(to left, transparent 0, #000 28px); } }
+@media (max-width: 600px) {
+  .flow-scroll, .scroll-x { padding-right: 28px; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px); mask-image: linear-gradient(to left, transparent 0, #000 28px); }
+  .scroll-x.von-rechts { padding-right: 0; padding-left: 28px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px); mask-image: linear-gradient(to right, transparent 0, #000 28px); }
+}
+/* Hinweis ÜBER der Zeichnung; jede Seite blendet ihn ab ihrem Breakpoint aus */
+.wisch-hinweis { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
 
 /* SVG-Bausteine. Einheit im viewBox: 1 = 1 cm. */
 svg { font-family: var(--font); }
@@ -365,8 +415,10 @@ svg a:hover .korpus, svg a:focus .korpus { stroke: var(--umgesetzt); stroke-widt
   overflow-x: auto;
   padding: 4px 0 8px;
   -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
 }
-.photos a { flex: 0 0 auto; text-decoration: none; color: var(--muted); }
+.photos a { flex: 0 0 auto; text-decoration: none; color: var(--muted); scroll-snap-align: start; min-width: 44px; }
 .photos img {
   display: block;
   height: 150px;
@@ -376,13 +428,22 @@ svg a:hover .korpus, svg a:focus .korpus { stroke: var(--umgesetzt); stroke-widt
   background: #ddd;
 }
 .photos span { display: block; font-size: 12px; margin-top: 3px; text-align: center; }
+@media (min-width: 700px) { .photos img { height: 200px; } .photos span { font-size: 13px; } }
+/* Pfeil-Plakette, solange weitere Fotos folgen (Klassen setzt das Inline-Skript) */
+.photos.kann-wischen::after {
+  content: "›"; position: sticky; right: 0; align-self: center; flex: 0 0 32px; height: 32px;
+  margin-left: -40px; margin-bottom: 18px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(255,255,255,.92); border: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.25);
+  font-size: 22px; line-height: 1; color: var(--ink); pointer-events: none;
+}
+.photos.kann-wischen.am-ende::after { visibility: hidden; }
 
 /* ---------- Checklisten ---------- */
 
 ul.check { list-style: none; padding: 0; margin: 6px 0; }
-ul.check li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
-ul.check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 40px; }
-ul.check input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; flex: 0 0 auto; }
+ul.check li { padding: 0; border-bottom: 1px dashed var(--line); }
+ul.check label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; min-height: 44px; padding: 10px 0; }
+ul.check input[type="checkbox"] { width: 22px; height: 22px; margin: 1px 0 0; flex: 0 0 auto; }
 ul.check input:checked + span { color: var(--muted); text-decoration: line-through; }
 
 /* ---------- Kleinkram ---------- */
@@ -391,6 +452,8 @@ ul.check input:checked + span { color: var(--muted); text-decoration: line-throu
 .small { font-size: 13px; }
 .nowrap { white-space: nowrap; }
 .mass  { font-variant-numeric: tabular-nums; white-space: nowrap; }
+a.weiter { display: inline-flex; align-items: center; min-height: 44px; }
+button.reset { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 
 footer.page-foot {
   margin-top: 36px;
@@ -410,6 +473,10 @@ footer.page-foot {
   .photos { flex-wrap: wrap; overflow: visible; }
   .photos img { height: 90px; }
   a { color: inherit; }
+  .wisch-hinweis { display: none; }
+  .plan-scroll, .flow-scroll, .scroll-x, div.wisch { padding-left: 0; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+  .photos::after, .photos.kann-wischen::after { display: none; }
+  [id] { scroll-margin-top: 0; }
 }
 
 /* ---------- Nur öffentliche Fassung: Platzhalter für nicht veröffentlichte Fotos ---------- */

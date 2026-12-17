@@ -11,21 +11,26 @@
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
 <style>
-.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .scroll-x svg{min-width:540px}
 svg.wand{max-width:860px;margin:0 auto}
 svg.plan{max-width:700px;margin:0 auto}
 .von-rechts{direction:rtl}
 .von-rechts svg{direction:ltr}
-.scroll-hinweis{display:none}
-@media (max-width:600px){.scroll-hinweis{display:block}}
+@media (min-width:601px){.wisch-hinweis{display:none}}
 tr.erledigt td{color:var(--muted)}
 svg.wand .lbl{font-size:10px} svg.wand .lbl-klein{font-size:8.5px} svg.wand .lbl-fett{font-size:11px}
 svg.wand .massstab-text{font-size:8px} svg.wand .massstab{stroke-width:.8} svg.wand .nr-text{font-size:8.5px}
-svg.plan .lbl{font-size:12px} svg.plan .lbl-klein{font-size:10px} svg.plan .lbl-fett{font-size:13px} svg.plan .massstab{stroke-width:1.2}
+svg.plan .lbl{font-size:13.5px} svg.plan .lbl-klein{font-size:13px} svg.plan .lbl-fett{font-size:14px} svg.plan .massstab{stroke-width:1.2}
 svg.mittel .lbl{font-size:6px} svg.mittel .lbl-klein{font-size:5.3px} svg.mittel .massstab-text{font-size:4.6px} svg.mittel .nr-text{font-size:4.6px}
 svg.schuhe .lbl-fett{font-size:6.5px} svg.schuhe .lbl-klein{font-size:6px}
 svg.tisch .lbl{font-size:8px} svg.tisch .lbl-klein{font-size:7px} svg.tisch .lbl-fett{font-size:9px} svg.tisch .massstab{stroke-width:.7}
+@media (max-width:600px){
+svg.wand .lbl,svg.wand .lbl-klein{font-size:10.5px} svg.wand .massstab-text,svg.wand .nr-text{font-size:9.6px}
+svg.mittel .lbl{font-size:6.6px} svg.mittel .lbl-klein{font-size:5.9px} svg.mittel .massstab-text{font-size:5.6px} svg.mittel .nr-text{font-size:5.4px}
+svg.schuhe .lbl-fett{font-size:7.4px} svg.schuhe .lbl-klein{font-size:7.2px}
+svg.tisch .lbl{font-size:8.6px} svg.tisch .lbl-klein{font-size:8.2px} svg.tisch .lbl-fett{font-size:9.6px}
+#garderobe .h{display:none}
+}
 svg .tv{fill:#2b2f36;stroke:#111}
 svg .soundbar{fill:#23262b;stroke:#000;stroke-width:.6}
 svg .wand-fl{fill:#7a7770}
@@ -57,7 +62,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <p class="lesehilfe">So lesen: Nummer im Kreis = Zeile in der Tabelle daneben. Masse in cm, Höhen ab Boden. «ca.» = geschätzt, nicht gemessen. Orange = noch messen oder entscheiden. Fachbegriffe erklärt das <a href="index.html#glossar">Glossar</a>.</p>
 
 <div class="callout info">
-<p><strong>Neuer TV (83″):</strong> Das Ersatzgerät kommt noch und hat einen mittleren Standfuss. Bis dahin steht der alte TV mittig auf dem Sideboard über der Soundbar.</p>
+<p><strong>Neuer TV:</strong> Das Ersatzgerät kommt noch und hat einen mittleren Standfuss. Bis dahin steht der alte TV mittig auf dem Sideboard über der Soundbar.</p>
 </div>
 
 <div class="callout" id="zuerst">
@@ -84,15 +89,16 @@ svg .sofa-lehne{fill:#7f8f3b}
 <p class="small"><strong>Ablauf:</strong> Ersatz-TV aufstellen → erst dann den alten TV ins Schlafzimmer aufs <a href="schlafzimmer.html#kallax">KALLAX</a>.</p>
 
 <figure class="drawing">
+<p class="wisch-hinweis">↔ Zeichnung seitlich wischen</p>
 <div class="scroll-x">
-<svg class="wand" viewBox="-48 2 510 244" role="img" aria-labelledby="t-wand">
+<svg class="wand" viewBox="-54 0 516 246" role="img" aria-labelledby="t-wand">
 <title id="t-wand">TV-Wand von vorne, von links: Raumecke, Stehlampe, Saugroboter-Station, Sideboard mittig mit Soundbar und altem TV auf mittlerem Standfuss, Orangenbäumchen, Steckdosen, Tür zum Schlafzimmer. Masse ca.</title>
 <g aria-hidden="true"><line class="massstab" x1="-29" y1="215" x2="-20" y2="215"/><text class="massstab-text" x="-31" y="215" text-anchor="end" dominant-baseline="central">0</text><line class="massstab" x1="-25" y1="205" x2="-20" y2="205"/><line class="massstab" x1="-25" y1="195" x2="-20" y2="195"/><line class="massstab" x1="-25" y1="185" x2="-20" y2="185"/><line class="massstab" x1="-25" y1="175" x2="-20" y2="175"/><line class="massstab" x1="-29" y1="165" x2="-20" y2="165"/><text class="massstab-text" x="-31" y="165" text-anchor="end" dominant-baseline="central">50</text><line class="massstab" x1="-25" y1="155" x2="-20" y2="155"/><line class="massstab" x1="-25" y1="145" x2="-20" y2="145"/><line class="massstab" x1="-25" y1="135" x2="-20" y2="135"/><line class="massstab" x1="-25" y1="125" x2="-20" y2="125"/><line class="massstab" x1="-29" y1="115" x2="-20" y2="115"/><text class="massstab-text" x="-31" y="115" text-anchor="end" dominant-baseline="central">100</text><line class="massstab" x1="-25" y1="105" x2="-20" y2="105"/><line class="massstab" x1="-25" y1="95" x2="-20" y2="95"/><line class="massstab" x1="-25" y1="85" x2="-20" y2="85"/><line class="massstab" x1="-25" y1="75" x2="-20" y2="75"/><line class="massstab" x1="-29" y1="65" x2="-20" y2="65"/><text class="massstab-text" x="-31" y="65" text-anchor="end" dominant-baseline="central">150</text><line class="massstab" x1="-25" y1="55" x2="-20" y2="55"/><line class="massstab" x1="-25" y1="45" x2="-20" y2="45"/><line class="massstab" x1="-25" y1="35" x2="-20" y2="35"/><line class="massstab" x1="-25" y1="25" x2="-20" y2="25"/><line class="massstab" x1="-29" y1="15" x2="-20" y2="15"/><text class="massstab-text" x="-31" y="15" text-anchor="end" dominant-baseline="central">200</text><line class="massstab" x1="-25" y1="5" x2="-20" y2="5"/><line class="massstab" x1="-20" y1="215" x2="-20" y2="5"/></g>
 <rect x="-6" y="2" width="6" height="213" fill="#e7e5df"/>
 <line x1="0" y1="2" x2="0" y2="215" stroke="#9a968c" stroke-width=".8"/>
 <line x1="-6" y1="215" x2="455" y2="215" stroke="#6b6b6b" stroke-width="1.2"/>
 <line x1="177" y1="12" x2="177" y2="215" stroke="#9a968c" stroke-width=".6" stroke-dasharray="3 2.5"/>
-<text class="lbl-klein" x="181" y="7" dominant-baseline="central">Mitte</text>
+<text class="lbl-klein" x="173" y="7" text-anchor="end" dominant-baseline="central">Mitte</text>
 <ellipse cx="40" cy="213.5" rx="13" ry="1.8" fill="#333"/>
 <line x1="40" y1="213" x2="40" y2="58" stroke="#333" stroke-width="1.6"/>
 <line x1="40" y1="58" x2="46" y2="55" stroke="#333" stroke-width="1"/><rect x="45" y="50" width="6" height="9" rx="1.5" fill="#333"/>
@@ -138,7 +144,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <text class="lbl" x="293.5" y="239" text-anchor="middle">ca. 113</text>
 </svg>
 </div>
-<figcaption>Frontansicht der TV-Wand, 1 Einheit = 1 cm (IMG_0795, IMG_0796). Links die Raumecke, rechts die Tür. Alle Masse ca.: Wandlänge aus dem Grundriss, Sideboard ca. 120 breit und ca. 75 hoch, Soundbar ca. 110 breit, alter TV ca. 140 breit (Grösse offen), sein Fuss ca. 65 breit (IMG_0759). <span class="scroll-hinweis">Zeichnung seitlich wischen.</span></figcaption>
+<figcaption>Frontansicht der TV-Wand, 1 Einheit = 1 cm (IMG_0795, IMG_0796). Links die Raumecke, rechts die Tür. Alle Masse ca.: Wandlänge aus dem Grundriss, Sideboard ca. 120 breit und ca. 75 hoch, Soundbar ca. 110 breit, alter TV ca. 140 breit (Grösse offen), sein Fuss ca. 65 breit (IMG_0759).</figcaption>
 </figure>
 
 <div class="table-wrap"><table>
@@ -155,7 +161,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 
 <h3 id="ersatz-tv">Checkliste: wenn das Ersatzgerät kommt</h3>
 <div class="cab-section">
-<figure class="drawing"><svg class="mittel" viewBox="-16 -21 152 88" role="img" aria-labelledby="t-deck">
+<figure class="drawing"><svg class="mittel" viewBox="-16 -35 152 102" role="img" aria-labelledby="t-deck">
 <title id="t-deck">Draufsicht auf die Sideboard-Deckplatte ca. 120×40 mit Soundbar ca. 110 breit und dem offenen Platz für den mittleren Standfuss des Ersatz-TV</title>
 <rect x="-12" y="-6" width="144" height="6" fill="#e7e5df"/>
 <text class="lbl-klein" x="60" y="-10" text-anchor="middle">Wand</text>
@@ -168,12 +174,14 @@ svg .sofa-lehne{fill:#7f8f3b}
 <text class="lbl-klein" x="23.5" y="22" text-anchor="middle" dominant-baseline="central" style="fill:#ddd">Soundbar</text>
 <text class="lbl-klein" x="96.5" y="22" text-anchor="middle" dominant-baseline="central" style="fill:#ddd">ca. 110</text>
 <text class="lbl-klein" x="-10" y="-10" style="fill:#555">TV</text>
+<text class="lbl-klein" x="-10" y="-28" style="fill:#555">TV-Breite Ersatzgerät ca. 184,</text>
+<text class="lbl-klein" x="-10" y="-20" style="fill:#555">hier nicht massstäblich</text>
 <line class="massstab" x1="0" y1="46" x2="120" y2="46"/><line class="massstab" x1="0" y1="43.5" x2="0" y2="48.5"/><line class="massstab" x1="120" y1="43.5" x2="120" y2="48.5"/>
 <text class="lbl" x="60" y="55" text-anchor="middle">Sideboard ca. 120 × ca. 40</text>
 <text class="lbl-klein" x="60" y="63" text-anchor="middle">vorne: Raum / Sofa</text>
 </svg><figcaption>Draufsicht Deckplatte, 1 Einheit = 1 cm. Tiefen von Sideboard und Soundbar sind geschätzt. Orange: Standfuss des Ersatz-TV, Masse noch offen.</figcaption></figure>
 <div>
-<ul class="check">
+<ul class="check" data-key="wohnen-ersatz-tv-v1">
 <li><label><input type="checkbox"><span>Modellnummer auf Karton und Gerät ablesen und notieren.</span></label></li>
 <li><label><input type="checkbox"><span>Standfuss Breite×Tiefe (Anleitung oder messen) gegen die Deckplatte prüfen, inklusive Soundbar. Heute steht der TV über der Soundbar: Geht das beim Ersatzgerät auch?</span></label></li>
 <li><label><input type="checkbox"><span>Tragkraft von Soundbar und Deckplatte prüfen (TV mit Fuss wiegen bzw. Datenblatt).</span></label></li>
@@ -188,7 +196,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <tr><td>Soundbar</td><td class="mass">ca. 110 breit</td></tr>
 <tr><td><span class="badge offen">offen</span> Standfuss Ersatz-TV</td><td class="mass">? × ?</td></tr>
 </table></div>
-<p class="small"><strong>Reserve, nur falls der Standfuss des Ersatzgeräts nicht passt:</strong> Wandmontage (VESA im Datenblatt, Halterung nicht bei IKEA) oder ein breiteres Lowboard. Beides wurde nicht gekauft.</p>
+<p class="small"><strong>Reserve:</strong> Passt der Standfuss nicht auf die Deckplatte (Tiefe ca. 40) oder nicht über die Soundbar: Wandmontage (VESA im Datenblatt, Halterung nicht bei IKEA) oder ein tieferes Lowboard. Beides wurde nicht gekauft.</p>
 </div></div>
 
 <div class="callout" id="alter-tv"><p><strong>Alter TV: vor dem Umzug aufs KALLAX prüfen</strong></p><ul><li>Diagonale auf der Rückseite ablesen. Er wirkt auf IMG_0795/IMG_0796 grösser als ca. 55″ (ca. 122 cm breit).</li><li>Breite: höchstens so breit wie das KALLAX (ca. 147 cm).</li><li>Gewicht mit Fuss: höchstens ca. 25 kg (Tragkraft der KALLAX-Oberseite).</li><li>Fuss (ca. 65 cm breit, IMG_0759) muss ganz auf der 39 cm tiefen Platte stehen.</li></ul></div>
@@ -205,7 +213,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 </table>
 <p class="small">Rechts: Kabel beim TV-Tausch neu verlegen, mit Klett bündeln, Überlängen aufrollen. Auf IMG_0759 liegt die Steckdosenleiste rechts oben, die Box rechts unten.</p></div>
 </div>
-<div class="callout info"><p><strong>Kartons:</strong> Der TV-Karton im Büro (IMG_0804, siehe <a href="buero.html#tv-karton">Büro</a>) geht zurück. Den Karton des Ersatzgeräts nach dem Funktionstest entsorgen: Flach ist er ca. 200×120 cm, und dafür hat das Kellerabteil keinen Platz (<a href="keller.html#aus-wohnung">Keller</a>).</p></div>
+<div class="callout info"><p><strong>Kartons:</strong> Der TV-Karton im Büro (IMG_0804, siehe <a href="buero.html#tv-karton">Büro</a>) geht zurück. Den Karton des Ersatzgeräts nicht sofort entsorgen. Vorschlag: einige Wochen flach in der Wohnung aufbewahren, bis das Gerät fehlerfrei läuft, zum Beispiel im Büro am Platz des heutigen TV-Kartons. Erst dann entsorgen: Flach ist er ca. 200×120 cm, dafür hat das Kellerabteil keinen Platz (<a href="keller.html#aus-wohnung">Keller</a>).</p></div>
 <div class="photos"><a href="bilder/IMG_0795.jpg"><img src="bilder/klein/IMG_0795.jpg" alt="TV-Wand: Sideboard mittig mit Soundbar und altem TV, Sofa, Stehlampe" loading="lazy"><span>IMG_0795</span></a><a href="bilder/IMG_0796.jpg"><img src="bilder/klein/IMG_0796.jpg" alt="Sideboard mit Soundbar und altem TV, rechts Pflanze und Tür" loading="lazy"><span>IMG_0796</span></a><a href="bilder/IMG_0758.jpg"><img src="bilder/klein/IMG_0758.jpg" alt="Wohnzimmer mit altem TV auf dem Sideboard" loading="lazy"><span>IMG_0758</span></a><a href="bilder/IMG_0759.jpg"><img src="bilder/klein/IMG_0759.jpg" alt="Sideboard offen" loading="lazy"><span>IMG_0759</span></a><a href="bilder/IMG_0804.jpg"><img src="bilder/klein/IMG_0804.jpg" alt="Büro mit dem TV-Karton, der zurückgeht" loading="lazy"><span>IMG_0804</span></a><a href="bilder/IMG_0768.jpg"><img src="bilder/klein/IMG_0768.jpg" alt="Küche mit dem TV-Karton rechts" loading="lazy"><span>IMG_0768</span></a><a href="bilder/IMG_0786.jpg"><img src="bilder/klein/IMG_0786.jpg" alt="Büro mit dem TV-Karton vor dem Fenster" loading="lazy"><span>IMG_0786</span></a></div>
 </section>
 
@@ -213,6 +221,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <h2>Draufsicht Wohnbereich</h2>
 <p><strong>Kurzfazit:</strong> Sofa mit dem Rücken direkt am Esstisch, Liegeteil Richtung TV. Der TV steht mittig vor dem Sofa.</p>
 <figure class="drawing">
+<p class="wisch-hinweis">← Nach links wischen für Eingang und Küche</p>
 <div class="scroll-x von-rechts">
 <svg class="plan" viewBox="-22 -34 634 528" role="img" aria-labelledby="t-plan">
 <title id="t-plan">Draufsicht Wohnbereich, schematisch: oben die Wand mit Wohnungstür, Schuhregal und angelehntem Bild; Esstisch längs, Stühle auf der Küchenseite; L-Sofa mit Rücken am Tisch und Liegeteil Richtung TV; rechts die TV-Wand mit Stehlampe, Station, Sideboard, Pflanze und Tür zum Schlafzimmer.</title>
@@ -231,10 +240,10 @@ svg .sofa-lehne{fill:#7f8f3b}
 <text class="lbl" x="348" y="484" text-anchor="middle">Fenster Balkon</text>
 <text class="lbl-klein" x="8" y="118" dominant-baseline="central">Tür WC/WR</text>
 <text class="lbl-klein" x="579" y="386" text-anchor="end">Tür</text>
-<text class="lbl-klein" x="579" y="399" text-anchor="end">Schlafzimmer</text>
+<text class="lbl-klein" x="579" y="401" text-anchor="end">Schlafzimmer</text>
 <rect x="0" y="22" width="5" height="44" fill="#fff" stroke="#6b6b6b" stroke-width=".8"/>
-<text class="lbl-klein" x="9" y="38" dominant-baseline="central">Sicherungskasten</text>
-<text class="lbl-klein" x="9" y="51" dominant-baseline="central">frei lassen</text>
+<text class="lbl-klein" x="9" y="43" dominant-baseline="central">Sicherungskasten</text>
+<text class="lbl-klein" x="9" y="57" dominant-baseline="central">frei lassen</text>
 <rect class="inhalt" x="0" y="172" width="117" height="52"/>
 <text class="lbl" x="58" y="199" text-anchor="middle" dominant-baseline="central">Garderobe</text>
 <text class="lbl-klein" x="58" y="330" text-anchor="middle">Küche</text>
@@ -252,8 +261,8 @@ svg .sofa-lehne{fill:#7f8f3b}
 <polygon class="sofa" points="310,12 405,12 405,195 475,195 475,290 310,290"/>
 <rect class="sofa-lehne" x="310" y="12" width="18" height="278"/>
 <text class="lbl-fett" x="366" y="104" text-anchor="middle">Sofa</text>
-<text class="lbl-klein" x="366" y="120" text-anchor="middle">L-Form,</text>
-<text class="lbl-klein" x="366" y="134" text-anchor="middle">ca. 280×170</text>
+<text class="lbl-klein" x="368" y="120" text-anchor="middle">L-Form,</text>
+<text class="lbl-klein" x="368" y="134" text-anchor="middle">ca. 280×170</text>
 <text class="lbl-klein" x="440" y="246" text-anchor="middle">Liegeteil</text>
 <circle cx="450" cy="55" r="20" fill="#d9b98c" stroke="#333" stroke-width=".8"/>
 <text class="lbl-klein" x="450" y="55" text-anchor="middle" dominant-baseline="central">Tisch</text>
@@ -275,7 +284,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <text class="lbl-klein" x="60" y="471" text-anchor="middle">1 m</text>
 </svg>
 </div>
-<figcaption>Draufsicht, schematisch, 1 Einheit = 1 cm, oben die Wand mit der Wohnungstür (wie im Grundriss auf der <a href="index.html">Übersicht</a>). Lage und Grösse von Sofa (ca. 280×170), Tisch und Beistelltischen (⌀ ca. 40) aus IMG_0795, IMG_0796, IMG_0760, IMG_0800 und IMG_0802 geschätzt. Gestrichelt: Blickachse Sofa → TV. <span class="scroll-hinweis">Nach links wischen für Eingang und Küche.</span></figcaption>
+<figcaption>Draufsicht, schematisch, 1 Einheit = 1 cm, oben die Wand mit der Wohnungstür (wie im Grundriss auf der <a href="index.html">Übersicht</a>). Lage und Grösse von Sofa (ca. 280×170), Tisch und Beistelltischen (⌀ ca. 40) aus IMG_0795, IMG_0796, IMG_0760, IMG_0800 und IMG_0802 geschätzt. Gestrichelt: Blickachse Sofa → TV.</figcaption>
 </figure>
 <div class="photos"><a href="bilder/IMG_0795.jpg"><img src="bilder/klein/IMG_0795.jpg" alt="Sofa mit Rücken zum Esstisch, TV-Wand" loading="lazy"><span>IMG_0795</span></a><a href="bilder/IMG_0796.jpg"><img src="bilder/klein/IMG_0796.jpg" alt="Liegeteil des Sofas Richtung TV, Beistelltisch, Stehlampe" loading="lazy"><span>IMG_0796</span></a><a href="bilder/IMG_0800.jpg"><img src="bilder/klein/IMG_0800.jpg" alt="Küche, Wandscheibe, Wohnungstür und Esstisch" loading="lazy"><span>IMG_0800</span></a></div>
 </section>
@@ -284,7 +293,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <h2>Garderobe (Eingang)</h2>
 <p><strong>Kurzfazit:</strong> Offene Einbaugarderobe: oben Rucksäcke, an der Stange höchstens 6 Jacken, unten höchstens 8 Paar Schuhe (im Sommer inkl. Wanderschuhe). Das Schuhregal an der Wohnungstür schrumpft auf 2–3 Paar. Den <strong>geschlossenen Schrankteil rechts oben (Einbaufront)</strong> beim Einräumen öffnen und prüfen (<a href="index.html#schritt-8">Schritt 8</a> im Ablauf).</p>
 <div class="cab-section">
-<figure class="drawing"><svg class="mittel" viewBox="-24 -9 162 226" role="img" aria-label="Frontansicht Einbaugarderobe, Höhen ca."><g aria-hidden="true"><line class="massstab" x1="-8.5" y1="210" x2="-5" y2="210"/><text class="massstab-text" x="-8.5" y="210" text-anchor="end" dominant-baseline="central">0</text><line class="massstab" x1="-7" y1="200" x2="-5" y2="200"/><line class="massstab" x1="-7" y1="190" x2="-5" y2="190"/><line class="massstab" x1="-7" y1="180" x2="-5" y2="180"/><line class="massstab" x1="-7" y1="170" x2="-5" y2="170"/><line class="massstab" x1="-8.5" y1="160" x2="-5" y2="160"/><text class="massstab-text" x="-8.5" y="160" text-anchor="end" dominant-baseline="central">50</text><line class="massstab" x1="-7" y1="150" x2="-5" y2="150"/><line class="massstab" x1="-7" y1="140" x2="-5" y2="140"/><line class="massstab" x1="-7" y1="130" x2="-5" y2="130"/><line class="massstab" x1="-7" y1="120" x2="-5" y2="120"/><line class="massstab" x1="-8.5" y1="110" x2="-5" y2="110"/><text class="massstab-text" x="-8.5" y="110" text-anchor="end" dominant-baseline="central">100</text><line class="massstab" x1="-7" y1="100" x2="-5" y2="100"/><line class="massstab" x1="-7" y1="90" x2="-5" y2="90"/><line class="massstab" x1="-7" y1="80" x2="-5" y2="80"/><line class="massstab" x1="-7" y1="70" x2="-5" y2="70"/><line class="massstab" x1="-8.5" y1="60" x2="-5" y2="60"/><text class="massstab-text" x="-8.5" y="60" text-anchor="end" dominant-baseline="central">150</text><line class="massstab" x1="-7" y1="50" x2="-5" y2="50"/><line class="massstab" x1="-7" y1="40" x2="-5" y2="40"/><line class="massstab" x1="-7" y1="30" x2="-5" y2="30"/><line class="massstab" x1="-7" y1="20" x2="-5" y2="20"/><line class="massstab" x1="-8.5" y1="10" x2="-5" y2="10"/><text class="massstab-text" x="-8.5" y="10" text-anchor="end" dominant-baseline="central">200</text><line class="massstab" x1="-5" y1="210" x2="-5" y2="10"/></g><rect class="korpus" x="0" y="5" width="70" height="205"/><rect class="seite" x="0" y="52" width="70" height="3"/><rect class="inhalt" x="6" y="34" width="26" height="18" rx="1.5"/><rect class="inhalt" x="36" y="26" width="28" height="26" rx="2"/><line class="stange" x1="3" y1="62" x2="67" y2="62"/><rect class="inhalt" x="8.0" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="18.5" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="29.0" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="39.5" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="50.0" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="60.5" y="65" width="8" height="75" rx="2"/><rect class="seite" x="0" y="162" width="70" height="3"/><rect class="inhalt" x="6" y="145" width="26" height="17" rx="1.5"/><ellipse class="inhalt" cx="56" cy="160" rx="6" ry="2"/><rect class="schublade" x="2" y="168" width="66" height="40" rx="1"/><rect class="inhalt" x="8" y="192" width="11" height="6"/><rect class="inhalt" x="8" y="200" width="11" height="6"/><rect class="inhalt" x="22" y="192" width="11" height="6"/><rect class="inhalt" x="22" y="200" width="11" height="6"/><rect class="inhalt" x="36" y="192" width="11" height="6"/><rect class="inhalt" x="36" y="200" width="11" height="6"/><rect class="inhalt" x="50" y="192" width="11" height="6"/><rect class="inhalt" x="50" y="200" width="11" height="6"/><circle class="nr-kreis" cx="78" cy="36" r="3.6"/><text class="nr-text" x="78" y="36">1</text><text class="lbl" x="84" y="36" dominant-baseline="central">Hutfach</text><text class="lbl-klein" x="84" y="43" dominant-baseline="central">Rucksäcke, Box</text><circle class="nr-kreis" cx="78" cy="96" r="3.6"/><text class="nr-text" x="78" y="96">2</text><text class="lbl" x="84" y="96" dominant-baseline="central">Stange</text><text class="lbl-klein" x="84" y="103" dominant-baseline="central">max. 6 Jacken</text><circle class="nr-kreis" cx="78" cy="138" r="3.6"/><text class="nr-text" x="78" y="138">3</text><text class="lbl" x="84" y="138" dominant-baseline="central">Bank links</text><text class="lbl-klein" x="84" y="145" dominant-baseline="central">Mützen-Box</text><circle class="nr-kreis" cx="78" cy="156" r="3.6"/><text class="nr-text" x="78" y="156">4</text><text class="lbl" x="84" y="156" dominant-baseline="central">Bank rechts</text><text class="lbl-klein" x="84" y="163" dominant-baseline="central">Schale</text><circle class="nr-kreis" cx="78" cy="186" r="3.6"/><text class="nr-text" x="78" y="186">5</text><text class="lbl" x="84" y="186" dominant-baseline="central">Schuhschublade</text><text class="lbl-klein" x="84" y="193" dominant-baseline="central">max. 8 Paar</text><text class="lbl-klein" x="84" y="200" dominant-baseline="central">im Sommer inkl.</text><text class="lbl-klein" x="84" y="207" dominant-baseline="central">Wanderschuhe</text><line x1="70" y1="153.5" x2="74" y2="155.5" stroke="#999" stroke-width=".4"/><text class="lbl-klein" x="35" y="-3" text-anchor="middle">Höhen ca., nicht gemessen</text></svg><figcaption>Offene Nische (IMG_0761), Frontansicht, 1 Einheit = 1 cm. Höhen und Breite nur aus dem Foto geschätzt (ca.), nicht gemessen. Einbaufront siehe Tabelle «Daneben».</figcaption></figure>
+<figure class="drawing"><svg class="mittel" viewBox="-24 -9 168 226" role="img" aria-label="Frontansicht Einbaugarderobe, Höhen ca."><g aria-hidden="true"><line class="massstab" x1="-8.5" y1="210" x2="-5" y2="210"/><text class="massstab-text" x="-8.5" y="210" text-anchor="end" dominant-baseline="central">0</text><line class="massstab" x1="-7" y1="200" x2="-5" y2="200"/><line class="massstab" x1="-7" y1="190" x2="-5" y2="190"/><line class="massstab" x1="-7" y1="180" x2="-5" y2="180"/><line class="massstab" x1="-7" y1="170" x2="-5" y2="170"/><line class="massstab" x1="-8.5" y1="160" x2="-5" y2="160"/><text class="massstab-text" x="-8.5" y="160" text-anchor="end" dominant-baseline="central">50</text><line class="massstab" x1="-7" y1="150" x2="-5" y2="150"/><line class="massstab" x1="-7" y1="140" x2="-5" y2="140"/><line class="massstab" x1="-7" y1="130" x2="-5" y2="130"/><line class="massstab" x1="-7" y1="120" x2="-5" y2="120"/><line class="massstab" x1="-8.5" y1="110" x2="-5" y2="110"/><text class="massstab-text" x="-8.5" y="110" text-anchor="end" dominant-baseline="central">100</text><line class="massstab" x1="-7" y1="100" x2="-5" y2="100"/><line class="massstab" x1="-7" y1="90" x2="-5" y2="90"/><line class="massstab" x1="-7" y1="80" x2="-5" y2="80"/><line class="massstab" x1="-7" y1="70" x2="-5" y2="70"/><line class="massstab" x1="-8.5" y1="60" x2="-5" y2="60"/><text class="massstab-text" x="-8.5" y="60" text-anchor="end" dominant-baseline="central">150</text><line class="massstab" x1="-7" y1="50" x2="-5" y2="50"/><line class="massstab" x1="-7" y1="40" x2="-5" y2="40"/><line class="massstab" x1="-7" y1="30" x2="-5" y2="30"/><line class="massstab" x1="-7" y1="20" x2="-5" y2="20"/><line class="massstab" x1="-8.5" y1="10" x2="-5" y2="10"/><text class="massstab-text" x="-8.5" y="10" text-anchor="end" dominant-baseline="central">200</text><line class="massstab" x1="-5" y1="210" x2="-5" y2="10"/></g><rect class="korpus" x="0" y="5" width="70" height="205"/><rect class="seite" x="0" y="52" width="70" height="3"/><rect class="inhalt" x="6" y="34" width="26" height="18" rx="1.5"/><rect class="inhalt" x="36" y="26" width="28" height="26" rx="2"/><line class="stange" x1="3" y1="62" x2="67" y2="62"/><rect class="inhalt" x="8.0" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="18.5" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="29.0" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="39.5" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="50.0" y="65" width="8" height="75" rx="2"/><rect class="inhalt" x="60.5" y="65" width="8" height="75" rx="2"/><rect class="seite" x="0" y="162" width="70" height="3"/><rect class="inhalt" x="6" y="145" width="26" height="17" rx="1.5"/><ellipse class="inhalt" cx="56" cy="160" rx="6" ry="2"/><rect class="schublade" x="2" y="168" width="66" height="40" rx="1"/><rect class="inhalt" x="8" y="192" width="11" height="6"/><rect class="inhalt" x="8" y="200" width="11" height="6"/><rect class="inhalt" x="22" y="192" width="11" height="6"/><rect class="inhalt" x="22" y="200" width="11" height="6"/><rect class="inhalt" x="36" y="192" width="11" height="6"/><rect class="inhalt" x="36" y="200" width="11" height="6"/><rect class="inhalt" x="50" y="192" width="11" height="6"/><rect class="inhalt" x="50" y="200" width="11" height="6"/><circle class="nr-kreis" cx="78" cy="36" r="3.6"/><text class="nr-text" x="78" y="36">1</text><text class="lbl" x="84" y="36" dominant-baseline="central">Hutfach</text><text class="lbl-klein" x="84" y="43" dominant-baseline="central">Rucksäcke, Box</text><circle class="nr-kreis" cx="78" cy="96" r="3.6"/><text class="nr-text" x="78" y="96">2</text><text class="lbl" x="84" y="96" dominant-baseline="central">Stange</text><text class="lbl-klein" x="84" y="103" dominant-baseline="central">max. 6 Jacken</text><circle class="nr-kreis" cx="78" cy="138" r="3.6"/><text class="nr-text" x="78" y="138">3</text><text class="lbl" x="84" y="138" dominant-baseline="central">Bank links</text><text class="lbl-klein" x="84" y="145" dominant-baseline="central">Mützen-Box</text><circle class="nr-kreis" cx="78" cy="156" r="3.6"/><text class="nr-text" x="78" y="156">4</text><text class="lbl" x="84" y="156" dominant-baseline="central">Bank rechts</text><text class="lbl-klein" x="84" y="163" dominant-baseline="central">Schale</text><circle class="nr-kreis" cx="78" cy="186" r="3.6"/><text class="nr-text" x="78" y="186">5</text><text class="lbl" x="84" y="186" dominant-baseline="central">Schuhschublade</text><text class="lbl-klein" x="84" y="193" dominant-baseline="central">max. 8 Paar</text><text class="lbl-klein" x="84" y="200" dominant-baseline="central">im Sommer inkl.</text><text class="lbl-klein" x="84" y="207" dominant-baseline="central">Wanderschuhe</text><line x1="70" y1="153.5" x2="74" y2="155.5" stroke="#999" stroke-width=".4"/><text class="lbl-klein" x="35" y="-3" text-anchor="middle">Höhen ca., nicht gemessen</text></svg><figcaption>Offene Nische (IMG_0761), Frontansicht, 1 Einheit = 1 cm. Höhen und Breite nur aus dem Foto geschätzt (ca.), nicht gemessen. Einbaufront siehe Tabelle «Daneben».</figcaption></figure>
 <div>
 <div class="table-wrap"><table>
 <tr><th class="nr">Nr</th><th class="h">Lage</th><th>Teil</th><th>Inhalt</th></tr>
@@ -336,8 +345,8 @@ svg .sofa-lehne{fill:#7f8f3b}
 <tr><th>Was</th><th>Wohin</th></tr>
 <tr class="is-raus"><td>MAXI-Tüte</td><td>weg</td></tr>
 <tr class="is-raus"><td>Sportschuhe ohne Box</td><td><a href="schlafzimmer.html#weisser-pax">weisser PAX</a> im Schlafzimmer (auf dem Schrankboden)</td></tr>
-<tr class="is-raus"><td>Jacken ausser Saison</td><td>Einbaufront. Ist sie voll: gefaltet in die Saison-Tasche auf dem <a href="schlafzimmer.html#korpus-b"><abbr title="Oberstes Fach eines Kleiderschranks">Hutboden</abbr> von Korpus B</a> (Vorschlag) oder in den <a href="keller.html#aus-wohnung">Keller</a></td></tr>
-<tr class="is-raus"><td>Überzählige Schuhe</td><td>zuerst Einbaufront, dann <a href="keller.html#aus-wohnung">Keller</a></td></tr>
+<tr class="is-raus"><td>Jacken ausser Saison</td><td>Einbaufront. Ist sie voll: gefaltet in die Saison-Tasche auf dem <a href="schlafzimmer.html#korpus-b"><abbr title="Oberstes Fach eines Kleiderschranks">Hutboden</abbr> von Korpus B</a> (Vorschlag) oder in den <a href="keller.html#aus-wohnung">Keller</a> (Box «Saison»)</td></tr>
+<tr class="is-raus"><td>Überzählige Schuhe</td><td>zuerst Einbaufront, dann <a href="keller.html#aus-wohnung">Keller</a>. In den Keller nur Schuhe ohne Leder, Lederschuhe bleiben in der Einbaufront.</td></tr>
 </table></div>
 <div class="photos"><a href="bilder/IMG_0761.jpg"><img src="bilder/klein/IMG_0761.jpg" alt="Einbaugarderobe offen" loading="lazy"><span>IMG_0761</span></a><a href="bilder/IMG_0803.jpg"><img src="bilder/klein/IMG_0803.jpg" alt="Garderobe, Tür zum WC/Wirtschaftsraum, Sicherungskasten" loading="lazy"><span>IMG_0803</span></a><a href="bilder/IMG_0802.jpg"><img src="bilder/klein/IMG_0802.jpg" alt="Wohnungstür, Schuhregal mit ca. 10 Paar und angelehntes Bild" loading="lazy"><span>IMG_0802</span></a><a href="bilder/IMG_0760.jpg"><img src="bilder/klein/IMG_0760.jpg" alt="Eingang mit Sicherungskasten, Esstisch und Schuhregal" loading="lazy"><span>IMG_0760</span></a></div>
 </section>
@@ -353,7 +362,7 @@ svg .sofa-lehne{fill:#7f8f3b}
 <rect class="stuhl" x="-48" y="20" width="40" height="40" rx="6"/>
 <rect class="stuhl" x="-48" y="90" width="40" height="40" rx="6"/>
 <text class="lbl-klein" x="-28" y="146" text-anchor="middle">Stühle</text>
-<text class="lbl-klein" x="-28" y="156" text-anchor="middle">(Küchenseite)</text>
+<text class="lbl-klein" x="-30" y="156" text-anchor="middle">(Küchenseite)</text>
 <path class="holz" d="M0 0H100C103 40 97 80 101 110C104 150 97 190 100 220H0C-3 180 3 140 -1 110C-4 70 3 35 0 0Z"/>
 <circle cx="30" cy="40" r="18" fill="#efe3cc" stroke="#b9a37a" stroke-width=".8"/>
 <circle cx="30" cy="110" r="18" fill="#efe3cc" stroke="#b9a37a" stroke-width=".8"/>
@@ -385,14 +394,34 @@ svg .sofa-lehne{fill:#7f8f3b}
 
 <section class="card" id="balkon">
 <h2>Balkon</h2>
-<p><strong>Kurzfazit:</strong> Den Karton auf dem Balkon entsorgen. Die Leiter bleibt vorerst in der Wohnung.</p>
+<p><strong>Kurzfazit:</strong> Den Karton auf dem Balkon entsorgen. Die grosse Leiter bleibt zusammengeklappt auf dem Balkon (IMG_0792), bis ein Tritt in der Wohnung ist; erst dann kommt sie in den <a href="keller.html#aus-wohnung">Keller</a>.</p>
 <ul>
-<li>Sie wird für die oberen Böden der <abbr title="IKEA-Kleiderschranksystem, hier 236 cm hoch">PAX</abbr>-Schränke (bis 236 cm) und fürs Bilderaufhängen gebraucht.</li>
-<li>Sie bleibt mindestens bis nach <a href="index.html#schritt-9">Schritt 9</a> (Bilder aufhängen). In den <a href="keller.html#aus-wohnung">Keller</a> kommt sie nur, wenn es in der Wohnung einen Tritt gibt.</li>
+<li>Sie wird für die oberen Böden der <abbr title="IKEA-Kleiderschranksystem, hier 236 cm hoch">PAX</abbr>-Schränke (bis 236 cm) und fürs Bilderaufhängen gebraucht, mindestens bis nach <a href="index.html#schritt-9">Schritt 9</a> (Bilder aufhängen).</li>
+<li><span class="badge offen">offen</span> Im Keller steht eine kleine Trittleiter (IMG_0807): hochholen oder Tritt kaufen.</li>
 </ul>
 <div class="photos"><a href="bilder/IMG_0792.jpg"><img src="bilder/klein/IMG_0792.jpg" alt="Balkon mit Karton auf dem Sofa und angelehnter Leiter" loading="lazy"><span>IMG_0792</span></a></div>
 </section>
 <footer class="page-foot">Stand Dezember 2026 · Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>
 </main>
+<script>
+(function(){
+  var n=document.querySelector('.topnav'),c=n&&n.querySelector('[aria-current="page"]');
+  if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;
+  document.querySelectorAll('ul.check[data-key]').forEach(function(ul){
+    var K=ul.getAttribute('data-key'),st={};
+    try{st=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+    ul.querySelectorAll('input[type=checkbox]').forEach(function(b,i){
+      b.checked=!!st[i];
+      b.addEventListener('change',function(){st[i]=b.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}});
+    });
+  });
+  document.querySelectorAll('.photos').forEach(function(p){
+    function u(){p.classList.toggle('kann-wischen',p.scrollWidth>p.clientWidth+1);p.classList.toggle('am-ende',p.scrollLeft+p.clientWidth>=p.scrollWidth-2);}
+    u();p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+    p.querySelectorAll('img').forEach(function(i){i.addEventListener('load',u);});
+  });
+  addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;});});
+})();
+</script>
 </body>
 </html>

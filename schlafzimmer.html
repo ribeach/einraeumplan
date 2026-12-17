@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="style.css">
 <style>
  svg .lbl { font-size: 4.7px; }
- svg .lbl-klein { font-size: 3.8px; }
+ svg .lbl-klein { font-size: 4.45px; }
+ svg .massstab-text { font-size: 4.2px; }
  svg .lbl-warn { fill: #c62828; }
  svg .lbl-offen { fill: var(--offen-text); font-weight: 600; }
  svg .lbl-hell { font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 1.4px; stroke-linejoin: round; }
@@ -35,6 +36,10 @@
  svg.wand .massstab-text { font-size: 6px; }
  svg.kx .massstab-text { font-size: 4.6px; }
  svg.kx .nr-text { font-size: 4.6px; }
+ #korpus-d svg .lbl { font-size: 5.3px; }
+ #korpus-d svg .nr-text { font-size: 5.4px; }
+ svg.wand.zu .bst, svg.wand.zu .massstab, svg.wand.zu .massstab-text { display: none; }
+ svg.wand.zu .kurz { font-size: 9.5px; }
  svg .zelle { fill: #fff; stroke: #c9c5bb; stroke-width: 0.5; }
  svg .bambus { fill: #e3c79f; stroke: #a77d4a; stroke-width: 0.6; }
  svg .seegras { fill: #e9dcbc; stroke: #a8915f; stroke-width: 0.6; }
@@ -50,17 +55,22 @@
                paint-order: stroke; stroke: #fff; stroke-width: 1.4px; stroke-linejoin: round; }
  svg .kx-offen { fill: var(--offen-text); }
  svg .kx-grenze { font-size: 4.6px; font-weight: 700; fill: var(--offen-text); }
- svg .kx-klein { font-size: 4px; fill: var(--muted); }
+ svg .kx-klein { font-size: 4.6px; fill: var(--muted); }
  svg .grenze { stroke: var(--offen); stroke-width: 0.6; stroke-dasharray: 2 1.5; }
  svg .inhalt.vorschlag { stroke: var(--offen); stroke-width: 0.6; stroke-dasharray: 1.6 1; }
  .swatch.sz { color: #c62828; background: rgba(198, 40, 40, 0.12); }
  .swatch.augen { color: #c9b458; background: #fff6c9; }
  .vn { display: grid; gap: 10px; }
- @media (min-width: 600px) and (max-width: 859px) { .vn { grid-template-columns: 1fr 1fr; } }
- @media (min-width: 860px) {
+ @media (min-width: 600px) and (max-width: 999px) { .vn { grid-template-columns: 1fr 1fr; } }
+ @media (min-width: 1000px) {
   .cab-section.vn-sec { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .vn-sec .vn { grid-template-columns: 1fr 1fr; }
  }
+ @media (max-width: 1099px) { #pax-wand .grid-2 { grid-template-columns: minmax(0, 1fr); } #pax-wand .grid-2 > figure:first-child svg { max-width: 460px; margin: 0 auto; } }
+ @media (min-width: 1100px) { #pax-wand .grid-2 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+ @media (min-width: 700px) and (max-width: 999px) { #korpus-c .cab-section, #korpus-d .cab-section { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); } }
+ @media screen and (min-width: 601px) and (max-width: 999px) { #kallax .cab-section > figure.drawing svg { max-width: 560px; } }
+ @media (max-width: 599px) { svg.raum .rf-s { font-size: 14px; } svg.raum .rf-m { font-size: 13.5px; } }
  .offen-liste { margin: 6px 0; padding-left: 1.15em; }
  .offen-liste li { margin: 5px 0; }
  #kallax td.h { white-space: normal; }
@@ -73,19 +83,18 @@
  svg.raum a:hover .korpus { stroke: var(--umgesetzt); stroke-width: 2; }
  .raum-wrap { max-width: 520px; margin: 0 auto; }
  .swatch.dose { color: var(--umgesetzt); background: var(--umgesetzt); width: 6px; }
- .wisch { overflow-x: auto; -webkit-overflow-scrolling: touch; }
- @media (max-width: 759px) { .wisch svg { min-width: 560px; } }
+ @media (max-width: 759px) { div.wisch svg { min-width: 560px; } div.wisch svg.kx { min-width: 440px; } }
+ @media (min-width: 760px) { .wisch-hinweis { display: none; } }
  /* Lesbarkeit, Bedienung, Druck */
  svg a:focus-visible { outline: none; }
  details.heute { margin: 0; }
- details.heute > summary { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; }
+ details.heute > summary { border: 1px dashed var(--line); border-radius: 8px; padding: 12px; }
  @media (min-width: 600px) { .js details.heute > summary { display: none; } }
  .teile td:nth-child(2) { white-space: nowrap; }
  figure.drawing figcaption { color: #4f555d; }
  @media print {
   .wisch { overflow: visible; }
   .wisch svg { min-width: 0; }
-  details > :not(summary) { display: block; }
  }
 </style>
 </head>
@@ -115,9 +124,9 @@
  <li><span class="verb">Messen:</span> <abbr title="Höhe der Türgelenke innen; dort lässt sich kein Korb ausziehen">Scharnierhöhen</abbr> an A und B. Kein Korb und kein Boden auf Scharnierhöhe. → <a href="#korpus-a">A</a>, <a href="#korpus-b">B</a></li>
  <li><span class="verb">Prüfen:</span> Tür A ganz öffnen. Gibt sie neben der Badtür-Zarge die volle Breite frei? Sonst lassen sich die Körbe nicht ausziehen. → <a href="#korpus-a">A</a></li>
  <li><span class="verb">Messen:</span> Innenhöhe der Schubladen in D – mind. 13 cm, sonst keine <abbr title="IKEA-Stoffboxen für Schubladen">SKUBB</abbr>-Boxen. → <a href="#korpus-d">D</a></li>
- <li><span class="verb">Zählen:</span> Körbe im weissen PAX (gebraucht: 4, davon 3 für A und 1 für B) und Böden in D. → <a href="#weisser-pax">weisser PAX</a>, <a href="#korpus-d">D</a></li>
+ <li><span class="verb">Nachzählen:</span> Der weisse PAX gibt 4 Körbe ab (3 für A, 1 für B). Ist unten noch ein 5. Korb? Dazu die Böden in D zählen. → <a href="#weisser-pax">weisser PAX</a>, <a href="#korpus-d">D</a></li>
  <li><span class="verb">Messen:</span> KALLAX-Höhe (≤ ca. 115 cm → TV obendrauf), alten TV wiegen (max. ca. 25 kg). → <a href="#kallax">KALLAX</a></li>
- <li><span class="verb">Entscheiden:</span> Neuer Platz für Handtücher und Decken (heute auf dem <abbr title="oberster Boden im Schrank, über der Kleiderstange">Hutboden</abbr> B). → <a href="#korpus-b">B</a></li>
+ <li><span class="verb">Entscheiden:</span> Neuer Platz für den Handtuch-Vorrat, heute auf dem <abbr title="oberster Boden im Schrank, über der Kleiderstange">Hutboden</abbr> B (Vorschlag: neuer Boden oder Korb in B; die Ersatzdecke kommt in die Tasche auf dem Hutboden D). → <a href="#korpus-b">B</a></li>
 </ul>
 </div>
 
@@ -254,21 +263,21 @@
 <tr class="is-neu"><td>SKUBB Box 6er-Set (004.285.49) <span class="badge neu">gekauft</span></td><td>2 von 4</td><td>Socken- und Unterwäscheschublade in <a href="#korpus-d">D</a> (die 2 anderen Sets: <a href="buero.html#malm">MALM im Büro</a>)</td></tr>
 </tbody></table></div>
 <h3>Reihenfolge</h3>
-<ul class="check">
+<ul class="check" data-key="schlafzimmer-reihenfolge-v1">
  <li><label><input type="checkbox"><span>Korpus A leeren. Scharniere messen, Tür ganz öffnen. Die Stange bleibt.</span></label></li>
  <li><label><input type="checkbox"><span>3 Körbe samt Schienen aus dem weissen PAX ausbauen und in A einbauen.</span></label></li>
  <li><label><input type="checkbox"><span>In A 1 neuen Boden 50×58 einbauen.</span></label></li>
- <li><label><input type="checkbox"><span>Den 4. Korb samt Schienen aus dem weissen PAX in B einbauen, dazu 1 neuen Boden 50×58.</span></label></li>
+ <li><label><input type="checkbox"><span>Korpus B leeren, Scharniere messen. Lange Hosen aufhängen, Unterkante merken. Dann den 4. Korb samt Schienen aus dem weissen PAX und 1 neuen Boden 50×58 darunter einbauen (nicht auf Scharnierhöhe).</span></label></li>
  <li><label><input type="checkbox"><span>Einräumen in der Reihenfolge A, B, C oben, D, weisser PAX.</span></label></li>
 </ul>
 </section>
 <section class="card" id="pax-wand">
 <h2>Graugrüne PAX-Wand · 250 cm</h2>
 <p><strong>Kurzfazit:</strong> Umgebaut werden nur A und B: je 1 neuer Boden, dazu 3 Körbe vom weissen PAX nach A und der 4. Korb von dort nach B. C und D bleiben und bekommen oben SKUBB-Taschen, D zusätzlich SKUBB-Boxen in zwei Schubladen. Einen Korpus antippen für Details.</p>
-<ul class="legend"><li><span class="swatch neu"></span>neu gekauft</li><li><span class="swatch umgesetzt"></span>vorhanden, umgesetzt</li><li><span class="swatch vorhanden"></span>vorhanden, bleibt</li><li><span class="swatch raus"></span>kommt raus</li><li><span class="swatch offen"></span>offen: messen oder entscheiden</li><li><span class="swatch sz"></span>Scharnier-Zone</li></ul>
+<ul class="legend"><li><span class="swatch neu"></span>neu gekauft</li><li><span class="swatch umgesetzt"></span>vorhanden, umgesetzt</li><li><span class="swatch vorhanden"></span>vorhanden, bleibt</li><li><span class="swatch offen"></span>offen: messen oder entscheiden</li></ul>
 <div class="grid grid-2">
 <figure class="drawing">
-<svg class="wand" viewBox="0 0 278 262" role="img" aria-labelledby="t-wand-zu d-wand-zu">
+<svg class="wand zu" viewBox="21 0 256 262" role="img" aria-labelledby="t-wand-zu d-wand-zu">
 <title id="t-wand-zu">Graugrüne PAX-Wand, geschlossen</title>
 <desc id="d-wand-zu">Frontansicht im Massstab 1 cm = 1 Einheit, 250 cm breit, 236 cm hoch. Von der Badtür aus: A 50, B 50, C 50 mit Spiegeltür, D 100 mit zwei Türen. Jeder Korpus ist ein Link auf seinen Abschnitt.</desc>
 <line class="massstab" x1="20" y1="250" x2="20" y2="14"/>
@@ -332,7 +341,7 @@
 <rect class="scharnier" x="125.4" y="131.5" width="1" height="3" rx="0.3"/>
 <rect class="scharnier" x="125.4" y="26.5" width="1" height="3" rx="0.3"/>
 <text class="gross gross-dunkel" x="149" y="122">C</text>
-<text class="kurz" x="149" y="140">Spiegel</text>
+<text class="kurz" x="149" y="144">Spiegel</text>
 </a>
 <text class="bst" x="149" y="8.6">C</text>
 <text class="kurz" x="149" y="256.5">50</text>
@@ -356,9 +365,10 @@
 <figcaption>Geschlossen, von der Badtür aus: A, B, C (Spiegeltür), D (2 Türen). Grau = Scharniere, Höhen ca.</figcaption>
 </figure>
 <figure class="drawing">
+<p class="wisch-hinweis">↔ Zeichnung seitlich wischen</p>
 <div class="wisch"><svg class="wand" viewBox="0 0 278 262" role="img" aria-labelledby="t-wand-offen d-wand-offen">
 <title id="t-wand-offen">Graugrüne PAX-Wand, offen mit Innenleben (nachher)</title>
-<desc id="d-wand-offen">Frontansicht im Massstab 1 cm = 1 Einheit, 250 cm breit, 236 cm hoch. Von der Badtür aus: A 50, B 50, C 50 mit Spiegeltür, D 100 mit zwei Türen. Jeder Korpus ist ein Link auf seinen Abschnitt.</desc>
+<desc id="d-wand-offen">Frontansicht der PAX-Wand, offen, Innenleben nachher: A Stange, neuer Boden, 3 Körbe; B Hosenstange, neuer Boden, 1 Korb; C und D mit Taschen und SKUBB-Boxen. Jeder Korpus ist ein Link auf seinen Abschnitt.</desc>
 <line class="massstab" x1="20" y1="250" x2="20" y2="14"/>
 <line class="massstab" x1="16.5" y1="250" x2="20" y2="250"/>
 <text class="massstab-text" x="15.4" y="252" text-anchor="end">0</text>
@@ -555,7 +565,7 @@
 <text class="bst" x="224" y="8.6">D</text>
 <text class="kurz" x="224" y="256.5">100</text>
 </svg></div>
-<figcaption>Türen offen, nachher. 1 Einheit = 1 cm, Höhen ca. Auf dem Handy seitlich wischen.</figcaption>
+<figcaption>Türen offen, nachher. 1 Einheit = 1 cm, Höhen ca.</figcaption>
 </figure>
 </div>
 <div class="photos"><a href="bilder/IMG_0746.jpg"><img src="bilder/klein/IMG_0746.jpg" alt="Graugrüne PAX-Wand geschlossen, links der weisse PAX und die Badtür" loading="lazy"><span>IMG_0746</span></a><a href="bilder/IMG_0748.jpg"><img src="bilder/klein/IMG_0748.jpg" alt="Schlafzimmer mit Bett, Fenster und Rudergerät" loading="lazy"><span>IMG_0748</span></a><a href="bilder/IMG_0752.jpg"><img src="bilder/klein/IMG_0752.jpg" alt="Korpus B und C offen, rechts D geschlossen" loading="lazy"><span>IMG_0752</span></a></div>
@@ -644,7 +654,7 @@
 <circle class="nr-kreis" cx="72.4" cy="98.5" r="3.1"/>
 <text class="nr-text" x="72.4" y="98.5">2</text>
 <text class="lbl" x="77" y="98.5" dominant-baseline="central">Hemden, Sakkos</text>
-<text class="lbl-klein" x="77" y="103.1" dominant-baseline="central">Stange ca. 193 · bleibt</text>
+<text class="lbl-klein" x="77" y="103.1" dominant-baseline="central">Stange ca. 193</text>
 <text class="lbl-klein lbl-warn" x="69.3" y="125" dominant-baseline="central">Scharnier ca. 115–135</text>
 <text class="lbl-klein lbl-warn" x="69.3" y="129.5" dominant-baseline="central">messen!</text>
 <circle class="nr-kreis neu" cx="72.4" cy="157" r="3.1"/>
@@ -841,11 +851,11 @@
 <circle class="nr-kreis neu" cx="72.4" cy="38.9" r="3.1"/>
 <text class="nr-text" x="72.4" y="38.9">1</text>
 <text class="lbl" x="77" y="38.9" dominant-baseline="central">Saisonkleidung</text>
-<text class="lbl-klein" x="77" y="43.5" dominant-baseline="central">Tasche NEU, Hutboden</text>
+<text class="lbl-klein" x="77" y="43.5" dominant-baseline="central">Tasche NEU</text>
 <circle class="nr-kreis" cx="72.4" cy="116" r="3.1"/>
 <text class="nr-text" x="72.4" y="116">2</text>
 <text class="lbl" x="77" y="116" dominant-baseline="central">lange Hosen</text>
-<text class="lbl-klein" x="77" y="120.6" dominant-baseline="central">Stange ca. 193 · bleibt</text>
+<text class="lbl-klein" x="77" y="120.6" dominant-baseline="central">Stange ca. 193</text>
 <text class="lbl-klein lbl-warn" x="69.3" y="137.5" dominant-baseline="central">Scharnier ca. 100–125</text>
 <text class="lbl-klein lbl-warn" x="69.3" y="142" dominant-baseline="central">geschätzt – messen!</text>
 <circle class="nr-kreis neu" cx="72.4" cy="187" r="3.1"/>
@@ -855,7 +865,7 @@
 <circle class="nr-kreis umgesetzt" cx="72.4" cy="222" r="3.1"/>
 <text class="nr-text" x="72.4" y="222">4</text>
 <text class="lbl lbl-offen" x="77" y="222" dominant-baseline="central">Inhalt offen</text>
-<text class="lbl-klein" x="77" y="226.6" dominant-baseline="central">Korb vom weissen PAX</text>
+<text class="lbl-klein" x="77" y="226.6" dominant-baseline="central">Korb vom w. PAX</text>
 <circle class="nr-kreis offen" cx="72.4" cy="238.25" r="3.1"/>
 <text class="nr-text" x="72.4" y="238.25">5</text>
 <text class="lbl lbl-offen" x="77" y="238.25" dominant-baseline="central">Schuhe?</text>
@@ -945,15 +955,15 @@
 </tr></thead><tbody>
 <tr class="is-neu"><td class="nr">1</td><td class="h">202–221</td><td>SKUBB Tasche <span class="badge neu">neu</span></td><td>Saisonkleidung (Winter/Sommer)</td></tr>
 <tr><td class="nr">2</td><td class="h">193</td><td>Kleiderstange <span class="badge vorhanden">bleibt</span></td><td>alle langen Hosen, hängend (bis ca. 75 cm, geschätzt)</td></tr>
-<tr class="is-neu"><td class="nr">3</td><td class="h">55</td><td>Boden 50×58 <span class="badge neu">neu</span></td><td>Inhalt noch offen <span class="badge offen">offen</span></td></tr>
-<tr class="is-umgesetzt"><td class="nr">4</td><td class="h">20–36</td><td>Korb 50×58 samt Schienen <span class="badge umgesetzt">umgesetzt</span></td><td>4. Korb aus dem <a href="#weisser-pax">weissen PAX</a>. Inhalt noch offen <span class="badge offen">offen</span></td></tr>
+<tr class="is-neu"><td class="nr">3</td><td class="h">55</td><td>Boden 50×58 <span class="badge neu">neu</span></td><td>Inhalt noch offen (Vorschlag: Handtuch-Vorrat) <span class="badge offen">offen</span></td></tr>
+<tr class="is-umgesetzt"><td class="nr">4</td><td class="h">20–36</td><td>Korb 50×58 samt Schienen <span class="badge umgesetzt">umgesetzt</span></td><td>4. Korb aus dem <a href="#weisser-pax">weissen PAX</a>. Inhalt noch offen (Vorschlag: Handtuch-Vorrat) <span class="badge offen">offen</span></td></tr>
 <tr><td class="nr">5</td><td class="h">0–18</td><td>Schrankboden <span class="badge offen">offen</span></td><td>Schuhe bzw. Schuhregal? Kollidiert evtl. mit Hosen und Korb</td></tr>
 </tbody></table></div>
 <div class="callout">
 <ul class="todo">
  <li><span class="verb">Messen:</span> Scharniere (geschätzt unten ca. 5–15, Mitte ca. 100–125 cm).</li>
  <li><span class="verb">Entscheiden:</span> Schuhe am Schrankboden? Das KOMPLEMENT-Schuhregal aus dem Büro (nur falls es 50 cm breit ist) kollidiert mit den langen Hosen und dem Korb.</li>
- <li><span class="verb">Entscheiden:</span> neuer Platz für Handtücher und Decken vom Hutboden.</li>
+ <li><span class="verb">Entscheiden:</span> neuer Platz für den Handtuch-Vorrat vom Hutboden (Vorschlag: neuer Boden oder Korb in B; die Ersatzdecke kommt in die Tasche auf dem Hutboden D).</li>
 </ul>
 </div>
 <p class="small"><strong>Raus aus B:</strong> Hemden → <a href="#korpus-a">A</a> (Hemden) bzw. <a href="#korpus-c">C</a> (Business-Hemden). Jeans gefaltet → A.</p>
@@ -963,7 +973,7 @@
 </section>
 <section class="card" id="korpus-c">
 <h2>Korpus C · 50 cm, Spiegeltür <span class="badge vorhanden">bleibt</span></h2>
-<p><strong>Kurzfazit:</strong> Kein Umbau. Nur oben kommt 1 SKUBB-Tasche mit Bettwäsche (satzweise) bzw. Ersatzdecke hin, statt des losen Stapels.</p>
+<p><strong>Kurzfazit:</strong> Kein Umbau. Nur oben kommt 1 SKUBB-Tasche mit Bettwäsche (satzweise) hin, statt des losen Stapels.</p>
 <ul class="legend"><li><span class="swatch neu"></span>neu gekauft</li><li><span class="swatch umgesetzt"></span>vorhanden, umgesetzt</li><li><span class="swatch vorhanden"></span>vorhanden, bleibt</li><li><span class="swatch raus"></span>kommt raus</li><li><span class="swatch offen"></span>offen: messen oder entscheiden</li><li><span class="swatch sz"></span>Scharnier-Zone</li></ul>
 <div class="cab-section">
 <figure class="drawing">
@@ -1039,8 +1049,8 @@
 <rect class="scharnier" x="18.9" y="26" width="1.6" height="4" rx="0.4"/>
 <circle class="nr-kreis neu" cx="72.4" cy="42.9" r="3.1"/>
 <text class="nr-text" x="72.4" y="42.9">1</text>
-<text class="lbl" x="77" y="42.9" dominant-baseline="central">Bettwäsche, Decke</text>
-<text class="lbl-klein" x="77" y="47.5" dominant-baseline="central">Tasche NEU, Hutboden</text>
+<text class="lbl" x="77" y="42.9" dominant-baseline="central">Bettwäsche</text>
+<text class="lbl-klein" x="77" y="47.5" dominant-baseline="central">Tasche NEU</text>
 <circle class="nr-kreis" cx="72.4" cy="109" r="3.1"/>
 <text class="nr-text" x="72.4" y="109">2</text>
 <text class="lbl" x="77" y="109" dominant-baseline="central">Business-Hemden</text>
@@ -1069,7 +1079,7 @@
 <div class="table-wrap"><table><thead><tr>
 <th class="nr">Nr</th><th class="h">Höhe ca.</th><th>Teil</th><th>Inhalt</th>
 </tr></thead><tbody>
-<tr class="is-neu"><td class="nr">1</td><td class="h">198–217</td><td>SKUBB Tasche <span class="badge neu">neu</span></td><td>Bettwäsche satzweise / Ersatzdecke</td></tr>
+<tr class="is-neu"><td class="nr">1</td><td class="h">198–217</td><td>SKUBB Tasche <span class="badge neu">neu</span></td><td>Bettwäsche satzweise</td></tr>
 <tr><td class="nr">2</td><td class="h">186</td><td>Kleiderstange <span class="badge vorhanden">bleibt</span></td><td>Business-Hemden auf einheitlichen Bügeln</td></tr>
 <tr><td class="nr">3</td><td class="h">55–73</td><td>2 <abbr title="flache Ausziehrahmen mit Fächern">Auszüge</abbr> <span class="badge vorhanden">bleibt</span></td><td>Gürtel und Accessoires</td></tr>
 <tr><td class="nr">4</td><td class="h">43</td><td>Boden <span class="badge vorhanden">bleibt</span></td><td>Schals</td></tr>
@@ -1080,7 +1090,7 @@
 <p>Die Tasche (43 cm breit) passt in den 50er-Korpus (innen 46.4 cm). Die Aufteilung der 4 Taschen (B 1, C 1, D 2) ist ein Vorschlag.</p>
 </div>
 <p class="small"><strong>Prüfen:</strong> Was heute in Schublade und Korb von C liegt, ist auf IMG_0752 nicht zu sehen. Beim Einräumen öffnen.</p>
-<p class="small muted">Falls SKUBB-Boxen übrig bleiben: eine Box 28×28 für Mützen oben in C.</p>
+<p class="small muted">Mützen und Handschuhe liegen in der <a href="wohnen-eingang.html#garderobe">Garderobe</a>.</p>
 </div>
 </div>
 <div class="photos"><a href="bilder/IMG_0752.jpg"><img src="bilder/klein/IMG_0752.jpg" alt="Korpus C offen mit Hemden, Auszügen, Schublade und Korb; links B" loading="lazy"><span>IMG_0752</span></a></div>
@@ -1190,9 +1200,9 @@
 <text class="nr-text" x="122.4" y="92">3</text>
 <circle class="nr-kreis" cx="122.4" cy="124" r="3.1"/>
 <text class="nr-text" x="122.4" y="124">4</text>
-<text class="lbl-klein lbl-warn" x="119.3" y="138.5" dominant-baseline="central">Scharnier</text>
+<text class="lbl-klein lbl-warn" x="119.3" y="137.6" dominant-baseline="central">Scharnier</text>
 <text class="lbl-klein lbl-warn" x="119.3" y="142.4" dominant-baseline="central">ca. 98–125</text>
-<text class="lbl-klein lbl-warn" x="119.3" y="146.9" dominant-baseline="central">messen!</text>
+<text class="lbl-klein lbl-warn" x="119.3" y="147.2" dominant-baseline="central">messen!</text>
 <circle class="nr-kreis" cx="122.4" cy="155" r="3.1"/>
 <text class="nr-text" x="122.4" y="155">5</text>
 <circle class="nr-kreis neu" cx="122.4" cy="185.5" r="3.1"/>
@@ -1204,9 +1214,9 @@
 <circle class="nr-kreis" cx="122.4" cy="237.5" r="3.1"/>
 <text class="nr-text" x="122.4" y="237.5">9</text>
 <path class="leader" d="M117.6 240L118.8 244.5"/>
-<text class="lbl-klein lbl-warn" x="119.3" y="244.5" dominant-baseline="central">Scharnier</text>
+<text class="lbl-klein lbl-warn" x="119.3" y="243.6" dominant-baseline="central">Scharnier</text>
 <text class="lbl-klein lbl-warn" x="119.3" y="248.4" dominant-baseline="central">ca. 5–15</text>
-<text class="lbl-klein lbl-warn" x="119.3" y="252.9" dominant-baseline="central">messen!</text>
+<text class="lbl-klein lbl-warn" x="119.3" y="253.2" dominant-baseline="central">messen!</text>
 <text class="lbl-klein" x="67" y="255.6" text-anchor="middle" dominant-baseline="central">100 cm breit · 58 tief</text>
 </svg>
 <figcaption>Belegung nachher, Höhen aus IMG_0753 und IMG_0754 geschätzt (ca.). Auf dem Foto: 5 Böden (der oberste = Hutboden), 3 Schubladen, 1 Korb.</figcaption>
@@ -1232,7 +1242,7 @@
 </ul>
 <p class="small">Welche Schublade Socken und welche Unterwäsche bekommt, ist ein Vorschlag. Verteilung aller Boxen: <a href="umbau-skubb.html#skubb-boxen">Umbau &amp; SKUBB</a>.</p>
 </div>
-<p class="small">Neu nach D: der Cardigan aus dem Büro (gefaltet, Strick leiert auf Bügeln aus).</p>
+<p class="small">Neu nach D: der Cardigan aus dem Büro (gefaltet, Strick leiert auf Bügeln aus). Der genaue Platz ist noch offen (siehe Nr 1). <span class="badge offen">Vorschlag</span> Strick und Cardigan gefaltet in die freie 3. Schublade (ca. 21–36).</p>
 </div>
 </div>
 <div class="photos"><a href="bilder/IMG_0753.jpg"><img src="bilder/klein/IMG_0753.jpg" alt="Korpus D offen: fünf Böden mit Kleidung, drei Schubladen, unten Korb" loading="lazy"><span>IMG_0753</span></a><a href="bilder/IMG_0754.jpg"><img src="bilder/klein/IMG_0754.jpg" alt="Korpus D unten: Schubladen, eine offen mit Socken und Unterwäsche, darunter Korb" loading="lazy"><span>IMG_0754</span></a></div>
@@ -1429,15 +1439,15 @@
 <tr><td class="nr">3</td><td class="h">133–160</td><td>Fach 3 (frei geworden)</td><td>Sportkleidung gefaltet, 2 Stapel: Shirts | Hosen. Auf Augenhöhe, griffbereit.</td></tr>
 <tr><td class="nr">4</td><td class="h">106–133</td><td>Fach 4, Lochkorb</td><td>Sportsocken, Schwimmsachen</td></tr>
 <tr><td class="nr">5</td><td class="h">82–106</td><td>Fach 5, Lochkorb</td><td>Sportzubehör, Faszienrolle</td></tr>
-<tr><td class="nr">6</td><td class="h">6–55</td><td>unten links, ohne Boden <span class="badge offen">Vorschlag</span></td><td>Sporttaschen stehend (auch die aus A). Dadurch wird Fach 3 frei.</td></tr>
+<tr><td class="nr">6</td><td class="h">6–55</td><td>unten links, ohne Boden <span class="badge offen">Vorschlag</span></td><td>Sporttaschen stehend: 4 Stück (3 von Fach 1–3, 1 aus A). Dadurch wird Fach 3 frei.</td></tr>
 <tr><td class="nr">7</td><td class="h">6–20</td><td>Schrankboden, rechts</td><td>Sportschuhe, ohne Box</td></tr>
 <tr class="is-umgesetzt"><td class="nr">–</td><td class="h">6–80</td><td>4 Drahtkörbe + Schienen <span class="badge umgesetzt">umgesetzt</span></td><td>3 nach <a href="#korpus-a">A</a>, 1 nach <a href="#korpus-b">B</a>. Hier bleibt kein Drahtkorb.</td></tr>
 <tr><td class="nr">–</td><td class="h">daneben</td><td>neben dem Schrank</td><td>Yogamatte stehend</td></tr>
 </tbody></table></div>
 <div class="callout">
 <ul class="todo">
- <li><span class="verb">Zählen:</span> Körbe vor Ort. Auf IMG_0749 sind mindestens 4 zu sehen, unten ist das Foto abgeschnitten. Sind es nur 3, ist offen, woher der Korb für <a href="#korpus-b">B</a> kommt.</li>
- <li><span class="verb">Prüfen:</span> Passen unten die Sportschuhe und die Sporttaschen nebeneinander (innen ca. 46 breit)?</li>
+ <li><span class="verb">Zählen:</span> Auf IMG_0749 sind 4 Körbe zu sehen (3 → <a href="#korpus-a">A</a>, 1 → <a href="#korpus-b">B</a>). Das Foto ist unten abgeschnitten: Ist ein 5. Korb da, samt Schienen in den Keller (Reserve).</li>
+ <li><span class="verb">Prüfen:</span> Passen unten die Sportschuhe und 4 Sporttaschen nebeneinander (innen ca. 46 breit, für die Taschen ca. 21)? Sonst Taschen ineinanderstecken oder leere Taschen in den Keller (Box «Saison»).</li>
 </ul>
 </div>
 <p class="small">Rein kommen aus dem Büro: Helm, Kletterschuhe, Skijacke, Skihose. Aus A: Sporttasche. Aus der Garderobe: Sportschuhe.</p>
@@ -1450,13 +1460,14 @@
 <h2>KALLAX 4×3 + alter TV</h2>
 <p><strong>Kurzfazit:</strong> Der alte TV kommt erst hierher, wenn der neue TV im Wohnzimmer steht. Ist das KALLAX höchstens ca. 115 cm hoch, kommt er mittig obendrauf, sonst an die Wand darüber. Immer: KALLAX an die Wand schrauben, TV gegen Kippen sichern, max. ca. 25 kg auf der Platte.</p>
 <div class="callout info">
-<p><strong>Neuer TV (83″):</strong> Das Ersatzgerät kommt noch und hat einen mittleren Standfuss. Bis dahin steht der alte TV mittig auf dem Sideboard über der Soundbar.</p>
+<p><strong>Neuer TV:</strong> Das Ersatzgerät kommt noch und hat einen mittleren Standfuss. Bis dahin steht der alte TV mittig auf dem Sideboard über der Soundbar.</p>
 <p class="small">Prüfen, sobald das Ersatzgerät da ist: Standfussmasse gegenüber der Deckplatte inkl. Soundbar, Tragkraft der Deckplatte, Kippsicherung. Details: <a href="wohnen-eingang.html#sideboard-tv">Wohnen &amp; Eingang</a>.</p>
 </div>
 <ul class="legend"><li><span class="swatch vorhanden"></span>vorhanden, bleibt</li><li><span class="swatch offen"></span>offen: messen oder entscheiden</li><li><span style="display:inline-block;width:16px;border-top:2px dashed var(--offen)"></span>Grenze ca. 115 cm</li></ul>
 <div class="cab-section">
 <figure class="drawing">
-<svg class="kx" viewBox="0 0 200 210" role="img" aria-labelledby="t-kallax d-kallax">
+<p class="wisch-hinweis">↔ Zeichnung seitlich wischen</p>
+<div class="wisch"><svg class="kx" viewBox="0 0 200 210" role="img" aria-labelledby="t-kallax d-kallax">
 <title id="t-kallax">KALLAX 4×3 mit altem TV, Frontansicht</title>
 <desc id="d-kallax">Massstab 1 cm = 1 Einheit. KALLAX ca. 147 breit, 112 hoch, 39 tief (geschätzt). Darauf mittig der alte TV, ca. 140 breit gezeichnet, Grösse offen. Oben 4 Bambuskörbe, in der Mitte ein Schubladeneinsatz und offene Fächer, unten 3 Körbe. Gestrichelte Linie: Grenze ca. 115 cm für den TV obendrauf.</desc>
 <line class="massstab" x1="19" y1="200" x2="19" y2="10"/>
@@ -1507,7 +1518,7 @@
 <rect class="zelle" x="98.25" y="127.17" width="33.62" height="33.67"/>
 <path class="kreuz" d="M115.06 127.17V160.83M98.25 144H131.88"/>
 <rect class="zelle" x="133.38" y="127.17" width="33.62" height="33.67"/>
-<rect class="streaming" x="139.38" y="154.83" width="21.62" height="5" rx="1"/>
+<rect class="streaming" x="34" y="154.83" width="21.62" height="5" rx="1"/>
 <rect class="zelle" x="28" y="162.33" width="33.62" height="33.67"/>
 <rect class="seegras" x="29.2" y="163.53" width="31.23" height="32.47" rx="1"/>
 <rect class="zelle" x="63.12" y="162.33" width="33.62" height="33.67"/>
@@ -1528,8 +1539,8 @@
 <text class="nr-text" x="150.19" y="103">1</text>
 <text class="kx-lbl" x="150.19" y="113">Bettnahes</text>
 <circle class="nr-kreis " cx="44.81" cy="138.17" r="4"/>
-<text class="nr-text" x="44.81" y="138.17">3</text>
-<text class="kx-lbl" x="44.81" y="148.17">Selteneres</text>
+<text class="nr-text" x="44.81" y="138.17">4</text>
+<text class="kx-lbl" x="44.81" y="148.17">Streaming</text>
 <circle class="nr-kreis " cx="79.94" cy="138.17" r="4"/>
 <text class="nr-text" x="79.94" y="138.17">2</text>
 <text class="kx-lbl" x="79.94" y="148.17">Ladekabel</text>
@@ -1537,8 +1548,8 @@
 <text class="nr-text" x="115.06" y="138.17">3</text>
 <text class="kx-lbl" x="115.06" y="148.17">Selteneres</text>
 <circle class="nr-kreis " cx="150.19" cy="138.17" r="4"/>
-<text class="nr-text" x="150.19" y="138.17">4</text>
-<text class="kx-lbl" x="150.19" y="148.17">Streaming</text>
+<text class="nr-text" x="150.19" y="138.17">3</text>
+<text class="kx-lbl" x="150.19" y="148.17">Selteneres</text>
 <circle class="nr-kreis offen" cx="44.81" cy="173.33" r="4"/>
 <text class="nr-text" x="44.81" y="173.33">5</text>
 <text class="kx-lbl kx-offen" x="44.81" y="183.33">Inhalt?</text>
@@ -1554,26 +1565,26 @@
 <line class="grenze" x1="21" y1="85" x2="174" y2="85"/>
 <text class="kx-grenze" x="175" y="85" dominant-baseline="central">≤ ca. 115</text>
 <text class="kx-klein" x="175" y="92">KALLAX</text>
-<text class="kx-klein kx-offen" x="175" y="96.5">messen!</text>
+<text class="kx-klein kx-offen" x="175" y="97.5">messen!</text>
 <rect class="tv-fuss" x="82.5" y="86" width="30" height="2" rx="0.8"/>
 <rect class="tv-fuss" x="94.5" y="82" width="6" height="4"/>
 <rect class="tv" x="27.5" y="3" width="140" height="79" rx="1.2"/>
 <text class="tv-lbl" x="97.5" y="38">alter TV ca. 60–65″?</text>
 <text class="tv-klein" x="97.5" y="47">ca. 140 breit · Grösse offen</text>
 <text class="kx-klein" x="97.5" y="206.5" text-anchor="middle">ca. 147 breit · 39 tief</text>
-</svg>
+</svg></div>
 <figcaption>KALLAX ca. 147×39, ca. 112 hoch. Alter TV ca. 140 breit gezeichnet, Grösse offen.
 <details><summary>Wie geschätzt?</summary><p class="small">KALLAX-Masse aus IMG_0747 (IKEA führt KALLAX offiziell als 4×2 oder 4×4, deshalb nachmessen). Den TV zeigt IMG_0795 ca. 1.15-mal so breit wie das Sideboard (ca. 120): grösser als 55″ (ca. 122 breit), eher ca. 60–65″.</p></details></figcaption>
 </figure>
 <div>
-<div class="table-wrap"><table><thead><tr>
+<div class="table-wrap"><table class="kompakt"><thead><tr>
 <th class="nr">Nr</th><th class="h">Wo</th><th>Teil</th><th>Inhalt</th>
 </tr></thead><tbody>
 <tr><td class="nr">TV</td><td class="h">oben</td><td>alter TV, ca. 60–65″? <span class="badge offen">offen</span></td><td>erst, wenn der neue TV im Wohnzimmer steht. Mittig, wenn KALLAX ≤ ca. 115 hoch. Ca. 140 breit</td></tr>
 <tr><td class="nr">1</td><td class="h">R1 (oben)</td><td>4 Bambuskörbe</td><td>Bettnahes: Bücher, Schlafmasken</td></tr>
 <tr><td class="nr">2</td><td class="h">R2 F2</td><td>Schubladeneinsatz</td><td>Ladekabel</td></tr>
-<tr><td class="nr">3</td><td class="h">R2 F1, R2 F3, R3 F4</td><td>offene Fächer</td><td>Selteneres</td></tr>
-<tr><td class="nr">4</td><td class="h">R2 F4 (rechts)</td><td>offenes Fach</td><td>Streaming-Box, Fernbedienung (nahe am Kabelweg)</td></tr>
+<tr><td class="nr">3</td><td class="h">R2 F3, R2 F4, R3 F4</td><td>offene Fächer</td><td>Selteneres</td></tr>
+<tr><td class="nr">4</td><td class="h">R2 F1 (links)</td><td>offenes Fach</td><td>Streaming-Box, Fernbedienung (nahe am Kabelweg)</td></tr>
 <tr><td class="nr">5</td><td class="h">R3 F1–F3</td><td>Körbe <span class="badge offen">offen</span></td><td>Inhalt nicht einsehbar – beim Einräumen prüfen</td></tr>
 </tbody></table></div>
 <p class="small muted">R = Reihe von oben, F = Fach von links.</p>
@@ -1583,7 +1594,7 @@
  <li><strong>Höher:</strong> TV an die Wand über dem KALLAX oder seitlich obendrauf und an der Wand sichern. Sonst ist der Bildschirm vom Bett aus zu hoch.</li>
 </ul>
 <h3>Checkliste (Pflicht)</h3>
-<ul class="check">
+<ul class="check" data-key="schlafzimmer-kallax-v1">
  <li><label><input type="checkbox"><span>Neuer TV steht im Wohnzimmer. Erst dann den alten TV vom Sideboard holen.</span></label></li>
  <li><label><input type="checkbox"><span>Pflanze vom KALLAX weg (z.B. ins Büro oder Wohnen).</span></label></li>
  <li><label><input type="checkbox"><span>KALLAX-Höhe messen (≤ ca. 115 cm?).</span></label></li>
@@ -1598,7 +1609,7 @@
  <li>Steckdose links hinter dem Rudergerät, an der KALLAX-Wand nahe beim Fenster (IMG_0747, in der <a href="#raumskizze">Raumskizze</a> unten links).</li>
  <li>Kabel an der Sockelleiste entlang zum KALLAX.</li>
  <li>Die weisse Steckdosenleiste aus der MALM-Schublade (Büro) gehört fest zu diesem TV.</li>
- <li>Streaming-Box im Fach Reihe 2 rechts, nahe am Kabelweg.</li>
+ <li>Streaming-Box im Fach Reihe 2 links, nahe am Kabelweg.</li>
 </ol>
 <p class="small muted">Die Wand über dem KALLAX bleibt für den TV frei: die 8–10 Bilderrahmen als Gruppe über das Bett oder neben die Badtür hängen. Rudergerät hochkant stellen, wenn es nicht gebraucht wird.</p>
 </div>
@@ -1616,6 +1627,26 @@
   sync();
   if (mq.addEventListener) mq.addEventListener('change', sync);
   window.addEventListener('beforeprint', function () { document.querySelectorAll('details').forEach(function (d) { d.open = true; }); });
+})();
+</script>
+<script>
+(function(){
+  var n=document.querySelector('.topnav'),c=n&&n.querySelector('[aria-current="page"]');
+  if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;
+  document.querySelectorAll('ul.check[data-key]').forEach(function(ul){
+    var K=ul.getAttribute('data-key'),st={};
+    try{st=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+    ul.querySelectorAll('input[type=checkbox]').forEach(function(b,i){
+      b.checked=!!st[i];
+      b.addEventListener('change',function(){st[i]=b.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}});
+    });
+  });
+  document.querySelectorAll('.photos').forEach(function(p){
+    function u(){p.classList.toggle('kann-wischen',p.scrollWidth>p.clientWidth+1);p.classList.toggle('am-ende',p.scrollLeft+p.clientWidth>=p.scrollWidth-2);}
+    u();p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+    p.querySelectorAll('img').forEach(function(i){i.addEventListener('load',u);});
+  });
+  addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;});});
 })();
 </script>
 </body>
