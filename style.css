@@ -1,0 +1,433 @@
+/* Gemeinsames Stylesheet für alle Visualisierungsseiten.
+   Mobile first: Die Seiten werden auch im Laden auf dem Handy gelesen. */
+
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --ink: #1f2328;
+  --muted: #5f6670;
+  --line: #d9d6cf;
+
+  /* Statusfarben (in HTML und SVG gleich verwenden) */
+  --neu: #2e7d32;        /* neu gekauft */
+  --neu-bg: #e3f1e4;
+  --umgesetzt: #1565c0;  /* vorhandenes Teil, wird umgesetzt */
+  --umgesetzt-bg: #e2ecf8;
+  --vorhanden: #8c8c8c;  /* vorhanden, bleibt */
+  --vorhanden-bg: #efefef;
+  --raus: #c62828;       /* wird ausgebaut / kommt weg */
+  --raus-bg: #fbe5e5;
+  --offen: #e65100;      /* offen, zuerst messen/prüfen */
+  --offen-bg: #fff0e0;
+  --offen-text: #b23c00; /* Orange für Schrift: genug Kontrast auf Weiss und auf --offen-bg */
+
+  /* Möbelfarben */
+  --weiss: #fbfbf9;
+  --graugruen: #8f9d8e;
+  --holz: #c9a77c;
+  --korpus-linie: #6b6b6b;
+
+  --radius: 12px;
+  --gap: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 14px 48px;
+}
+
+/* Sprungziele nicht unter der festen Navigation verstecken */
+[id] { scroll-margin-top: 64px; }
+
+/* Sichtbarer Tastatur-Fokus */
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--umgesetzt);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+
+/* ---------- Kopf und Navigation ---------- */
+
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(246, 245, 241, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.topnav ul {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  margin: 0 auto;
+  padding: 8px 10px;
+  max-width: 1100px;
+}
+.topnav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;      /* Tap-Ziel */
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.topnav a[aria-current="page"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+h1 { font-size: 1.55rem; line-height: 1.2; margin: 14px 0 6px; }
+h2 { font-size: 1.25rem; margin: 28px 0 10px; }
+h3 { font-size: 1.05rem; margin: 18px 0 8px; }
+p  { margin: 6px 0 10px; }
+
+.lead { color: var(--muted); margin-top: 0; }
+
+/* Lesehilfe direkt unter dem Einstieg jeder Seite */
+.lesehilfe { font-size: 13px; color: var(--muted); }
+
+/* Sprungmarken innerhalb einer Seite */
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;      /* Tap-Ziel */
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ---------- Karten und Raster ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin: 12px 0;
+}
+.card > h2:first-child,
+.card > h3:first-child { margin-top: 0; }
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 760px) {
+  .grid-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Schrank-Abschnitt: Zeichnung + Tabelle. Auf dem Handy untereinander. */
+.cab-section {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .cab-section { grid-template-columns: minmax(300px, 440px) minmax(0, 1fr); }
+}
+
+/* Rasterzellen dürfen schmaler werden als ihr Inhalt (Tabellen, SVG),
+   sonst sprengt eine breite Tabelle auf dem Handy die Seitenbreite. */
+.cab-section > *, .grid > *, main, .card, .callout { min-width: 0; }
+
+/* Handy: weniger Rand, damit Zeichnungen und Tabellen mehr Platz haben */
+@media (max-width: 600px) {
+  .card { padding: 12px 10px; }
+  figure.drawing { padding: 6px 4px; }
+}
+
+/* Kacheln auf der Übersicht */
+.tiles { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); margin: 10px 0; }
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 860px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+a.tile { display: block; color: inherit; text-decoration: none; margin: 0; padding: 10px 12px; min-height: 44px; }
+a.tile:hover, a.tile:focus { border-color: var(--umgesetzt); }
+a.tile h3 { margin: 0 0 2px; font-size: 1.05rem; }
+a.tile h3 .badge { margin-left: 6px; }
+a.tile p { margin: 0 0 2px; font-size: 14px; }
+a.tile .ids { font-size: 12px; color: var(--muted); }
+
+/* ---------- Badges, Hinweise ---------- */
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.badge.neu       { color: var(--neu);       background: var(--neu-bg); }
+.badge.umgesetzt { color: var(--umgesetzt); background: var(--umgesetzt-bg); }
+.badge.vorhanden { color: #555;             background: var(--vorhanden-bg); }
+.badge.raus      { color: var(--raus);      background: var(--raus-bg); }
+.badge.offen     { color: var(--offen-text); background: var(--offen-bg); }
+
+.callout {
+  border-left: 5px solid var(--offen);
+  background: var(--offen-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+.callout.warn { border-color: var(--raus); background: var(--raus-bg); }
+.callout.info { border-color: var(--umgesetzt); background: var(--umgesetzt-bg); }
+.callout.ok   { border-color: var(--neu); background: var(--neu-bg); }
+.callout > :first-child { margin-top: 0; }
+.callout > :last-child { margin-bottom: 0; }
+.callout ul { margin: 6px 0 0; padding-left: 20px; }
+.callout li { margin: 4px 0; }
+.callout h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.callout h3 { margin: 10px 0 4px; font-size: 1rem; }
+
+/* Aufgabenlisten: «Messen: …», «Prüfen: …» */
+ul.todo { margin: 6px 0 4px; padding-left: 20px; }
+ul.todo li { margin: 5px 0; }
+.todo .verb { font-weight: 700; color: var(--offen-text); }
+
+ol.steps { padding-left: 1.4em; margin: 6px 0; }
+ol.steps li { margin: 4px 0; }
+
+/* ---------- Aufklappbares, Glossar ---------- */
+
+details { margin: 8px 0; }
+details > summary {
+  cursor: pointer;
+  color: var(--umgesetzt);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 0;       /* Tap-Ziel ca. 40 px */
+}
+details[open] > summary { margin-bottom: 4px; }
+details.wie { font-size: 14px; }
+
+dl.glossar, dl.begriffe, details.begriffe dl { margin: 4px 0 8px; }
+dl.begriffe, details.begriffe dl { font-size: 14px; }
+dl.glossar dt, dl.begriffe dt, details.begriffe dt { font-weight: 700; margin-top: 8px; }
+dl.glossar dd, dl.begriffe dd, details.begriffe dd { margin: 2px 0 0; }
+
+/* ---------- Legende ---------- */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.legend li { display: flex; align-items: center; gap: 6px; }
+.swatch {
+  width: 16px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1.5px solid currentColor;
+}
+.swatch.neu       { color: var(--neu);       background: var(--neu-bg); }
+.swatch.umgesetzt { color: var(--umgesetzt); background: var(--umgesetzt-bg); }
+.swatch.vorhanden { color: var(--vorhanden); background: var(--vorhanden-bg); }
+.swatch.raus      { color: var(--raus);      background: var(--raus-bg); }
+.swatch.offen     { color: var(--offen);     background: repeating-linear-gradient(45deg, var(--offen-bg) 0 3px, #fff 3px 6px); }
+
+/* ---------- Tabellen (kurz, handytauglich) ---------- */
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+}
+td { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+th { font-size: 13px; color: var(--muted); font-weight: 600; }
+td.nr, th.nr { width: 2.2em; text-align: center; font-weight: 700; }
+td.h, th.h { white-space: nowrap; color: var(--muted); }
+tr.is-neu td.nr       { color: var(--neu); }
+tr.is-umgesetzt td.nr { color: var(--umgesetzt); }
+tr.is-raus td         { color: var(--raus); }
+tr.is-offen td.nr     { color: var(--offen-text); }
+table.kompakt { font-size: 14px; }
+table.kompakt th, table.kompakt td { padding: 6px 5px; }
+h3.sub { margin-top: 16px; }
+
+/* ---------- Zeichnungen (SVG) ---------- */
+
+figure.drawing {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+figure.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 82vh;
+}
+figure.drawing figcaption {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* SVG-Bausteine. Einheit im viewBox: 1 = 1 cm. */
+svg { font-family: var(--font); }
+svg .korpus      { fill: var(--weiss); stroke: var(--korpus-linie); stroke-width: 1.2; }
+svg .korpus.graugruen { fill: #eef1ed; stroke: #5d6b5c; }
+svg .seite       { fill: #e7e5df; stroke: var(--korpus-linie); stroke-width: 0.6; }
+svg .boden       { fill: var(--vorhanden-bg); stroke: var(--vorhanden); stroke-width: 0.6; }
+svg .boden.neu   { fill: var(--neu); stroke: var(--neu); }
+svg .boden.umgesetzt { fill: var(--umgesetzt); stroke: var(--umgesetzt); }
+svg .schublade   { fill: var(--vorhanden-bg); stroke: var(--vorhanden); stroke-width: 0.8; }
+svg .schublade.neu { fill: var(--neu-bg); stroke: var(--neu); stroke-width: 1; }
+svg .korb        { fill: url(#korb-muster); stroke: var(--vorhanden); stroke-width: 0.8; }
+svg .korb.umgesetzt { stroke: var(--umgesetzt); stroke-width: 1.1; }
+svg .stange      { stroke: #555; stroke-width: 1.6; stroke-linecap: round; }
+svg .stange.umgesetzt { stroke: var(--umgesetzt); }
+svg .raus        { fill: none; stroke: var(--raus); stroke-width: 1; stroke-dasharray: 3 2; }
+svg .scharnier   { fill: #9aa0a6; stroke: #5f6368; stroke-width: 0.4; }
+svg .scharnier-zone { fill: var(--raus); opacity: 0.10; }
+svg .offen       { fill: url(#offen-muster); stroke: var(--offen); stroke-width: 0.8; stroke-dasharray: 2 1.5; }
+svg .augenhoehe  { fill: #fff6c9; opacity: 0.55; }
+svg .inhalt      { fill: #fff; stroke: #b9b5ab; stroke-width: 0.5; }
+svg .massstab    { stroke: #9a968c; stroke-width: 0.4; }
+svg .massstab-text { font-size: 3.4px; fill: #7a766c; }
+svg .nr-kreis    { fill: var(--ink); }
+svg .nr-kreis.neu { fill: var(--neu); }
+svg .nr-kreis.umgesetzt { fill: var(--umgesetzt); }
+svg .nr-text     { font-size: 4.2px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+svg .lbl         { font-size: 4.2px; fill: var(--ink); }
+svg .lbl-klein   { font-size: 3.4px; fill: var(--muted); }
+svg .lbl-fett    { font-size: 4.6px; font-weight: 700; fill: var(--ink); }
+svg .tuer        { fill: var(--graugruen); stroke: #5d6b5c; stroke-width: 0.8; }
+svg .tuer.weiss  { fill: var(--weiss); stroke: var(--korpus-linie); }
+svg .spiegel     { fill: #dfe8ee; stroke: #7d8f9b; stroke-width: 0.8; }
+svg a:hover .korpus, svg a:focus .korpus { stroke: var(--umgesetzt); stroke-width: 2; }
+
+/* ---------- Fotos ---------- */
+
+.photos {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.photos a { flex: 0 0 auto; text-decoration: none; color: var(--muted); }
+.photos img {
+  display: block;
+  height: 150px;
+  width: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #ddd;
+}
+.photos span { display: block; font-size: 12px; margin-top: 3px; text-align: center; }
+
+/* ---------- Checklisten ---------- */
+
+ul.check { list-style: none; padding: 0; margin: 6px 0; }
+ul.check li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+ul.check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 40px; }
+ul.check input[type="checkbox"] { width: 20px; height: 20px; margin-top: 1px; flex: 0 0 auto; }
+ul.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+/* ---------- Kleinkram ---------- */
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.nowrap { white-space: nowrap; }
+.mass  { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+footer.page-foot {
+  margin-top: 36px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media print {
+  body { background: #fff; }
+  .topnav, .toc { display: none; }
+  .card, figure.drawing { break-inside: avoid; }
+  /* Wisch-Container: im Druck ganze Zeichnung zeigen */
+  .wisch, .plan-scroll, .flow-scroll, .scroll-x, figure.drawing.breit { overflow: visible !important; }
+  figure.drawing svg, .plan-scroll svg, .flow-scroll svg, .scroll-x svg, .wisch svg { min-width: 0 !important; }
+  .photos { flex-wrap: wrap; overflow: visible; }
+  .photos img { height: 90px; }
+  a { color: inherit; }
+}
+
+/* ---------- Nur öffentliche Fassung: Platzhalter für nicht veröffentlichte Fotos ---------- */
+.foto-privat {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: 150px;
+  width: 150px;
+  padding: 0 10px;
+  border: 1px dashed var(--line, #ccc);
+  border-radius: 8px;
+  color: var(--muted, #777);
+  font-size: 13px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .foto-privat { height: 90px; width: 110px; font-size: 12px; }
+}

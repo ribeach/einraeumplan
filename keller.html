@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keller – Wohnung einrichten</title>
+<meta name="description" content="Keller: Vorschlag für Schwerlastregal, Gefrierschrank und Ladeplatz im Kellerabteil, mit Draufsicht, Platz für die Schneeschuhe, Checklisten zum Ausräumen und zum Saisonwechsel und offenen Punkten.">
+<meta property="og:title" content="Keller – Wohnung einrichten">
+<meta property="og:description" content="Kellerabteil: was bleibt, was rausgeht, wo Regal, Gefrierschrank und Ladeplatz hinkommen.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+<style>
+figure.drawing svg{max-width:460px;margin:0 auto}
+svg.plan .lbl-klein{font-size:8.2px} svg.plan .nr-text{font-size:8.6px} svg.plan .massstab{stroke-width:.7}
+svg.regal .lbl{font-size:7px} svg.regal .lbl-klein{font-size:6px} svg.regal .massstab-text{font-size:5.6px} svg.regal .nr-text{font-size:6.4px} svg.regal .massstab{stroke-width:.5}
+svg.ansicht .lbl-klein{font-size:7.6px} svg.ansicht .massstab-text{font-size:6.6px} svg.ansicht .nr-text{font-size:8px} svg.ansicht .massstab{stroke-width:.6}
+svg .fl-boden{fill:#fbfaf6;stroke:none}
+svg .fl-frei{fill:#e9f1f7;stroke:none}
+svg .fl-neu{fill:var(--neu-bg);stroke:var(--neu);stroke-width:1.2}
+svg .fl-bleibt{fill:var(--vorhanden-bg);stroke:var(--vorhanden);stroke-width:1}
+svg .fl-opt{fill:var(--opt-bg);stroke:var(--opt);stroke-width:1.2;stroke-dasharray:5 2}
+svg .fl-raus{fill:var(--raus-bg);stroke:var(--raus);stroke-width:1;stroke-dasharray:3 2}
+svg .wand-massiv{fill:#55524b}
+svg .wand-blech{fill:none;stroke:#7d7a72;stroke-width:1.8;stroke-dasharray:1.5 1.5}
+svg .wand-linie{stroke:#55524b;stroke-width:1.6}
+svg .fuge{stroke:#c9c5bb;stroke-width:.6}
+svg .tuer-bogen{fill:none;stroke:#7d7a72;stroke-width:.7;stroke-dasharray:3 2}
+svg .tuer-blatt{stroke:#333;stroke-width:2.2;stroke-linecap:round}
+svg .dose{fill:#ffd54f;stroke:#8a6d00;stroke-width:.8}
+svg .lbl-dose{fill:#7a5f00;font-weight:700}
+svg .lbl-frei{fill:#6f8296;font-style:italic}
+svg .lbl-offen{fill:var(--offen-text);font-weight:600}
+svg .zone-lade{fill:none;stroke:var(--offen);stroke-width:.9;stroke-dasharray:4 3}
+svg .bogen-neu{fill:none;stroke:var(--neu);stroke-width:.7;stroke-dasharray:3 2}
+svg .kabel{fill:none;stroke:#333;stroke-width:.9}
+svg .hinweislinie{fill:none;stroke:#333;stroke-width:.6}
+svg .pfosten{fill:#b9bdc1;stroke:#6b6b6b;stroke-width:.5}
+svg .inhalt.opt{fill:var(--opt-bg);stroke:var(--opt);stroke-width:.9;stroke-dasharray:4 1.5}
+svg .inhalt.neu{fill:var(--neu-bg);stroke:var(--neu);stroke-width:.8}
+svg .nr-kreis.k-raus{fill:var(--raus)} svg .nr-kreis.k-offen{fill:var(--offen)} svg .nr-kreis.k-opt{fill:var(--opt)}
+/* Eigene Kennzeichnung «optional in die Wohnung»: violett, gestrichelt (kein Konflikt mit Blau = umgesetzt) */
+:root{--opt:#6a1b9a;--opt-bg:#f3e5f5}
+.swatch.opt{color:var(--opt);background:var(--opt-bg);border-style:dashed}
+.badge.opt{color:var(--opt);background:var(--opt-bg)}
+tr.is-opt td.nr{color:var(--opt)}
+td .foto{display:block;font-size:12.5px;color:var(--muted)}
+ul.kurz{margin:6px 0;padding-left:20px} ul.kurz li{margin:3px 0}
+/* Saisonware: nur im Sommer im Keller (Schneeschuhe Paar 1, Stöcke) */
+svg .saison{fill:#eef4fb;stroke:#4a6f96;stroke-width:.8;stroke-dasharray:3 1.5}
+svg .platz{fill:none;stroke:#4a6f96;stroke-width:.6;stroke-dasharray:1.5 1.5}
+svg .lbl-saison{fill:#35587d;font-weight:600}
+.swatch.saison{color:#4a6f96;background:#eef4fb;border-style:dashed}
+.badge.saison{color:#35587d;background:#eef4fb}
+button.reset{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="korb-muster" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff"/><path d="M0 1.5H3M1.5 0V3" stroke="#a9a9a9" stroke-width="0.35"/></pattern>
+<pattern id="offen-muster" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fff"/><rect width="1.5" height="3" fill="#ffe0c2"/></pattern>
+</defs></svg>
+<nav class="topnav" aria-label="Seiten"><ul>
+ <li><a href="index.html">Übersicht</a></li>
+ <li><a href="buero.html">Büro</a></li>
+ <li><a href="schlafzimmer.html">Schlafzimmer</a></li>
+ <li><a href="kueche.html">Küche</a></li>
+ <li><a href="wohnen-eingang.html">Wohnen &amp; Eingang</a></li>
+ <li><a href="bad-wc.html">Bad &amp; WC</a></li>
+ <li><a href="umbau-skubb.html">Umbau &amp; SKUBB</a></li>
+ <li><a href="keller.html" aria-current="page">Keller</a></li>
+</ul></nav>
+<main>
+<h1>Keller</h1>
+<p class="lead">Ziel fürs Kellerabteil: ein Schwerlastregal und ein Gefrierschrank, dazu ein kleiner Ladeplatz. Die Umzugskisten kommen in der ersten Woche raus. Regal und Gefrierschrank sind ein <strong>Vorschlag</strong> und noch nicht gekauft.</p>
+<p class="lesehilfe">So lesen: Nummer oder Buchstabe im Kreis = Zeile in der Tabelle daneben. Masse in cm, Höhen ab Boden. «ca.» = geschätzt, nicht gemessen. Orange = noch messen oder entscheiden. Fachbegriffe erklärt das <a href="index.html#glossar">Glossar</a>.</p>
+
+<div class="callout" id="zuerst">
+<h2>Zuerst erledigen</h2>
+<p>Erst danach Regal und Gefrierschrank kaufen.</p>
+<ul class="todo">
+<li><span class="verb">Messen:</span> Sobald die Kisten draussen sind (<a href="#ausraeumen">Checkliste</a>): Breite (ca. 210), Tiefe (ca. 235), Höhe (ca. 240, Lochblech bis ca. 220). Tür: Durchgangsbreite (ca. 85), Abstand Türband bis rechte Wand (ca. 65). Höhe der Steckdosen S1 (bei der Tür) und S2 (Rückwand links).</li>
+<li><span class="verb">Testen:</span> Führen S1 und S2 Dauerstrom? Lämpchen einstecken, Ganglicht ausgehen lassen, nachsehen.</li>
+<li><span class="verb">Verwaltung fragen:</span> Gefrierschrank und Ladeplatz erlaubt? Strom über Wohnungszähler oder Allgemeinstrom? Dübel in der Rückwand erlaubt?</li>
+<li><span class="verb">Temperatur:</span> Min/Max-Thermometer 1–2 Wochen ins Abteil legen. Unter 10 °C ändert die Gerätewahl und das Laden.</li>
+</ul>
+<p class="small">Alle Masse auf dieser Seite sind aus den Fotos IMG_0805–IMG_0808 und IMG_0810 geschätzt.</p>
+</div>
+
+<details class="begriffe"><summary>Begriffe auf dieser Seite</summary>
+<dl>
+<dt>Abteil</dt><dd>Das eigene Kellerabteil, vorne mit Gittertür, seitlich Lochblech-Wände.</dd>
+<dt>Lochblech</dt><dd>Gelochte Blechwand zwischen den Abteilen. Nicht anbohren und nichts daran hängen.</dd>
+<dt>Band</dt><dd>Türband, also das Scharnier der Gittertür (in der Draufsicht unten rechts).</dd>
+<dt>S1, S2</dt><dd>Die zwei Steckdosen im Abteil: S1 vorne bei der Tür, S2 hinten links an der Rückwand.</dd>
+<dt>Steckregal</dt><dd>Metallregal ohne Schrauben, die Böden werden in die Pfosten gesteckt.</dd>
+<dt>Eurobox</dt><dd>Stapelbare Kunststoffkiste im Normmass, z.B. 60×40 oder 40×30.</dd>
+<dt>Kippsicherung</dt><dd>Winkel oder Band, das ein Regal an der Wand gegen Umfallen sichert.</dd>
+<dt>Klimaklasse</dt><dd>Angabe auf dem Typenschild, bei welcher Raumtemperatur ein Kühl- oder Gefriergerät richtig arbeitet (SN = ab +10 °C).</dd>
+<dt>NoFrost</dt><dd>Gefriergerät, das nicht vereist und nicht von Hand abgetaut werden muss.</dd>
+<dt>Hosenauszug</dt><dd>Ausziehbarer Rahmen zum Aufhängen von Hosen, kommt aus dem Büro-Schrank.</dd>
+</dl>
+</details>
+
+<ul class="toc">
+<li><a href="#ziel">Nachher</a></li>
+<li><a href="#vorher">Vorher</a></li>
+<li><a href="#regal">Regal</a></li>
+<li><a href="#gefrierschrank">Gefrierschrank</a></li>
+<li><a href="#ausraeumen">Ausräumen</a></li>
+<li><a href="#aus-wohnung">Aus der Wohnung</a></li>
+<li><a href="#saisonwechsel">Saisonwechsel</a></li>
+<li><a href="#offen">Offene Punkte</a></li>
+</ul>
+
+<ul class="legend">
+<li><span class="swatch neu"></span>neu, noch nicht gekauft (Vorschlag)</li>
+<li><span class="swatch umgesetzt"></span>vorhanden, aus der Wohnung umgesetzt</li>
+<li><span class="swatch vorhanden"></span>vorhanden, bleibt im Abteil</li>
+<li><span class="swatch opt"></span>optional: in die Wohnung oder bleibt</li>
+<li><span class="swatch saison"></span>nur im Sommer im Keller (Schneeschuhe)</li>
+<li><span class="swatch raus"></span>kommt raus</li>
+<li><span class="swatch offen"></span>offen: messen oder entscheiden</li>
+</ul>
+
+<section class="card" id="ziel">
+<h2>Nachher: so soll das Abteil aussehen <span class="badge offen">Vorschlag</span></h2>
+<p><strong>Kurzfazit:</strong> Regal an die rechte Wand hinten, Gefrierschrank hinten links an Steckdose S2, Ladeplatz vorne links an S1. Die Mitte bleibt als Laufzone frei, der Türschwenk auch.</p>
+<div class="cab-section">
+<figure class="drawing">
+<svg class="plan" viewBox="-36 -28 258 290" role="img" aria-labelledby="t-ziel"><title id="t-ziel">Draufsicht Kellerabteil nachher: Regal rechts hinten (mit festem Platz für die Schneeschuhe), Gefrierschrank hinten links, Ladeplatz vorne links</title><defs><clipPath id="clip-raum"><rect x="0" y="0" width="210" height="235"/></clipPath></defs><rect class="fl-boden" x="0" y="0" width="210" height="235"/><rect class="fl-frei" x="62" y="67" width="104" height="168" /><text class="lbl-klein lbl-frei" x="114" y="97" text-anchor="middle">Laufzone frei</text><circle class="zone-lade" cx="28" cy="207" r="120" clip-path="url(#clip-raum)"/><text class="lbl-klein lbl-offen" x="36" y="138">1 m frei um Platte</text><rect class="fl-neu" x="5" y="8" width="56" height="58" /><path class="bogen-neu" d="M61 66A56 56 0 0 1 5 122"/><circle class="nr-kreis neu" cx="33" cy="33" r="7"/><text class="nr-text" x="33" y="33">2</text><text class="lbl-klein" x="33" y="52" text-anchor="middle">56×58</text><rect class="fl-bleibt" x="66" y="3" width="60" height="60" /><circle class="nr-kreis" cx="96" cy="29" r="7"/><text class="nr-text" x="96" y="29">4</text><text class="lbl-klein" x="96" y="48" text-anchor="middle">2 Stühle</text><rect class="fl-neu" x="168" y="2" width="40" height="120" /><circle class="nr-kreis neu" cx="188" cy="16" r="7"/><text class="nr-text" x="188" y="16">1</text><circle class="nr-kreis" cx="188" cy="44" r="7"/><text class="nr-text" x="188" y="44">11</text><circle class="nr-kreis" cx="188" cy="72" r="7"/><text class="nr-text" x="188" y="72">8</text><circle class="nr-kreis k-opt" cx="188" cy="100" r="7"/><text class="nr-text" x="188" y="100">9</text><rect class="fl-bleibt" x="156" y="127" width="35" height="60" /><circle class="nr-kreis" cx="173.5" cy="157" r="7"/><text class="nr-text" x="173.5" y="157">7</text><rect class="fl-bleibt" x="194" y="157" width="14" height="73" /><circle class="nr-kreis" cx="201" cy="193" r="6.5"/><text class="nr-text" x="201" y="193">5</text><rect class="fl-bleibt" x="150" y="224" width="42" height="9" /><path class="hinweislinie" d="M171 224V214"/><circle class="nr-kreis" cx="171" cy="207" r="7"/><text class="nr-text" x="171" y="207">6</text><rect class="fl-neu" x="8" y="187" width="40" height="40" /><rect class="fl-bleibt" x="13" y="212" width="20" height="10"/><rect class="fl-bleibt" x="13" y="193" width="30" height="9" rx="3"/><path class="kabel" d="M33 217C44 217 50 222 51 228"/><circle class="nr-kreis neu" cx="28" cy="207" r="7"/><text class="nr-text" x="28" y="207">3</text><rect class="offen" x="3" y="129" width="12" height="46" /><circle class="nr-kreis" cx="27" cy="152" r="7"/><text class="nr-text" x="27" y="152">10</text><rect class="wand-massiv" x="-2" y="-6" width="214" height="6"/><path class="wand-blech" d="M0 0V235H60M145 235H210V0"/><path class="tuer-bogen" d="M60 235A85 85 0 0 1 145 150"/><line class="tuer-blatt" x1="145" y1="235" x2="145.0" y2="150.0"/><circle cx="145" cy="235" r="2" fill="#333"/><rect class="dose" x="47" y="228" width="8" height="6"/><rect class="dose" x="11" y="1" width="8" height="6"/><path class="massstab" d="M0 -16H210M0 -19V-13M210 -19V-13"/><text class="lbl-klein" x="117.0" y="-19" text-anchor="middle">Breite ca. 210 – messen</text><path class="massstab" d="M-16 0V235M-19 0H-13M-19 235H-13"/><text class="lbl-klein" transform="translate(-20 117.5) rotate(-90)" text-anchor="middle">Tiefe ca. 235 – messen</text><text class="lbl-klein lbl-dose" x="15" y="-8" text-anchor="middle">S2</text><text class="lbl-klein lbl-dose" x="46" y="245" text-anchor="middle">S1</text><text class="lbl-klein" x="102" y="245" text-anchor="middle">Tür ca. 85</text><text class="lbl-klein" x="102" y="256" text-anchor="middle">Gang</text><text class="lbl-klein" x="178" y="245" text-anchor="middle">Band</text></svg>
+<figcaption>Draufsicht, 1 Einheit = 1 cm, Blick vom Gang (unten) zur massiven Rückwand (oben). Gelb = Steckdosen S1/S2. Orange gestrichelt = ca. 1 m um die Ladeplatte, darin nichts Brennbares. Die Tür ist 90° offen gezeichnet.</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th>Was</th><th>Wo, Mass (ca.)</th></tr></thead>
+<tbody>
+<tr class="is-neu"><td class="nr">1</td><td>Schwerlastregal <span class="badge neu">neu</span></td><td>120×40, 180 hoch. Rechte Wand, hinten an der Rückwand, ab ca. 113 cm hinter der Tür. <a href="#regal">Details</a></td></tr>
+<tr class="is-neu"><td class="nr">2</td><td>Gefrierschrank <span class="badge neu">neu</span></td><td>Tischgerät 56×58, 85 hoch. Hinten links an S2, 5–10 cm Luft zur Rückwand. <a href="#gefrierschrank">Details</a></td></tr>
+<tr class="is-neu"><td class="nr">3</td><td>Ladeplatz <span class="badge neu">neu</span></td><td>Steinplatte 40×40 auf Metallgestell (Hüfthöhe), vorne links an S1.</td></tr>
+<tr><td class="nr">4</td><td>2 gelbe Stühle <span class="badge vorhanden">bleibt</span></td><td>Gestapelt (Sitz auf Sitz), 60×60, 135 hoch. Rückwand Mitte, mit Tuch abgedeckt.</td></tr>
+<tr><td class="nr">5</td><td>Werkstattwagen <span class="badge vorhanden">bleibt</span></td><td>Geklappt hochkant (73×15) an der rechten Wand hinter der Tür.</td></tr>
+<tr><td class="nr">6</td><td>Trittleiter <span class="badge vorhanden">bleibt</span></td><td>Geklappt hinter der Tür an der Frontwand.</td></tr>
+<tr><td class="nr">7</td><td>Veloträger <span class="badge vorhanden">bleibt</span></td><td>35×60 am Boden vor der Regal-Stirnseite. Ca. 15–20 kg, deshalb nicht ins Regal heben.</td></tr>
+<tr><td class="nr">8</td><td>Im Regal <span class="badge vorhanden">bleibt</span></td><td>2 Euroboxen, grosse und kleine Kühlbox.</td></tr>
+<tr class="is-opt"><td class="nr">9</td><td>Im Regal <span class="badge opt">optional</span></td><td>Küchenmaschine und silberner Koffer, falls sie nicht in die Wohnung wandern.</td></tr>
+<tr class="is-offen"><td class="nr">10</td><td>Reserve <span class="badge offen">offen</span></td><td>Linke Wand, im 1-m-Umkreis des Ladeplatzes: nichts Brennbares. Höchstens die grosse Leiter (siehe <a href="#aus-wohnung">Aus der Wohnung</a>), sonst frei lassen.</td></tr>
+<tr><td class="nr">11</td><td>Schneeschuhe + Stöcke <span class="badge vorhanden">bleibt</span></td><td>Fester Platz im Regal, oberste Ebene (4), hinterer Teil (von vorne gesehen links). Paar 2 in der grünen Tasche bleibt immer hier. Im Sommer kommen Paar 1 und die Stöcke aus dem Auto dazu. <a href="#saisonwechsel">Saisonwechsel</a></td></tr>
+</tbody></table></div>
+<div class="callout info">
+<p><strong>Werkstattwagen und grosse Kühlbox:</strong> Die Kühlbox kommt vom Wagen ins Regal, der Wagen wird geklappt. Aufgeklappt mit Kühlbox bräuchte er 73×48 cm Boden, die es neben Regal und Gefrierschrank nicht gibt.</p>
+</div>
+<p class="small muted">Hinter der Tür stehen Wagen, Tritt und Veloträger. Die Tür geht dann noch ca. 90–100° auf statt bis zum Wandhaken. Um heranzukommen: eintreten, Tür anlehnen.</p>
+</div>
+</div>
+
+<h3 class="sub">Ladeplatz (Nr 3)</h3>
+<div class="callout warn">
+<p><strong>Am Ladeplatz nur laden, nichts lagern.</strong></p>
+</div>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Platz</th><td>Ca. 40×30 cm für das Ladegerät, an Steckdose S1 am Türpfosten (vom Gang aus links der Tür, IMG_0807): sichtbar und im Notfall schnell draussen.</td></tr>
+<tr><th>Unterlage</th><td>Nicht brennbar: Stein- oder Keramikplatte ca. 40×40. <span class="badge offen">Vorschlag</span> Am besten in Hüfthöhe auf einem freistehenden Metallgestell mit Luft rundherum, z.B. das schwarze Gestell aus IMG_0810, falls es stabil steht. Nicht ins Regal zu Boxen und Taschen. Notlösung: Platte am Boden.</td></tr>
+<tr><th>Abstand</th><td>Ca. 1 m frei von Kartons, Taschen, Polstern und Textilien. Nichts darüber. Nicht auf oder direkt neben dem Gefrierschrank (Abluft).</td></tr>
+<tr><th>Laden</th><td>Nicht unbeaufsichtigt über Nacht.</td></tr>
+<tr><th>Temperatur</th><td>Die Hersteller nennen meist ca. 10–30 °C zum Laden, die Angabe im Handbuch gilt.</td></tr>
+<tr><th>Strom</th><td>Ladegerät an S1, Gefrierschrank an S2. So zieht niemand versehentlich den Gefrierschrank aus.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" id="vorher">
+<h2>Vorher: so sieht das Abteil heute aus</h2>
+<p><strong>Kurzfazit:</strong> Links stapeln sich die Umzugskisten, hinten und rechts steht der Rest lose. Grob nach den Fotos gezeichnet.</p>
+<div class="cab-section">
+<figure class="drawing">
+<svg class="plan" viewBox="-36 -28 258 290" role="img" aria-labelledby="t-vor"><title id="t-vor">Draufsicht Kellerabteil vorher (grob, nach Fotos)</title><rect class="fl-boden" x="0" y="0" width="210" height="235"/><rect class="fl-raus" x="2" y="132" width="75" height="41" /><rect class="fl-raus" x="2" y="89" width="75" height="41" /><rect class="fl-raus" x="2" y="46" width="75" height="41" /><rect class="fl-raus" x="2" y="2" width="41" height="42" /><rect class="fl-raus" x="4" y="176" width="62" height="43" /><circle class="nr-kreis k-raus" cx="39" cy="110" r="7"/><text class="nr-text" x="39" y="110">A</text><rect class="fl-bleibt" x="8" y="182" width="54" height="33" /><circle class="nr-kreis" cx="35" cy="198" r="7"/><text class="nr-text" x="35" y="198">B</text><rect class="fl-bleibt" x="10" y="225" width="40" height="8" /><path class="hinweislinie" d="M70 229H52"/><circle class="nr-kreis" cx="77" cy="223" r="6.5"/><text class="nr-text" x="77" y="223">C</text><rect class="fl-bleibt" x="80" y="17" width="25" height="40" /><circle class="nr-kreis" cx="92" cy="40" r="6.5"/><text class="nr-text" x="92" y="40">D</text><rect class="offen" x="98" y="3" width="50" height="35" /><circle class="nr-kreis k-offen" cx="124" cy="20" r="7"/><text class="nr-text" x="124" y="20">E</text><rect class="fl-bleibt" x="151" y="4" width="56" height="58" /><circle class="nr-kreis" cx="179" cy="33" r="7"/><text class="nr-text" x="179" y="33">F</text><rect class="fl-bleibt" x="110" y="70" width="48" height="73" /><circle class="nr-kreis" cx="134" cy="107" r="7"/><text class="nr-text" x="134" y="107">G</text><rect class="fl-opt" x="82" y="83" width="23" height="40" /><circle class="nr-kreis k-opt" cx="93.5" cy="103" r="6.5"/><text class="nr-text" x="93.5" y="103">H</text><rect class="fl-opt" x="162" y="99" width="44" height="44" /><circle class="nr-kreis k-opt" cx="184" cy="121" r="7"/><text class="nr-text" x="184" y="121">I</text><rect class="offen" x="164" y="67" width="40" height="28" /><circle class="nr-kreis k-offen" cx="184" cy="81" r="6.5"/><text class="nr-text" x="184" y="81">J</text><rect class="offen" x="108" y="41" width="40" height="26" /><circle class="nr-kreis k-offen" cx="128" cy="54" r="6.5"/><text class="nr-text" x="128" y="54">K</text><rect class="wand-massiv" x="-2" y="-6" width="214" height="6"/><path class="wand-blech" d="M0 0V235H60M145 235H210V0"/><path class="tuer-bogen" d="M60 235A85 85 0 0 1 145 150"/><line class="tuer-blatt" x1="145" y1="235" x2="199.6" y2="169.9"/><circle cx="145" cy="235" r="2" fill="#333"/><rect class="dose" x="47" y="228" width="8" height="6"/><rect class="dose" x="11" y="1" width="8" height="6"/><path class="massstab" d="M0 -16H210M0 -19V-13M210 -19V-13"/><text class="lbl-klein" x="117.0" y="-19" text-anchor="middle">Breite ca. 210 – messen</text><path class="massstab" d="M-16 0V235M-19 0H-13M-19 235H-13"/><text class="lbl-klein" transform="translate(-20 117.5) rotate(-90)" text-anchor="middle">Tiefe ca. 235 – messen</text><text class="lbl-klein lbl-dose" x="15" y="-8" text-anchor="middle">S2</text><text class="lbl-klein lbl-dose" x="46" y="245" text-anchor="middle">S1</text><text class="lbl-klein" x="102" y="245" text-anchor="middle">Tür ca. 85</text><text class="lbl-klein" x="102" y="256" text-anchor="middle">Gang</text><text class="lbl-klein" x="178" y="245" text-anchor="middle">Band</text></svg>
+<figcaption>Draufsicht vorher (grob), 1 Einheit = 1 cm. Die Tür steht ganz offen an der rechten Wand, wie auf IMG_0805. Rot gestrichelt = kommt raus, violett = optional in die Wohnung, orange = noch entscheiden.</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th>Was</th><th>Foto</th></tr></thead>
+<tbody>
+<tr class="is-raus"><td class="nr">A</td><td>Umzugskisten (Typ CARGO XXL, je 75×41×42), ca. 8–10 Stück, gestapelt <span class="badge raus">raus</span></td><td>IMG_0805, IMG_0807</td></tr>
+<tr><td class="nr">B</td><td>Veloträger, auf einer Kiste</td><td>IMG_0807</td></tr>
+<tr><td class="nr">C</td><td>Trittleiter, bei S1</td><td>IMG_0807</td></tr>
+<tr><td class="nr">D</td><td>Kleine Kühlbox (blau)</td><td>IMG_0806</td></tr>
+<tr class="is-offen"><td class="nr">E</td><td>Gelbe Ullared-Tasche auf schwarzem Metallgestell</td><td>IMG_0806, IMG_0810</td></tr>
+<tr><td class="nr">F</td><td>2 gelbe Stühle, der obere kopfüber</td><td>IMG_0806</td></tr>
+<tr><td class="nr">G</td><td>Werkstattwagen, darauf grosse Kühlbox und 2 Euroboxen</td><td>IMG_0805</td></tr>
+<tr class="is-opt"><td class="nr">H</td><td>Silberner Koffer <span class="badge opt">optional</span></td><td>IMG_0805</td></tr>
+<tr class="is-opt"><td class="nr">I</td><td>Küchenmaschine im Karton, darauf Taschen, u.a. die grüne Tasche mit den Schneeschuhen (Paar 2) <span class="badge opt">optional</span></td><td>IMG_0805</td></tr>
+<tr class="is-offen"><td class="nr">J</td><td>Violetter Wäschekorb</td><td>IMG_0810</td></tr>
+<tr class="is-offen"><td class="nr">K</td><td>Am Boden: blaues Kabel, rote Kiste, Stiele, Schirm, Filzdecke</td><td>IMG_0810</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="photos">
+<a href="bilder/IMG_0805.jpg"><img src="bilder/klein/IMG_0805.jpg" alt="Kellerabteil vom Gang aus: Kisten links, Stühle und Euroboxen hinten" loading="lazy"><span>IMG_0805</span></a>
+<a href="bilder/IMG_0806.jpg"><img src="bilder/klein/IMG_0806.jpg" alt="Rückwand mit Steckdose S2, Ullared-Tasche und gelben Stühlen" loading="lazy"><span>IMG_0806</span></a>
+<a href="bilder/IMG_0807.jpg"><img src="bilder/klein/IMG_0807.jpg" alt="Vorne links: Steckdose S1, Trittleiter, Veloträger auf einer Kiste" loading="lazy"><span>IMG_0807</span></a>
+<a href="bilder/IMG_0808.jpg"><img src="bilder/klein/IMG_0808.jpg" alt="Hintere Ecke mit Steckdose S2 und Stielen" loading="lazy"><span>IMG_0808</span></a>
+<a href="bilder/IMG_0810.jpg"><img src="bilder/klein/IMG_0810.jpg" alt="Boden hinten: blaues Kabel, rote Kiste, Wäschekorb, Stiele" loading="lazy"><span>IMG_0810</span></a>
+</div>
+</section>
+
+<section class="card" id="regal">
+<h2>Schwerlastregal <span class="badge offen">Vorschlag</span></h2>
+<p><strong>Kurzfazit:</strong> Ein verzinktes Steckregal ca. 120×40, 180 hoch, mit 4 Böden. Kleinteile in geschlossene Boxen mit Deckel und Etikett, Sperriges lose.</p>
+<div class="cab-section">
+<figure class="drawing">
+<svg class="regal" viewBox="-24 -14 240 234" role="img" aria-labelledby="t-regal"><title id="t-regal">Frontansicht Schwerlastregal 120×40×180 mit 4 Ebenen (Vorschlag), oben links der feste Platz für Schneeschuhe und Stöcke</title><line class="massstab" x1="-9" y1="205" x2="-4" y2="205"/><text class="massstab-text" x="-11" y="207" text-anchor="end">0</text><line class="massstab" x1="-6.5" y1="195" x2="-4" y2="195"/><line class="massstab" x1="-6.5" y1="185" x2="-4" y2="185"/><line class="massstab" x1="-6.5" y1="175" x2="-4" y2="175"/><line class="massstab" x1="-6.5" y1="165" x2="-4" y2="165"/><line class="massstab" x1="-9" y1="155" x2="-4" y2="155"/><text class="massstab-text" x="-11" y="157" text-anchor="end">50</text><line class="massstab" x1="-6.5" y1="145" x2="-4" y2="145"/><line class="massstab" x1="-6.5" y1="135" x2="-4" y2="135"/><line class="massstab" x1="-6.5" y1="125" x2="-4" y2="125"/><line class="massstab" x1="-6.5" y1="115" x2="-4" y2="115"/><line class="massstab" x1="-9" y1="105" x2="-4" y2="105"/><text class="massstab-text" x="-11" y="107" text-anchor="end">100</text><line class="massstab" x1="-6.5" y1="95" x2="-4" y2="95"/><line class="massstab" x1="-6.5" y1="85" x2="-4" y2="85"/><line class="massstab" x1="-6.5" y1="75" x2="-4" y2="75"/><line class="massstab" x1="-6.5" y1="65" x2="-4" y2="65"/><line class="massstab" x1="-9" y1="55" x2="-4" y2="55"/><text class="massstab-text" x="-11" y="57" text-anchor="end">150</text><line class="massstab" x1="-6.5" y1="45" x2="-4" y2="45"/><line class="massstab" x1="-6.5" y1="35" x2="-4" y2="35"/><line class="massstab" x1="-6.5" y1="25" x2="-4" y2="25"/><line class="massstab" x1="-6.5" y1="15" x2="-4" y2="15"/><line class="massstab" x1="-9" y1="5" x2="-4" y2="5"/><text class="massstab-text" x="-11" y="7" text-anchor="end">200</text><line class="massstab" x1="-4" y1="205" x2="-4" y2="5"/><line class="massstab" x1="-10" y1="205" x2="205" y2="205"/><rect class="augenhoehe" x="0" y="51" width="120" height="50" /><rect class="pfosten" x="0" y="25" width="3.5" height="180" /><rect class="pfosten" x="116.5" y="25" width="3.5" height="180" /><rect class="boden neu" x="3.5" y="200" width="113" height="3" /><rect class="boden neu" x="3.5" y="147" width="113" height="3" /><rect class="boden neu" x="3.5" y="101" width="113" height="3" /><rect class="boden neu" x="3.5" y="51" width="113" height="3" /><rect class="inhalt" x="5" y="160" width="60" height="40" /><text class="lbl-klein" x="35" y="183" text-anchor="middle">Kühlbox gross</text><rect class="inhalt" x="68" y="160" width="25" height="40" /><text class="lbl-klein" x="80.5" y="183" text-anchor="middle">klein</text><text class="lbl-klein lbl-frei" x="105" y="183" text-anchor="middle">frei</text><rect class="inhalt" x="5" y="115" width="60" height="32" /><text class="lbl-klein" x="35" y="134" text-anchor="middle">Eurobox 1</text><rect class="inhalt opt" x="67" y="112" width="48" height="35" /><text class="lbl-klein" x="91" y="122" text-anchor="middle">Küchen-</text><text class="lbl-klein" x="91" y="129.5" text-anchor="middle">maschine</text><text class="lbl-klein" x="91" y="139" text-anchor="middle">optional</text><rect class="inhalt" x="5" y="69" width="60" height="32" /><text class="lbl-klein" x="35" y="88" text-anchor="middle">Eurobox 2</text><rect class="offen" x="12" y="58" width="45" height="11" /><text class="lbl-klein" x="34.5" y="66.4" text-anchor="middle">rote Kiste</text><rect class="inhalt neu" x="72" y="79" width="40" height="22" /><text class="lbl-klein" x="92" y="93" text-anchor="middle">Box neu</text><rect class="inhalt neu" x="72" y="57" width="40" height="22" /><text class="lbl-klein" x="92" y="71" text-anchor="middle">Box neu</text><rect class="platz" x="4.5" y="5.5" width="66" height="43"/><text class="lbl-klein lbl-saison" x="37.5" y="2.5" text-anchor="middle">Schneeschuhe</text><rect class="saison" x="6" y="13" width="63" height="15.5" rx="3"/><text class="lbl-klein lbl-saison" x="37.5" y="19.6" text-anchor="middle">Sommer: Paar 1</text><text class="lbl-klein lbl-saison" x="37.5" y="26" text-anchor="middle">+ Stöcke quer</text><rect class="inhalt" x="6" y="29" width="63" height="18.5" rx="4"/><text class="lbl-klein" x="37.5" y="36.6" text-anchor="middle">grüne Tasche</text><text class="lbl-klein" x="37.5" y="44" text-anchor="middle">Paar 2 · bleibt</text><rect class="inhalt opt" x="72" y="24.5" width="40" height="23" /><text class="lbl-klein" x="92" y="34" text-anchor="middle">Koffer</text><text class="lbl-klein" x="92" y="42" text-anchor="middle">optional</text><rect class="offen" x="73" y="-6" width="38" height="30" rx="5"/><text class="lbl-klein" x="92" y="7" text-anchor="middle">Ullared-</text><text class="lbl-klein" x="92" y="14" text-anchor="middle">Tasche</text><line class="stange umgesetzt" x1="8" y1="49.4" x2="108" y2="49.4"/><circle class="nr-kreis " cx="130" cy="33" r="5.5"/><text class="nr-text" x="130" y="33">4</text><text class="lbl" x="139" y="32">Leichtes, Seltenes</text><text class="lbl-klein" x="139" y="40">Boden ca. 154</text><text class="lbl-klein" x="139" y="47">links Schneeschuhe</text><circle class="nr-kreis " cx="130" cy="77" r="5.5"/><text class="nr-text" x="130" y="77">3</text><text class="lbl" x="139" y="76">Griffhöhe: Boxen</text><text class="lbl-klein" x="139" y="84">Boden ca. 104</text><circle class="nr-kreis " cx="130" cy="125" r="5.5"/><text class="nr-text" x="130" y="125">2</text><text class="lbl" x="139" y="124">Hüfthöhe</text><text class="lbl-klein" x="139" y="132">Boden ca. 58</text><circle class="nr-kreis " cx="130" cy="177" r="5.5"/><text class="nr-text" x="130" y="177">1</text><text class="lbl" x="139" y="176">Sperriges</text><text class="lbl-klein" x="139" y="184">Boden ca. 5</text><text class="lbl-klein" x="60" y="216" text-anchor="middle">120 breit · 40 tief · 180 hoch</text></svg>
+<figcaption>Frontansicht, 1 Einheit = 1 cm. Ebene 1 = unten, Ebene 4 = oben. Bodenhöhen sind ein Vorschlag (ca.), das Steckraster gibt die genauen Höhen vor. Gelb hinterlegt = Griffhöhe. Blau gestrichelt = fester Platz für die Schneeschuhe; hellblau = kommt nur im Sommer dazu.</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th class="h">Höhe</th><th>Teil</th><th>Inhalt</th></tr></thead>
+<tbody>
+<tr class="is-neu"><td class="nr">4</td><td class="h">ca. 154</td><td class="nowrap">Boden</td><td>Leichtes und Seltenes.<br><strong>Links: fester Platz «Schneeschuhe + Stöcke»</strong> <span class="badge vorhanden">bleibt</span> Grüne Tasche mit Paar 2. Im Sommer kommen Paar 1 und die Stöcke dazu (<a href="#saisonwechsel">Saisonwechsel</a>).<br><strong>Rechts:</strong> <span class="badge opt">optional</span> silberner Koffer, darauf Ullared-Tasche (nur Textilien) und Filzdecken.<br><strong>Zuunterst flach:</strong> <span class="badge umgesetzt">aus dem Büro</span> Kleiderstange 100, Hosenauszug (ragt ca. 18 vor).<br><span class="small muted">Schneeschuhe ca. 60×25×15 pro Paar, Stöcke zusammengeschoben ca. 65–70 lang, quer. Ohne Koffer liegt die Tasche direkt auf dem Boden. Nach oben offen, ganz oben mit der Trittleiter.</span></td></tr>
+<tr class="is-neu"><td class="nr">3</td><td class="h">ca. 104</td><td class="nowrap">Boden</td><td>Eurobox 2, darauf die rote Kiste. Daneben 2 neue Boxen mit Deckel, z.B. «Haushalt» und «Technik/Kabel». <span class="small muted">Fach ca. 47 hoch.</span></td></tr>
+<tr class="is-neu"><td class="nr">2</td><td class="h">ca. 58</td><td class="nowrap">Boden</td><td>Eurobox 1. <span class="badge opt">optional</span> Küchenmaschine im Karton. Wandert sie in die Wohnung: Platz für 2 weitere Boxen («Saison», «Camping/Picknick»). <span class="small muted">Fach ca. 43 hoch.</span></td></tr>
+<tr class="is-neu"><td class="nr">1</td><td class="h">ca. 5</td><td class="nowrap">Boden</td><td>Grosse und kleine Kühlbox. Darin die Kühlakkus (ausser 2) und die übrigen Thermoskannen. <span class="small muted">Fach ca. 50 hoch.</span></td></tr>
+</tbody></table></div>
+<div class="callout info">
+<p><strong>Lose oder in Boxen?</strong></p>
+<ul class="kurz">
+<li><strong>Boxen mit Deckel</strong> für alles Kleine: Durch das Lochblech kommt Staub, und ein Keller kann feucht sein. Offene Kartons ziehen Feuchte und fallen zusammen.</li>
+<li><strong>Lose</strong> nur Grosses, das selbst dicht ist: Kühlboxen, Euroboxen, Koffer.</li>
+<li><strong>1 Box = 1 Kategorie.</strong> Etikett mit Inhalt und Datum an die Seite, die nach vorne zeigt.</li>
+<li><strong>Textilien</strong> nur in geschlossener Tasche oder Box, sonst lieber in die Wohnung.</li>
+</ul>
+</div>
+<p><strong>Warum 120×40?</strong> 40 tief reicht für Eurobox (60×40) und Kühlbox (60×38) quer. 120 lang passt zwischen Türschwenk und Rückwand. Zwischen den Pfosten bleiben nur ca. 112 cm: pro Ebene also 1 Eurobox (60) plus ein Teil bis ca. 50 breit, nicht 2 Euroboxen nebeneinander.</p>
+<p><strong>Neue Boxen:</strong> 2–4 Stück mit Deckel, höchstens 40 breit und 22 hoch (z.B. Eurobox 40×30×22). Erst kaufen, wenn die Umzugskisten sortiert sind und klar ist, wie viel bleibt.</p>
+</div>
+</div>
+
+<h3 class="sub">Aufstellen</h3>
+<ul class="kurz">
+<li><strong>Kippsicherung:</strong> Stirnseite an die massive Rückwand, dort mit einem Winkel sichern (vorher die Verwaltung fragen). Lochblech nie anbohren oder belasten.</li>
+<li><strong>Ohne Bohren:</strong> Schweres nach unten, Regal an die Rückwand schieben.</li>
+<li><strong>Feuchte:</strong> MDF-Böden vertragen keine Nässe. Regal 1–2 cm von der Wand abrücken, Füsse auf Gummi oder Kunststoff, ein Hygrometer hinlegen.</li>
+<li><strong>Länge 150</strong> nur, wenn die Abteiltiefe gemessen mindestens 245 cm beträgt.</li>
+</ul>
+
+<h3 class="sub">Regal-Optionen</h3>
+<p class="small muted">Beispiele, keine Empfehlung eines bestimmten Händlers. Preise und Links: Stand Dezember 2026, vor Kauf prüfen (meist aus Suchresultaten, IKEA BROR auf ikea.ch geprüft).</p>
+<div class="table-wrap"><table class="kompakt">
+<thead><tr><th>Händler, Modell</th><th>B×T×H</th><th>Traglast</th><th>CHF</th></tr></thead>
+<tbody>
+<tr><td><strong><a href="https://www.obi.ch/aufbewahrung-ordnung/regale-regalboeden/c/1320" rel="noopener noreferrer">OBI</a> Schwerlast-Steckregal, 4 MDF-Böden</strong> <span class="badge neu">Vorschlag</span></td><td class="mass">120×40×180</td><td>1000 kg gesamt</td><td class="mass">83.95</td></tr>
+<tr><td><a href="https://www.obi.ch/aufbewahrung-ordnung/regale-regalboeden/c/1320" rel="noopener noreferrer">OBI</a> Schwerlast-Steckregal, 5 MDF-Böden (falls 120 nicht passt)</td><td class="mass">90×40×180</td><td>175 kg/Boden</td><td class="mass">52.95</td></tr>
+<tr><td><a href="https://www.obi.ch/aufbewahrung-ordnung/regale-regalboeden/c/1320" rel="noopener noreferrer">OBI</a> Basic, 4 Böden</td><td>prüfen</td><td>175 kg/Boden</td><td class="mass">41.95</td></tr>
+<tr><td><a href="https://www.hornbach.ch/shop/Regale/S5866/artikelliste.html" rel="noopener noreferrer">Hornbach</a> Schulte Steckregal, MDF-Böden</td><td class="mass">90×45×180</td><td>1400 kg gesamt</td><td>prüfen</td></tr>
+<tr><td><a href="https://www.ikea.com/ch/de/p/bror-regal-schwarz-s09619403/" rel="noopener noreferrer">IKEA</a> BROR, Stahl schwarz (falls 120 nicht passt)</td><td class="mass">85×40×190</td><td>95 kg/Boden</td><td class="mass">92.00</td></tr>
+<tr><td><a href="https://www.obi.ch/aufbewahrung-ordnung/regale-regalboeden/c/1320" rel="noopener noreferrer">OBI</a> XXL (zu gross fürs Abteil)</td><td class="mass">160×60×200</td><td>1600 kg gesamt</td><td class="mass">137.95</td></tr>
+</tbody></table></div>
+<p class="small muted">Jumbo, Landi und Bauhaus: online nichts gefunden, im Laden nachsehen. Boxen (Stand Dezember 2026, vor Kauf prüfen): <a href="https://www.obi.ch/aufbewahrungsboxen/eurobox-system-box-vollwand-schwarz-hxbxt-12-x-60-x-40-cm/p/5788021" rel="noopener noreferrer">OBI Eurobox 60×40×12</a> CHF 11.95 (Deckel separat, passend zum Modell kaufen). Auer und Utz gibt es bei Digitec/Galaxus, IKEA hat SAMLA (durchsichtig, mit Deckel).</p>
+</section>
+
+<section class="card" id="gefrierschrank">
+<h2>Gefrierschrank <span class="badge offen">Vorschlag</span></h2>
+<p><strong>Kurzfazit:</strong> Ein Tisch-Gefrierschrank ca. 56×58, 85 hoch, 80–100 L, Klimaklasse SN-T. Er steht hinten links an S2, und die Steckdose bleibt darüber zugänglich.</p>
+<div class="cab-section">
+<figure class="drawing">
+<svg class="ansicht" viewBox="-28 -8 250 262" role="img" aria-labelledby="t-gs"><title id="t-gs">Ansicht von der Tür zur Rückwand: Gefrierschrank links, Stühle Mitte, Regal rechts</title><line class="massstab" x1="-9" y1="245" x2="-4" y2="245"/><text class="massstab-text" x="-11" y="247.5" text-anchor="end">0</text><line class="massstab" x1="-6.5" y1="235" x2="-4" y2="235"/><line class="massstab" x1="-6.5" y1="225" x2="-4" y2="225"/><line class="massstab" x1="-6.5" y1="215" x2="-4" y2="215"/><line class="massstab" x1="-6.5" y1="205" x2="-4" y2="205"/><line class="massstab" x1="-9" y1="195" x2="-4" y2="195"/><text class="massstab-text" x="-11" y="197.5" text-anchor="end">50</text><line class="massstab" x1="-6.5" y1="185" x2="-4" y2="185"/><line class="massstab" x1="-6.5" y1="175" x2="-4" y2="175"/><line class="massstab" x1="-6.5" y1="165" x2="-4" y2="165"/><line class="massstab" x1="-6.5" y1="155" x2="-4" y2="155"/><line class="massstab" x1="-9" y1="145" x2="-4" y2="145"/><text class="massstab-text" x="-11" y="147.5" text-anchor="end">100</text><line class="massstab" x1="-6.5" y1="135" x2="-4" y2="135"/><line class="massstab" x1="-6.5" y1="125" x2="-4" y2="125"/><line class="massstab" x1="-6.5" y1="115" x2="-4" y2="115"/><line class="massstab" x1="-6.5" y1="105" x2="-4" y2="105"/><line class="massstab" x1="-9" y1="95" x2="-4" y2="95"/><text class="massstab-text" x="-11" y="97.5" text-anchor="end">150</text><line class="massstab" x1="-6.5" y1="85" x2="-4" y2="85"/><line class="massstab" x1="-6.5" y1="75" x2="-4" y2="75"/><line class="massstab" x1="-6.5" y1="65" x2="-4" y2="65"/><line class="massstab" x1="-6.5" y1="55" x2="-4" y2="55"/><line class="massstab" x1="-9" y1="45" x2="-4" y2="45"/><text class="massstab-text" x="-11" y="47.5" text-anchor="end">200</text><line class="massstab" x1="-6.5" y1="35" x2="-4" y2="35"/><line class="massstab" x1="-6.5" y1="25" x2="-4" y2="25"/><line class="massstab" x1="-6.5" y1="15" x2="-4" y2="15"/><line class="massstab" x1="-6.5" y1="5" x2="-4" y2="5"/><line class="massstab" x1="-4" y1="245" x2="-4" y2="5"/><rect class="fl-boden" x="0" y="5" width="210" height="240" /><path class="wand-blech" d="M0 245V25M210 245V25"/><line class="wand-linie" x1="0" y1="245" x2="210" y2="245"/><line class="wand-linie" x1="0" y1="5" x2="210" y2="5"/><line class="fuge" x1="105" y1="5" x2="105" y2="105"/><text class="lbl-klein" x="110" y="16">Decke ca. 240</text><text class="lbl-klein" x="110" y="31">Lochblech bis ca. 220</text><path class="massstab" d="M0 25H108"/><rect class="offen" x="3" y="60" width="60" height="185" /><text class="lbl-klein lbl-offen" x="33" y="73" text-anchor="middle">Alternative</text><text class="lbl-klein lbl-offen" x="33" y="82" text-anchor="middle">Standgerät</text><text class="lbl-klein lbl-offen" x="33" y="91" text-anchor="middle">60×65×185</text><text class="lbl-klein lbl-offen" x="33" y="117" text-anchor="middle">verdeckt S2</text><rect class="fl-neu" x="5" y="160" width="56" height="85" /><line class="bogen-neu" x1="5" y1="183" x2="61" y2="183"/><circle class="nr-kreis neu" cx="33" cy="205" r="7"/><text class="nr-text" x="33" y="205">2</text><text class="lbl-klein" x="33" y="229" text-anchor="middle">56×58×85</text><text class="lbl-klein" x="33" y="173" text-anchor="middle">Tischgerät</text><rect class="dose" x="11" y="141" width="8" height="8" /><text class="lbl-klein lbl-dose" x="22" y="148">S2</text><text class="lbl-klein lbl-dose" x="22" y="138">ca. 100</text><rect class="fl-bleibt" x="66" y="110" width="60" height="135" rx="6"/><circle class="nr-kreis" cx="96" cy="170" r="7"/><text class="nr-text" x="96" y="170">4</text><text class="lbl-klein" x="96" y="190" text-anchor="middle">2 Stühle</text><text class="lbl-klein" x="96" y="199" text-anchor="middle">ca. 135 hoch</text><rect class="fl-neu" x="168" y="65" width="40" height="180" /><rect class="boden neu" x="168" y="240" width="40" height="3" /><rect class="boden neu" x="168" y="187" width="40" height="3" /><rect class="boden neu" x="168" y="141" width="40" height="3" /><rect class="boden neu" x="168" y="91" width="40" height="3" /><circle class="nr-kreis neu" cx="188" cy="117" r="7"/><text class="nr-text" x="188" y="117">1</text><text class="lbl-klein" x="208" y="59" text-anchor="end">Regal 40 tief</text><path class="massstab" d="M127 233H167M127 229V237M167 229V237"/><text class="lbl-klein" x="147" y="227" text-anchor="middle">ca. 42</text></svg>
+<figcaption>Ansicht von der Tür zur Rückwand, 1 Einheit = 1 cm. Rechts das Regal von der Seite. Orange = Alternative Standgerät.</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Bauart</th><td>Schrank, keine Truhe: kleine Stellfläche, Schubladen von vorne erreichbar.</td></tr>
+<tr><th>Grösse</th><td>Tischgerät ca. 56×58, 85 hoch, 80–100 L. Reicht als Ergänzung zum Gefrierfach in der Küche (IMG_0785).</td></tr>
+<tr><th>Klimaklasse</th><td><strong>SN</strong> oder <strong>SN-T</strong> (ab +10 °C). Steht auf Typenschild und Datenblatt. Ist das Abteil im Winter kälter als 10 °C, braucht es ein Gerät mit Freigabe für tiefere Temperaturen (Beispiel in der Tabelle unten).</td></tr>
+<tr><th>Türanschlag</th><td>Links, zur Lochblechwand. Die Tür geht dann zur Raummitte auf. Wechselbaren Anschlag wählen. Seitenabstand nach Anleitung, damit die Tür weit genug aufgeht und die Schubladen herauskommen.</td></tr>
+<tr><th>Abstand</th><td>Hinten 5–10 cm, seitlich 3–5 cm, oben frei. Davor ca. 60 cm frei. Es gilt die Anleitung des Geräts.</td></tr>
+<tr><th>Abtauen</th><td>Tischgeräte sind meist ohne NoFrost: 1–2× pro Jahr von Hand abtauen (Wanne und Tücher mitnehmen, kein Abfluss).</td></tr>
+<tr><th>Strom</th><td>Direkt an S2, ohne Steckerleiste. Tischgeräte brauchen laut Datenblatt ca. 130–165 kWh pro Jahr, grob CHF 35–50 (Schätzung).</td></tr>
+</tbody></table></div>
+<div class="callout">
+<p><strong>Vor dem Kauf:</strong> Verwaltung fragen und Dauerstrom an S2 testen (siehe «Zuerst erledigen» oben). Hängt S2 am Licht-Zeitschalter, taut der Gefrierschrank ab.</p>
+</div>
+<p class="small muted">Ein Funk-Thermometer mit Alarm meldet Stromausfälle (ca. CHF 15–30).</p>
+</div>
+</div>
+
+<h3 class="sub">Wann ein Standgerät?</h3>
+<p>Nur bei viel Vorrat (Grosseinkauf, Vorkochen): 60×65, 185 hoch, 240–275 L, mit NoFrost. Es verdeckt aber S2 und macht die hintere linke Ecke eng. Erst kaufen, wenn Breite und Tiefe des Abteils gemessen sind.</p>
+
+<h3 class="sub">Beispielgeräte</h3>
+<p class="small muted">Beispiele, keine Empfehlung eines bestimmten Händlers. Preise und Links: Stand Dezember 2026, vor Kauf prüfen (aus Suchresultaten, teils Aktionspreise). Auch Klimaklasse und Tiefe prüfen.</p>
+<div class="table-wrap"><table class="kompakt">
+<thead><tr><th>Modell</th><th>B×T×H</th><th>Liter, Klima</th><th>CHF</th></tr></thead>
+<tbody>
+<tr><td><strong><a href="https://www.fust.ch/kuechengeraete/kuehlschraenke-gefrierschraenke/mini-gefrierschrank-freistehend/electrolux-tg-85-lf-/p/10800874" rel="noopener noreferrer">Electrolux TG 85</a></strong> Tisch <span class="badge neu">Richtgrösse</span></td><td class="mass">56×57.5×84.5</td><td>81–85<br><span class="small">SN-T</span></td><td>499.95 (Fust, Aktion)</td></tr>
+<tr><td><a href="https://www.bosch-home.com/ch/de/product/kuehlen-und-gefrieren/gefrierschraenke/freistehende-gefrierschraenke/GTV15NWEB" rel="noopener noreferrer">Bosch GTV15NWEB</a> Tisch</td><td class="mass">56×58×85</td><td>83<br><span class="small">SN-T</span></td><td>ca. 370–470 (je nach Händler)</td></tr>
+<tr><td><a href="https://www.mediamarkt.ch/de/product/_kibernetik-b9470gs92-87-liter-gefrierschrank-b-85-cm-hoch-180906026.html" rel="noopener noreferrer">Kibernetik B9470GS92</a> Tisch</td><td class="mass">?×?×85</td><td>87<br><span class="small">Klima prüfen</span></td><td>455.45 (MediaMarkt)</td></tr>
+<tr><td><a href="https://www.liebherr.com/de-ch/p/fnsddi-1624-3069053" rel="noopener noreferrer">Liebherr FNsddi 1624</a> Tisch, NoFrost, <strong>für kalte Räume</strong> (laut Liebherr bis −15 °C)</td><td class="mass">60×60.7×85</td><td>92<br><span class="small">Klima prüfen</span></td><td>prüfen</td></tr>
+<tr><td><a href="https://www.digitec.ch/en/s1/product/candy-gefrierschrank-cff-1854-dx-schwarz-rechts-wechselbar-stand-alone-274-l-freezers-42459295" rel="noopener noreferrer">Candy CFF 1854 DX</a> Standgerät</td><td class="mass">60×65×185</td><td>274<br><span class="small">Klima prüfen</span></td><td>prüfen</td></tr>
+<tr><td><a href="https://www.digitec.ch/en/s1/product/siemens-iq300-freistehender-gefrierschrank-186-x-60-cm-weiss-gs36nvwev-id-gs36nvwev-stand-alone-242--62841612" rel="noopener noreferrer">Siemens GS36NVWEV</a> Standgerät, NoFrost</td><td class="mass">60×?×186</td><td>242<br><span class="small">Klima prüfen</span></td><td>prüfen</td></tr>
+<tr><td><a href="https://www.manor.ch/de/p/mp-50c3397f-tproduct" rel="noopener noreferrer">Electrolux SG280NICN</a> Standgerät, NoFrost</td><td class="mass">?×?×186</td><td>278<br><span class="small">Klima prüfen</span></td><td>1264.00 (Manor)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card" id="ausraeumen">
+<h2>Ausräumen: Checkliste für die erste Woche</h2>
+<p><strong>Kurzfazit:</strong> Zuerst die Kisten leeren und entsorgen, dann messen, erst dann Regal und Gefrierschrank kaufen.</p>
+<ul class="check" id="keller-check">
+<li><label><input type="checkbox"><span>Umzugskisten einzeln hochholen und in drei Haufen teilen: Wohnung, Keller-Regal, weg.</span></label></li>
+<li><label><input type="checkbox"><span>12-Monats-Regel anwenden: Was 12 Monate nicht gebraucht wurde, bleibt im Keller oder kommt weg.</span></label></li>
+<li><label><input type="checkbox"><span>Leere Kisten flach falten und zur Kartonsammlung bzw. zum Altpapier bringen.</span></label></li>
+<li><label><input type="checkbox"><span>Loses sichten (Tabelle unten): Ullared-Tasche, Taschen, Stiele, Wäschekorb, Metallgestell.</span></label></li>
+<li><label><input type="checkbox"><span>Leeres Abteil ausmessen: Breite, Tiefe, Höhe, Türlichte, Band bis rechte Wand, Steckdosenhöhen.</span></label></li>
+<li><label><input type="checkbox"><span>Strom an S1 und S2 testen. Verwaltung fragen: Gefrierschrank, Ladeplatz, Zähler, Dübel in der Rückwand.</span></label></li>
+<li><label><input type="checkbox"><span>Min/Max-Thermometer 1–2 Wochen ins Abteil legen (Klimaklasse, Ladetemperatur).</span></label></li>
+<li><label><input type="checkbox"><span>Regal kaufen, an der rechten Wand aufbauen, sichern und einräumen.</span></label></li>
+<li><label><input type="checkbox"><span>Ladeplatz an S1 einrichten (Steinplatte auf Metallgestell, Ladegerät). Im Umkreis von 1 m nichts Brennbares.</span></label></li>
+<li><label><input type="checkbox"><span>Gefrierschrank kaufen, hinten links aufstellen. Nach dem Transport erst stehen lassen, wie in der Anleitung angegeben.</span></label></li>
+</ul>
+
+<h3 class="sub">Was bleibt, was geht</h3>
+<div class="table-wrap"><table class="kompakt">
+<thead><tr><th>Gegenstand</th><th>Status</th><th>Platz (Vorschlag)</th></tr></thead>
+<tbody>
+<tr><td>2 gelbe Stühle <span class="foto">IMG_0806</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Gestapelt an der Rückwand Mitte, abgedeckt.</td></tr>
+<tr><td>Veloträger <span class="foto">IMG_0807</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Am Boden vor der Regal-Stirnseite.</td></tr>
+<tr><td>2 Euroboxen <span class="foto">IMG_0805</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Regal Ebene 2 und 3. Inhalt beschriften.</td></tr>
+<tr><td>Grosse Kühlbox <span class="foto">IMG_0805</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Regal Ebene 1.</td></tr>
+<tr><td>Kleine Kühlbox <span class="foto">IMG_0806</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Regal Ebene 1.</td></tr>
+<tr><td>Werkstattwagen <span class="foto">IMG_0805</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Geklappt hochkant hinter der Tür.</td></tr>
+<tr><td>Trittleiter <span class="foto">IMG_0807</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Hinter der Tür.</td></tr>
+<tr><td>Grüne Tasche mit Schneeschuhen (Paar 2) <span class="foto">IMG_0805</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Fester Platz im Regal, Ebene 4 links («Schneeschuhe + Stöcke»). Bleibt das ganze Jahr im Keller.</td></tr>
+<tr><td>Ladegerät <span class="foto">evtl. am Kabel an S2, IMG_0806</span></td><td><span class="badge vorhanden">bleibt</span></td><td>Ladeplatz vorne links an S1.</td></tr>
+<tr class="is-opt"><td>Küchenmaschine <span class="foto">IMG_0805</span></td><td><span class="badge opt">optional Wohnung</span></td><td>Regal Ebene 2 im Karton, oder in die Küche.</td></tr>
+<tr class="is-opt"><td>Silberner Koffer <span class="foto">IMG_0805</span></td><td><span class="badge opt">optional Wohnung</span></td><td>Lieber Wohnung. Im Regal liegt er oben quer und ragt ca. 15 cm vor.</td></tr>
+<tr class="is-raus"><td>Umzugskisten CARGO XXL <span class="foto">IMG_0805, IMG_0807</span></td><td><span class="badge raus">raus</span></td><td>In der ersten Woche leeren und entsorgen.</td></tr>
+<tr><td>Ullared-Tasche <span class="foto">IMG_0806</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Inhalt sichten. Textilien in der Tasche auf Ebene 4 rechts.</td></tr>
+<tr><td>Rote Kiste <span class="foto">IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Inhalt sichten. Bleibt sie: Ebene 3.</td></tr>
+<tr><td>Blaues Kabel <span class="foto">IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Prüfen, was es ist (Verlängerung oder Ladekabel). In eine Box «Technik/Kabel».</td></tr>
+<tr><td>Schwarzes Metallgestell <span class="foto">IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Evtl. Unterbau für den Ladeplatz, sonst raus.</td></tr>
+<tr><td>Stiele, Bodenwischer <span class="foto">IMG_0808, IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Doppeltes raus. Was bleibt: an einen Gerätehalter, z.B. an der Regal-Stirnseite, falls neben dem Veloträger Platz bleibt.</td></tr>
+<tr><td>Schirm <span class="foto">IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Sonnenschirm: Balkon. Stockschirm: Garderobe.</td></tr>
+<tr><td>Filzdecke <span class="foto">IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>1–2 gefaltet auf Ebene 4.</td></tr>
+<tr><td>Violetter Wäschekorb <span class="foto">IMG_0810</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Wohnung, wenn ein zweiter Korb gebraucht wird, sonst raus.</td></tr>
+<tr><td>Ledertaschen, Tragtasche <span class="foto">IMG_0805</span></td><td><span class="badge offen">Regal oder raus</span></td><td>Inhalt sichten. Leder nicht im Keller lagern.</td></tr>
+</tbody></table></div>
+<p class="small muted">«bleibt», «optional Wohnung» und «raus» sind entschieden. Alles andere ist noch zu entscheiden, die Plätze sind Vorschläge.</p>
+</section>
+
+<section class="card" id="aus-wohnung">
+<h2>Aus der Wohnung in den Keller</h2>
+<p><strong>Kurzfazit:</strong> Ausgebaute Teile und Überzähliges aus der Wohnung kommen hinunter, im Sommer auch die Schneeschuhe aus dem Auto. So landen sie im Regal:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Was</th><th>Woher</th><th>Platz im Keller</th></tr></thead>
+<tbody>
+<tr class="is-umgesetzt"><td>Kleiderstange 100, Hosenauszug <span class="badge umgesetzt">umgesetzt</span></td><td><a href="buero.html#pax-links">Büro, PAX links</a> (IMG_0787)</td><td>Regal Ebene 4, flach. Der Hosenauszug (58 tief) ragt ca. 18 cm vor.</td></tr>
+<tr><td>Schuhregal <span class="badge offen">falls</span></td><td><a href="buero.html#pax-rechts">Büro, PAX rechts</a>. Nur wenn es nicht in Korpus B im Schlafzimmer passt.</td><td>Regal Ebene 4, flach zuunterst bei der Kleiderstange.</td></tr>
+<tr><td>Überzählige Schuhe <span class="badge offen">falls</span></td><td>Garderobe. Nur wenn ihr geschlossener Schrankteil voll ist.</td><td>Box mit Deckel «Schuhe», Ebene 2 oder 3.</td></tr>
+<tr><td>Schneeschuhe Paar 1, Stöcke <span class="badge saison">nur Sommer</span></td><td>Auto. Im Winter bleiben sie dort.</td><td>Regal Ebene 4 links, zu Paar 2. Siehe <a href="#saisonwechsel">Saisonwechsel</a>.</td></tr>
+<tr><td>Übrige Thermoskannen</td><td>Umzugskisten. Höchstens 2 in die Küche.</td><td>In der grossen Kühlbox, Ebene 1.</td></tr>
+<tr><td>Kühlakkus ausser 2</td><td>2 bleiben im Gefrierfach der Küche.</td><td>In der kleinen Kühlbox, Ebene 1.</td></tr>
+<tr class="is-offen"><td>Grosse Leiter <span class="badge offen">falls</span></td><td>Wohnung. Erst nach dem Bilderaufhängen, und nur wenn es dort einen Tritt gibt (die Trittleiter bleibt im Keller). Bis dahin bleibt sie oben.</td><td>Linke Wand (Nr 10 in der Draufsicht).</td></tr>
+<tr class="is-raus"><td>Karton des neuen TV <span class="badge raus">raus</span></td><td>Wohnen. Flach ca. 200×120.</td><td>Kein Platz: Regal und Gefrierschrank füllen das Abteil, die linke Wand liegt im 1-m-Umkreis des Ladeplatzes. Nach dem Funktionstest entsorgen.</td></tr>
+</tbody></table></div>
+<p class="small muted">Der TV-Karton, der jetzt im Büro steht, geht zurück und kommt nicht in den Keller.</p>
+
+<h3 class="sub">Umgekehrt: aus dem Keller in die Wohnung <span class="badge offen">Vorschlag</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was</th><th>Möglicher Platz in der Wohnung</th></tr></thead>
+<tbody>
+<tr class="is-opt"><td>Küchenmaschine <span class="badge opt">optional</span></td><td>Küche, Insel-Rückseite, mittleres Fach bei den seltenen Geräten (IMG_0769, IMG_0770). Nur wenn sie ohne Karton hineinpasst.</td></tr>
+<tr class="is-opt"><td>Silberner Koffer <span class="badge opt">optional</span></td><td>Noch kein Platz vorgesehen. <span class="badge offen">offen</span> Denkbar: <a href="buero.html#pax-links">Büro, PAX links</a>, oberstes Fach (leicht und selten; falls Glasboden: max. ca. 8 kg).</td></tr>
+<tr><td>Aus den Kisten</td><td>Technik ins Bodenfach im Büro-PAX links, Haushaltskleinkram in Drahtkorb 3 im <a href="buero.html#pax-rechts">Büro-PAX rechts</a>, Küchenkleinteile ins Fach über dem Backofen in der <a href="kueche.html">Küche</a> (IMG_0784).</td></tr>
+</tbody></table></div>
+<p class="small muted">Nicht verwechseln: Der Alu-Koffer aus dem Wirtschaftsraum (kommt ins Büro) ist ein anderer als der silberne Rollkoffer im Keller.</p>
+</section>
+
+<section class="card" id="saisonwechsel">
+<h2>Saisonwechsel: Schneeschuhe und Wanderschuhe</h2>
+<p><strong>Kurzfazit:</strong> Im Winter sind Schneeschuhe (Paar 1), Stöcke und Wanderschuhe im Auto. Das zweite Paar bleibt immer im Keller in der grünen Tasche. Im Sommer kommen Paar 1 und die Stöcke ins Kellerregal dazu, die Wanderschuhe in die Schuhschublade der Garderobe beim Eingang.</p>
+<div class="table-wrap"><table class="kompakt">
+<thead><tr><th>Was</th><th>Winter</th><th>Sommer</th></tr></thead>
+<tbody>
+<tr><td>Schneeschuhe Paar 2 (grüne Tasche, IMG_0805)</td><td>Keller</td><td>Keller</td></tr>
+<tr><td>Schneeschuhe Paar 1</td><td>Auto</td><td>Keller, Regal Ebene 4 links</td></tr>
+<tr><td>Stöcke</td><td>Auto</td><td>Keller, quer neben den Schneeschuhen</td></tr>
+<tr><td>Wanderschuhe</td><td>Auto</td><td>Wohnung: Schuhschublade der <a href="wohnen-eingang.html#garderobe">Garderobe</a> beim Eingang</td></tr>
+</tbody></table></div>
+
+<div id="saison-check">
+<h3 class="sub">Herbst (vor der ersten Tour)</h3>
+<ul class="check">
+<li><label><input type="checkbox"><span>Schneeschuhe Paar 1 aus dem Kellerregal ins Auto.</span></label></li>
+<li><label><input type="checkbox"><span>Stöcke ins Auto.</span></label></li>
+<li><label><input type="checkbox"><span>Wanderschuhe aus der Wohnung ins Auto.</span></label></li>
+<li><label><input type="checkbox"><span>Kurz nachsehen: Paar 2 liegt in der grünen Tasche im Kellerregal und bleibt dort.</span></label></li>
+</ul>
+<h3 class="sub">Frühling (nach der letzten Tour)</h3>
+<ul class="check">
+<li><label><input type="checkbox"><span>Schneeschuhe Paar 1 und Stöcke aus dem Auto holen und ganz trocknen lassen, bevor sie eingepackt werden.</span></label></li>
+<li><label><input type="checkbox"><span>Paar 1 und Stöcke ins Kellerregal, Ebene 4 links, neben Paar 2.</span></label></li>
+<li><label><input type="checkbox"><span>Wanderschuhe in die Schuhschublade der Garderobe beim Eingang (zählen dort bei den max. 8 Paar mit).</span></label></li>
+</ul>
+<p><button type="button" class="reset" id="saison-reset">Alle Häkchen löschen</button> <span class="small muted">Jedes Jahr neu abhaken.</span></p>
+</div>
+<p class="small muted">Warum Garderobe und nicht Keller: Im Sommer sind die Wanderschuhe oft im Einsatz und so griffbereit. Der Keller kann feucht sein, und Leder soll nicht im Keller lagern.</p>
+</section>
+
+<section class="card" id="offen">
+<h2>Offene Punkte <span class="badge offen">offen</span></h2>
+<p>Messen, Strom und Verwaltung stehen oben unter «Zuerst erledigen». Dazu kommt:</p>
+<div class="callout">
+<ul class="todo">
+<li><strong>Nach dem Messen entscheiden:</strong> Die Masse sind grob geschätzt (Breite 190–230, Tiefe 210–260). Ist das Abteil schmaler als ca. 200, wird der Gang zwischen Stühlen und Regal zu eng: Stühle umstellen oder Regal 90 statt 120.</li>
+<li><strong>Prüfen:</strong> In S2 steckt schon ein schwarzes Kabel (IMG_0806). Was hängt dort?</li>
+<li><strong>Prüfen:</strong> Hat das Abteil eine eigene Leuchte? Sonst eine kabellose LED-Lampe. Über S1 am Türpfosten sitzt evtl. ein Schalter (IMG_0807): Schaltet er S1?</li>
+<li><strong>Entscheiden:</strong> Küchenmaschine und silberner Koffer – Keller oder Wohnung?</li>
+<li><strong>Entscheiden:</strong> Loses (Ullared-Tasche, Taschen, Stiele, Wäschekorb, Metallgestell, Schirm) – behalten oder weg?</li>
+<li><strong>Nach dem Sortieren:</strong> Wie viele neue Boxen braucht es?</li>
+<li><strong>Vor dem Kauf:</strong> Preise und Modelle stammen aus Suchresultaten (Stand Dezember 2026), auf der Händlerseite prüfen.</li>
+</ul>
+</div>
+</section>
+
+<footer class="page-foot">Stand Dezember 2026 · Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>
+</main>
+<script>
+(function(){
+  var KEY='keller-ausraeumen-v1', boxes=document.querySelectorAll('#keller-check input[type=checkbox]'), st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  boxes.forEach(function(b,i){
+    b.checked=!!st[i];
+    b.addEventListener('change',function(){ st[i]=b.checked; try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} });
+  });
+})();
+(function(){
+  var KEY='keller-saison-v1', boxes=document.querySelectorAll('#saison-check input[type=checkbox]'), st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){}
+  function speichern(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  boxes.forEach(function(b,i){
+    b.checked=!!st[i];
+    b.addEventListener('change',function(){ st[i]=b.checked; speichern(); });
+  });
+  document.getElementById('saison-reset').addEventListener('click',function(){
+    if(!confirm('Alle Häkchen löschen?')) return;
+    st={}; boxes.forEach(function(b){ b.checked=false; }); speichern();
+  });
+})();
+</script>
+</body>
+</html>

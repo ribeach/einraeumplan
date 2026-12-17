@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbau &amp; SKUBB – Wohnung einrichten</title>
+<meta name="description" content="Welche neuen IKEA-Teile in welchen Schrank kommen, welche vorhandenen Teile umziehen und wie die SKUBB-Boxen und -Taschen verteilt werden.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Umbau &amp; SKUBB – Wohnung einrichten">
+<meta property="og:description" content="Teileliste: neue Böden, Schubladen, SKUBB-Boxen und -Taschen und wohin sie kommen.">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Flussdiagramm: auf dem Handy wischen statt winzig, auf breiten Bildschirmen ganze Breite */
+.flow-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.flow-scroll svg { min-width:520px; }
+#umsetzen figure.drawing svg { max-width:680px; margin:0 auto; }
+.wisch { font-weight:600; white-space:nowrap; }
+.produkt { hyphens:none; -webkit-hyphens:none; }
+#gekauft svg .lbl-klein { font-size:4.2px; fill:var(--ink); }
+#gekauft svg .lbl-fett { font-size:5px; }
+@media (min-width:600px) { .wisch { display:none; } }
+.mini figure.drawing svg { max-width:360px; margin:0 auto; }
+.mini-d figure.drawing svg { max-width:440px; margin:0 auto; }
+svg .teil { fill:var(--neu-bg); stroke:var(--neu); stroke-width:0.8; }
+svg .teil-innen { fill:none; stroke:var(--neu); stroke-width:0.5; stroke-dasharray:2 1.2; }
+svg .box { stroke:var(--neu); stroke-width:0.6; }
+svg .b14 { fill:#f1f8f1; } svg .b2814 { fill:#d9eeda; } svg .b28 { fill:#c3e3c5; }
+svg .front { stroke:var(--ink); stroke-width:1.4; }
+svg .lbl-offen { fill:var(--offen-text); font-weight:600; }
+svg .lbl-frei { fill:#8a857b; font-style:italic; }
+svg .fl-ikea { fill:var(--neu-bg); stroke:var(--neu); stroke-width:0.8; }
+svg .fl-box { fill:#fff; stroke:#b9b5ab; stroke-width:0.6; }
+svg .fl-box.neu { stroke:var(--neu); } svg .fl-box.umgesetzt { stroke:var(--umgesetzt); }
+svg .fl-box.raus { fill:var(--raus-bg); stroke:var(--raus); stroke-dasharray:2 1.2; }
+svg .fl-box.offen { fill:url(#offen-muster); stroke:var(--offen); stroke-dasharray:2 1.2; }
+svg .fl-pfeil { stroke-width:0.8; fill:none; }
+svg .fl-pfeil.neu { stroke:var(--neu); } svg .fl-pfeil.umgesetzt { stroke:var(--umgesetzt); }
+svg .fl-pfeil.offen { stroke:var(--offen); stroke-dasharray:2 1.2; }
+svg .fl-pfeil.raus { stroke:var(--raus); stroke-dasharray:2 1.2; }
+svg .fl-pfeil.vorhanden { stroke:var(--vorhanden); }
+svg .fl-nr-offen { fill:var(--offen); } svg .fl-nr-raus { fill:var(--raus); } svg .fl-nr-grau { fill:var(--vorhanden); }
+svg a:hover .fl-box, svg a:focus .fl-box { stroke-width:1.4; }
+svg .innen { fill:#fff; stroke:none; }
+svg .schnitt { stroke:#5d6b5c; stroke-width:0.6; stroke-dasharray:1.5 1.5; }
+svg .tasche { fill:var(--neu-bg); stroke:var(--neu); stroke-width:0.9; }
+svg .tasche.vorschlag { stroke-dasharray:2.5 1.2; }
+svg .tasche-d { stroke-dasharray:none; }
+#skubb-taschen svg .lbl { font-size:4.6px; }
+#skubb-taschen svg .lbl-klein { font-size:3.8px; }
+#skubb-taschen figure.drawing svg + svg { margin-top:8px; }
+td .small, th .small { font-weight:400; }
+td.zahl, th.zahl { text-align:center; font-variant-numeric:tabular-nums; }
+tr.summe td { font-weight:700; border-top:2px solid var(--ink); }
+#umsetzen svg .lbl-klein { font-size:3.9px; fill:var(--ink); }
+td .von { display:block; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="korb-muster" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff"/><path d="M0 1.5H3M1.5 0V3" stroke="#a9a9a9" stroke-width="0.35"/></pattern>
+<pattern id="offen-muster" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fff"/><rect width="1.5" height="3" fill="#ffe0c2"/></pattern>
+</defs></svg>
+<nav class="topnav" aria-label="Seiten"><ul>
+ <li><a href="index.html">Übersicht</a></li>
+ <li><a href="buero.html">Büro</a></li>
+ <li><a href="schlafzimmer.html">Schlafzimmer</a></li>
+ <li><a href="kueche.html">Küche</a></li>
+ <li><a href="wohnen-eingang.html">Wohnen &amp; Eingang</a></li>
+ <li><a href="bad-wc.html">Bad &amp; WC</a></li>
+ <li><a href="umbau-skubb.html" aria-current="page">Umbau &amp; SKUBB</a></li>
+ <li><a href="keller.html">Keller</a></li>
+</ul></nav>
+<main>
+<h1>Umbau &amp; SKUBB – was kommt wohin</h1>
+<p class="lead">Alle Teile vom Einkauf im Dezember 2026 und alle vorhandenen Teile, die umgesetzt werden: wohin sie kommen und wie die <abbr title="SKUBB: Stoffboxen und Stofftaschen von IKEA">SKUBB</abbr>-Boxen und SKUBB-Taschen verteilt werden.</p>
+<p class="lesehilfe">So lesen: Nummer im Kreis = Zeile in der Tabelle daneben. Masse in cm, Höhen ab Boden. «ca.» = geschätzt, nicht gemessen. Orange = noch messen oder entscheiden. Fachbegriffe erklärt das <a href="index.html#glossar">Glossar</a>.</p>
+<div class="callout" id="zuerst">
+<h2>Zuerst erledigen</h2>
+<ul class="todo">
+<li><span class="verb">Messen:</span> Büro-PAX links, <abbr title="Scharnier: Türangel innen an der Tür; auf ihrer Höhe gehen Schubladen nicht auf">Scharnierhöhen</abbr> an <strong>beiden</strong> Türen. Die obere Schublade muss unter dem tiefsten Mittelscharnier enden (ca. 80 cm). Auf IMG_0787 sitzt das untere Mittelscharnier der rechten Tür eher bei ca. 75 cm (<a href="buero.html#pax-links">Büro</a>).</li>
+<li><span class="verb">Messen:</span> Korpus A und B, Scharnierhöhen. Erst dann Körbe und Böden setzen (<a href="schlafzimmer.html#korpus-a">Schlafzimmer</a>).</li>
+<li><span class="verb">Messen:</span> Schubladen in Korpus D, innen mindestens <strong>13 cm</strong> hoch (ca. 15 cm frei)? Sonst keine SKUBB-Boxen dort.</li>
+<li><span class="verb">Messen:</span> MALM-Schubladen, innen wirklich <strong>70 cm</strong> breit? Oben und unten passt es sonst nicht.</li>
+<li><span class="verb">Warten:</span> Pakete erst nach dem Messen öffnen.</li>
+</ul>
+</div>
+<ul class="toc" aria-label="Sprungmarken">
+<li><a href="#gekauft">Gekauft</a></li>
+<li><a href="#umsetzen">Umsetzen</a></li>
+<li><a href="#sachen">Sachen, die umziehen</a></li>
+<li><a href="#skubb-boxen">SKUBB-Boxen</a></li>
+<li><a href="#skubb-taschen">SKUBB-Taschen</a></li>
+<li><a href="#keller">Keller</a></li>
+</ul>
+<ul class="legend">
+<li><span class="swatch neu"></span>neu gekauft</li>
+<li><span class="swatch umgesetzt"></span>vorhanden, umgesetzt</li>
+<li><span class="swatch vorhanden"></span>vorhanden, bleibt</li>
+<li><span class="swatch raus" style="border-style:dashed"></span>ausgebaut / Keller</li>
+<li><span class="swatch offen"></span>offen: messen oder entscheiden</li>
+</ul>
+<section class="card" id="gekauft">
+<h2>Gekauft (Dezember 2026) <span class="badge neu">15 Teile</span></h2>
+<p><strong>Kurzfazit:</strong> Der Einkauf ist erledigt: 5 Artikel, 15 Teile. Böden und Schubladen 100 gehen ins Büro, die Böden 50 nach Korpus A und B, SKUBB in die MALM, in Korpus D und auf die <abbr title="Hutboden: oberster Boden im Schrank, über der Kleiderstange">Hutböden</abbr>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th>Artikel</th><th class="zahl">Stk</th><th>Ziel</th></tr></thead>
+<tbody>
+<tr class="is-neu"><td class="nr">1</td><td>Boden 100×58<br><span class="small muted"><span class="produkt">KOMPLEMENT</span> weiss, 702.779.57</span></td><td class="zahl">3</td><td><a href="buero.html#pax-links">Büro-PAX links</a>: Böden bei ca. 86 / 122 / 158 cm</td></tr>
+<tr class="is-neu"><td class="nr">2</td><td>Boden 50×58<br><span class="small muted"><span class="produkt">KOMPLEMENT</span> weiss, 302.779.59</span></td><td class="zahl">2</td><td><a href="schlafzimmer.html#korpus-a">Korpus A</a> (Jeans) und <a href="schlafzimmer.html#korpus-b">Korpus B</a>, je 1</td></tr>
+<tr class="is-neu"><td class="nr">3</td><td>Schublade 100×58<br><span class="small muted"><span class="produkt">KOMPLEMENT</span> weiss, 902.463.52, innen 90.1×53.3</span></td><td class="zahl">2</td><td><a href="buero.html#pax-links">Büro-PAX links</a>: ab ca. 46 cm und ca. 66–82 cm <span class="badge offen">Scharniere messen</span></td></tr>
+<tr class="is-neu"><td class="nr">4</td><td>Box-Set (6 Stk)<br><span class="small muted">SKUBB weiss, 004.285.49, je 2× 14×14, 28×14, 28×28</span></td><td class="zahl">4</td><td>2 Sets <a href="buero.html#malm">MALM</a>, 2 Sets <a href="schlafzimmer.html#korpus-d">D-Schubladen</a> → <a href="#skubb-boxen">Boxen</a></td></tr>
+<tr class="is-neu"><td class="nr">5</td><td>Tasche 43×53×19<br><span class="small muted">SKUBB weiss, 605.910.47</span></td><td class="zahl">4</td><td>Hutböden B 1 · C 1 · D 2 <span class="badge offen">Vorschlag</span> → <a href="#skubb-taschen">Taschen</a></td></tr>
+<tr class="summe"><td></td><td>Total</td><td class="zahl">15</td><td></td></tr>
+</tbody></table></div>
+<div class="callout info">
+<p><strong>Nicht gekauft:</strong> Schubladen 50×58, ein 4. Boden 100×58, die 2 Zusatzböden für den <a href="bad-wc.html#wr-hochschrank">Hochschrank im Wirtschaftsraum</a>. Deshalb gibt es im Büro keinen Boden bei ca. 28 cm und in Korpus A keine Schubladen.</p>
+</div>
+<h3 class="sub">Die Teile massstäblich (Draufsicht)</h3>
+<div class="grid grid-2 mini">
+<figure class="drawing"><svg viewBox="0 0 110 136" role="img" aria-labelledby="t-teile-a d-teile-a">
+<title id="t-teile-a">Boden 100×58 und Schublade 100×58, Draufsicht</title>
+<desc id="d-teile-a">Massstäbliche Draufsicht: Boden 100×58 und Schublade 100×58 mit gestricheltem Innenmass 90.1×53.3.</desc>
+<rect class="teil" x="5" y="5" width="100" height="58" rx="0.8"/>
+<circle class="nr-kreis neu" cx="11" cy="11" r="3.2"/><text class="nr-text" x="11" y="11">1</text>
+<text class="lbl-fett" x="55" y="30" text-anchor="middle">Boden 100×58</text>
+<text class="lbl-klein" x="55" y="37" text-anchor="middle">3× · Büro-PAX links</text>
+<text class="lbl-klein" x="55" y="43" text-anchor="middle">702.779.57</text>
+<rect class="teil" x="5" y="71" width="100" height="58" rx="0.8"/>
+<rect class="teil-innen" x="9.95" y="73.35" width="90.1" height="53.3"/>
+<circle class="nr-kreis neu" cx="15" cy="79" r="3.2"/><text class="nr-text" x="15" y="79">3</text>
+<text class="lbl-fett" x="55" y="94" text-anchor="middle">Schublade 100×58</text>
+<text class="lbl-klein" x="55" y="101" text-anchor="middle">innen 90.1×53.3 (gestrichelt)</text>
+<text class="lbl-klein" x="55" y="107" text-anchor="middle">2× · Büro-PAX links</text>
+<text class="lbl-klein" x="55" y="113" text-anchor="middle">902.463.52</text>
+</svg><figcaption>Nr. 1 und 3, beide fürs Büro-PAX links.</figcaption></figure>
+<figure class="drawing"><svg viewBox="0 0 110 136" role="img" aria-labelledby="t-teile-b d-teile-b">
+<title id="t-teile-b">Boden 50×58, SKUBB Tasche und SKUBB-Boxen, Draufsicht</title>
+<desc id="d-teile-b">Massstäbliche Draufsicht: Boden 50×58, SKUBB Tasche 43×53 (19 hoch) und die drei SKUBB-Boxgrössen 28×28, 28×14 und 14×14 (13 hoch).</desc>
+<rect class="teil" x="5" y="5" width="50" height="58" rx="0.8"/>
+<circle class="nr-kreis neu" cx="11" cy="11" r="3.2"/><text class="nr-text" x="11" y="11">2</text>
+<text class="lbl-fett" x="30" y="30" text-anchor="middle">Boden 50×58</text>
+<text class="lbl-klein" x="30" y="37" text-anchor="middle">2× · A + B</text>
+<text class="lbl-klein" x="30" y="43" text-anchor="middle">302.779.59</text>
+<rect class="teil" x="62" y="5" width="43" height="53" rx="2"/>
+<circle class="nr-kreis neu" cx="68" cy="11" r="3.2"/><text class="nr-text" x="68" y="11">5</text>
+<text class="lbl-fett" x="83.5" y="26" text-anchor="middle">Tasche</text>
+<text class="lbl-klein" x="83.5" y="33" text-anchor="middle">43×53×19</text>
+<text class="lbl-klein" x="83.5" y="39" text-anchor="middle">4× · Hutböden</text>
+<text class="lbl-klein" x="83.5" y="45" text-anchor="middle">605.910.47</text>
+<rect class="box b28" x="5" y="71" width="28" height="28"/>
+<text class="lbl" x="19" y="86.5" text-anchor="middle">28×28</text>
+<rect class="box b2814" x="39" y="71" width="28" height="14"/>
+<text class="lbl-klein" x="53" y="79.2" text-anchor="middle">28×14</text>
+<rect class="box b14" x="73" y="71" width="14" height="14"/>
+<text class="lbl-klein" x="80" y="79.2" text-anchor="middle">14×14</text>
+<circle class="nr-kreis neu" cx="98" cy="78" r="3.2"/><text class="nr-text" x="98" y="78">4</text>
+<text class="lbl-klein" x="39" y="93" text-anchor="start">alle 13 hoch</text>
+<text class="lbl-fett" x="5" y="108" text-anchor="start">SKUBB Box 6er-Set · 004.285.49</text>
+<text class="lbl-klein" x="5" y="115" text-anchor="start">je Set 2× jede Grösse → 4 Sets = 8/8/8</text>
+<line class="massstab" x1="5" x2="55" y1="127" y2="127"/>
+<line class="massstab" x1="5" x2="5" y1="125" y2="129"/>
+<line class="massstab" x1="55" x2="55" y1="125" y2="129"/>
+<text class="massstab-text" x="59" y="128.2" text-anchor="start">50 cm</text>
+</svg><figcaption>Nr. 2, 5 und 4. Gleicher Massstab wie links (1 Einheit = 1 cm).</figcaption></figure>
+</div>
+</section>
+<section class="card" id="umsetzen">
+<h2>Umsetzen: von → nach</h2>
+<p><strong>Kurzfazit:</strong> Alle 4 <abbr title="Netzdrahtkorb: ausziehbarer Drahtkorb auf Schienen">Netzdrahtkörbe</abbr> 50 samt Schienen verlassen den weissen PAX: 3 nach Korpus A, 1 nach Korpus B. Kleiderstange 100 und <abbr title="Hosenauszug: ausziehbarer Rahmen, über den Hosen gefaltet gehängt werden">Hosenauszug</abbr> aus dem Büro kommen in den Keller. Die Stange in A bleibt.</p>
+<figure class="drawing">
+<p class="small wisch">Diagramm seitlich wischen →</p>
+<div class="flow-scroll">
+<svg viewBox="0 0 170 196" role="img" aria-labelledby="t-flow d-flow">
+<title id="t-flow">Flussdiagramm: welches Teil kommt von wo nach wo</title>
+<desc id="d-flow">Oben die gekauften Teile vom IKEA-Einkauf zu ihren Zielen, unten die umgesetzten, ausgebauten und bleibenden Teile.</desc>
+<defs>
+<marker id="pfeil-neu" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#2e7d32"/></marker>
+<marker id="pfeil-umgesetzt" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#1565c0"/></marker>
+<marker id="pfeil-offen" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#e65100"/></marker>
+<marker id="pfeil-raus" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#c62828"/></marker>
+<marker id="pfeil-vorhanden" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#8c8c8c"/></marker>
+</defs>
+<text class="lbl-fett" x="2" y="7" text-anchor="start">Neu gekauft → Ziel</text>
+<rect class="fl-ikea" x="2" y="12" width="52" height="94" rx="2"/>
+<text class="lbl-fett" x="28" y="55" text-anchor="middle">IKEA-Einkauf</text>
+<text class="lbl-klein" x="28" y="62" text-anchor="middle">Dezember 2026</text>
+<text class="lbl-klein" x="28" y="68" text-anchor="middle">15 Teile</text>
+<circle class="nr-kreis neu" cx="60" cy="17" r="3.2"/><text class="nr-text" x="60" y="17">1</text>
+<text class="lbl-klein" x="66" y="15.6" text-anchor="start">3 Böden 100×58</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="19" y2="19" marker-end="url(#pfeil-neu)"/>
+<a href="buero.html#pax-links"><rect class="fl-box neu" x="116" y="12" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="18.5" text-anchor="middle">Büro-PAX links</text></a>
+<circle class="nr-kreis neu" cx="60" cy="31" r="3.2"/><text class="nr-text" x="60" y="31">2</text>
+<text class="lbl-klein" x="66" y="29.6" text-anchor="start">1 Boden 50×58</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="33" y2="33" marker-end="url(#pfeil-neu)"/>
+<a href="schlafzimmer.html#korpus-a"><rect class="fl-box neu" x="116" y="26" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="32.5" text-anchor="middle">Korpus A</text></a>
+<circle class="nr-kreis neu" cx="60" cy="45" r="3.2"/><text class="nr-text" x="60" y="45">2</text>
+<text class="lbl-klein" x="66" y="43.6" text-anchor="start">1 Boden 50×58</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="47" y2="47" marker-end="url(#pfeil-neu)"/>
+<a href="schlafzimmer.html#korpus-b"><rect class="fl-box neu" x="116" y="40" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="46.5" text-anchor="middle">Korpus B</text></a>
+<circle class="nr-kreis neu" cx="60" cy="59" r="3.2"/><text class="nr-text" x="60" y="59">3</text>
+<text class="lbl-klein" x="66" y="57.6" text-anchor="start">2 Schubladen 100×58</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="61" y2="61" marker-end="url(#pfeil-neu)"/>
+<a href="buero.html#pax-links"><rect class="fl-box neu" x="116" y="54" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="60.5" text-anchor="middle">Büro-PAX links</text></a>
+<circle class="nr-kreis neu" cx="60" cy="73" r="3.2"/><text class="nr-text" x="60" y="73">4</text>
+<text class="lbl-klein" x="66" y="71.6" text-anchor="start">2 SKUBB-Sets = 12</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="75" y2="75" marker-end="url(#pfeil-neu)"/>
+<a href="#skubb-boxen"><rect class="fl-box neu" x="116" y="68" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="74.5" text-anchor="middle">MALM, 3 Schubl.</text></a>
+<circle class="nr-kreis neu" cx="60" cy="87" r="3.2"/><text class="nr-text" x="60" y="87">4</text>
+<text class="lbl-klein" x="66" y="85.6" text-anchor="start">2 SKUBB-Sets = 12</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="89" y2="89" marker-end="url(#pfeil-neu)"/>
+<a href="#skubb-boxen"><rect class="fl-box neu" x="116" y="82" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="88.5" text-anchor="middle">D, 2 Schubladen</text></a>
+<circle class="nr-kreis neu" cx="60" cy="101" r="3.2"/><text class="nr-text" x="60" y="101">5</text>
+<text class="lbl-klein" x="66" y="99.6" text-anchor="start">4 SKUBB-Taschen</text>
+<line class="fl-pfeil neu" x1="64.5" x2="114" y1="103" y2="103" marker-end="url(#pfeil-neu)"/>
+<a href="#skubb-taschen"><rect class="fl-box neu" x="116" y="96" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="102.5" text-anchor="middle">Hutböden B·C·D</text></a>
+<text class="lbl-fett" x="2" y="120" text-anchor="start">Umsetzen · ausbauen · bleibt</text>
+<rect class="fl-box" x="2" y="124" width="52" height="10" rx="1.5"/><text class="lbl" x="28" y="130.5" text-anchor="middle">Weisser PAX</text>
+<circle class="nr-kreis umgesetzt" cx="60" cy="129" r="3.2"/><text class="nr-text" x="60" y="129">6</text>
+<text class="lbl-klein" x="66" y="127.6" text-anchor="start">3 Körbe 50+Schienen</text>
+<line class="fl-pfeil umgesetzt" x1="64.5" x2="114" y1="131" y2="131" marker-end="url(#pfeil-umgesetzt)"/>
+<a href="schlafzimmer.html#korpus-a"><rect class="fl-box umgesetzt" x="116" y="124" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="130.5" text-anchor="middle">Korpus A</text></a>
+<rect class="fl-box" x="2" y="138" width="52" height="10" rx="1.5"/><text class="lbl" x="28" y="144.5" text-anchor="middle">Weisser PAX</text>
+<circle class="nr-kreis umgesetzt" cx="60" cy="143" r="3.2"/><text class="nr-text" x="60" y="143">7</text>
+<text class="lbl-klein" x="66" y="141.6" text-anchor="start">4. Korb 50+Schienen</text>
+<line class="fl-pfeil umgesetzt" x1="64.5" x2="114" y1="145" y2="145" marker-end="url(#pfeil-umgesetzt)"/>
+<a href="schlafzimmer.html#korpus-b"><rect class="fl-box umgesetzt" x="116" y="138" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="144.5" text-anchor="middle">Korpus B</text></a>
+<rect class="fl-box" x="2" y="152" width="52" height="10" rx="1.5"/><text class="lbl" x="28" y="158.5" text-anchor="middle">Büro-PAX links</text>
+<circle class="nr-kreis fl-nr-raus" cx="60" cy="157" r="3.2"/><text class="nr-text" x="60" y="157">8</text>
+<text class="lbl-klein" x="66" y="155.6" text-anchor="start">Stange + Hosenauszug</text>
+<line class="fl-pfeil raus" x1="64.5" x2="114" y1="159" y2="159" marker-end="url(#pfeil-raus)"/>
+<rect class="fl-box raus" x="116" y="152" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="158.5" text-anchor="middle">Keller</text>
+<rect class="fl-box" x="2" y="166" width="52" height="10" rx="1.5"/><text class="lbl" x="28" y="172.5" text-anchor="middle">Korpus A</text>
+<circle class="nr-kreis fl-nr-grau" cx="60" cy="171" r="3.2"/><text class="nr-text" x="60" y="171">9</text>
+<text class="lbl-klein" x="66" y="169.6" text-anchor="start">Stange 50 bleibt</text>
+<line class="fl-pfeil vorhanden" x1="64.5" x2="114" y1="173" y2="173" marker-end="url(#pfeil-vorhanden)"/>
+<a href="schlafzimmer.html#korpus-a"><rect class="fl-box vorhanden" x="116" y="166" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="172.5" text-anchor="middle">Korpus A</text></a>
+<rect class="fl-box" x="2" y="180" width="52" height="10" rx="1.5"/><text class="lbl" x="28" y="186.5" text-anchor="middle">Büro-PAX rechts</text>
+<circle class="nr-kreis fl-nr-grau" cx="60" cy="185" r="3.2"/><text class="nr-text" x="60" y="185">10</text>
+<text class="lbl-klein" x="66" y="183.6" text-anchor="start">5 Körbe 100 bleiben</text>
+<line class="fl-pfeil vorhanden" x1="64.5" x2="114" y1="187" y2="187" marker-end="url(#pfeil-vorhanden)"/>
+<a href="buero.html#pax-rechts"><rect class="fl-box vorhanden" x="116" y="180" width="52" height="10" rx="1.5"/><text class="lbl" x="142" y="186.5" text-anchor="middle">Büro-PAX rechts</text></a>
+</svg>
+</div>
+<figcaption>Flussdiagramm (nicht massstäblich). Nr. 1–5 = Artikel aus der Tabelle «Gekauft», Nr. 6–10 = Tabelle unten. Zielkästen sind verlinkt. Nr. 6 und 7: Danach ist im weissen PAX kein Drahtkorb mehr.</figcaption>
+</figure>
+<div class="grid grid-2" style="margin-top:var(--gap)">
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th>Teil</th><th>von → nach</th></tr></thead>
+<tbody>
+<tr class="is-umgesetzt"><td class="nr">6</td><td>3 Netzdrahtkörbe 50×58 + Schienen</td><td>Weisser PAX (<span class="produkt">IMG_0749</span>) → <a href="schlafzimmer.html#korpus-a">Korpus A</a> (<span class="produkt">IMG_0750</span>): Pyjama, Hauskleidung, Shorts. Kein Korb auf Scharnierhöhe.</td></tr>
+<tr class="is-umgesetzt"><td class="nr">7</td><td>4. Netzdrahtkorb 50×58 + Schienen</td><td>Weisser PAX (<span class="produkt">IMG_0749</span>) → <a href="schlafzimmer.html#korpus-b">Korpus B</a> (<span class="produkt">IMG_0751</span>), unter den neuen Boden. Im weissen PAX bleibt kein Drahtkorb. <span class="small muted">Sind dort nur 3 Körbe, ist die Herkunft wieder offen.</span></td></tr>
+<tr class="is-raus"><td class="nr">8</td><td>Kleiderstange 100 + Hosenauszug</td><td>Büro-PAX links (<span class="produkt">IMG_0787</span>) → Keller</td></tr>
+<tr><td class="nr" style="color:var(--vorhanden)">9</td><td>Stange 50 in A</td><td>bleibt in A: Hemden, Sakkos</td></tr>
+<tr><td class="nr" style="color:var(--vorhanden)">10</td><td>5 Drahtkörbe 100</td><td>bleiben im <a href="buero.html#pax-rechts">Büro-PAX rechts</a> (<span class="produkt">IMG_0788</span>)</td></tr>
+</tbody></table></div>
+<div class="callout info">
+<p><strong>Nicht verwechseln:</strong> Die Stange in A bleibt in A – sie kommt weder als zweite Stange nach B noch in den Keller. Die Körbe im Büro-PAX rechts (<span class="produkt">IMG_0788</span>) bleiben dort; ins Büro-PAX links kommen die neuen Schubladen.</p>
+</div>
+</div>
+<div>
+<h3>Checkliste: Korpus A und B umbauen</h3>
+<ul class="check">
+<li><label><input type="checkbox"><span>Korpus A leeren, Scharniere prüfen (unten ca. 5–15 cm, Mitte ca. 115–135 cm).</span></label></li>
+<li><label><input type="checkbox"><span>Stange in A bleibt.</span></label></li>
+<li><label><input type="checkbox"><span>3 Körbe samt Schienen aus dem weissen PAX nach A, 1 Boden 50 einbauen.</span></label></li>
+<li><label><input type="checkbox"><span>In B: den 4. Korb samt Schienen aus dem weissen PAX + 1 Boden 50.</span></label></li>
+</ul>
+<p class="small muted">Das ist Schritt 3 der Reihenfolge. Alle 9 Schritte (mit gespeicherten Häkchen) stehen auf der <a href="index.html#reihenfolge">Übersicht</a>.</p>
+</div>
+</div>
+<div class="photos"><a href="bilder/IMG_0749.jpg"><img src="bilder/klein/IMG_0749.jpg" alt="Weisser PAX mit Drahtkörben unten" loading="lazy"><span>IMG_0749</span></a><a href="bilder/IMG_0750.jpg"><img src="bilder/klein/IMG_0750.jpg" alt="Korpus A mit Stange" loading="lazy"><span>IMG_0750</span></a><a href="bilder/IMG_0751.jpg"><img src="bilder/klein/IMG_0751.jpg" alt="Korpus B mit Stange und Hutboden" loading="lazy"><span>IMG_0751</span></a><a href="bilder/IMG_0787.jpg"><img src="bilder/klein/IMG_0787.jpg" alt="Büro-PAX links mit Stange und Hosenauszug" loading="lazy"><span>IMG_0787</span></a><a href="bilder/IMG_0788.jpg"><img src="bilder/klein/IMG_0788.jpg" alt="Büro-PAX rechts mit Drahtkörben" loading="lazy"><span>IMG_0788</span></a></div>
+</section>
+<section class="card" id="sachen">
+<h2>Sachen, die umziehen</h2>
+<p><strong>Kurzfazit:</strong> Kleidung aus dem Büro kommt ins Schlafzimmer, Sportsachen in den weissen PAX (die Wanderschuhe im Sommer in die Garderobe beim Eingang), Bettwäsche in die SKUBB-Taschen. Orange markiert: Ort noch offen oder nur ein Vorschlag.</p>
+<h3>Kleidung</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was <span class="small">(von)</span></th><th>nach</th></tr></thead><tbody>
+<tr><td>Westen, Flanellhemd<span class="von">aus: Büro-PAX links</span></td><td>Schlafzimmer, <a href="schlafzimmer.html#korpus-a">Stange A</a> <span class="badge offen">Vorschlag</span></td></tr>
+<tr><td>Cardigan (gefaltet)<span class="von">aus: Büro-PAX links</span></td><td><a href="schlafzimmer.html#korpus-d">D, Boden 1</a> (Strick) <span class="badge offen">offen</span> Platz neben 2 Taschen?</td></tr>
+<tr><td>Lange Hosen<span class="von">aus: Schlafzimmer</span></td><td><a href="schlafzimmer.html#korpus-b">Stange B</a>, hängend</td></tr>
+<tr><td>Jeans<span class="von">aus: Stange A/B</span></td><td><a href="schlafzimmer.html#korpus-a">A, neuer Boden 50</a>, gefaltet</td></tr>
+<tr><td>Pyjama, Hauskleidung, Shorts<span class="von">aus: Schlafzimmer</span></td><td><a href="schlafzimmer.html#korpus-a">A, 3 Körbe</a></td></tr>
+<tr><td>Sportkleidung<span class="von">aus: D, Korb</span></td><td><a href="schlafzimmer.html#weisser-pax">weisser PAX</a>: Shirts und Hosen gefaltet auf Fach 3 (2 Stapel), Sportsocken und Schwimmsachen in einen Lochkorb</td></tr>
+<tr><td>Unterhemden<span class="von">aus: Schlafzimmer</span></td><td><a href="schlafzimmer.html#korpus-d">D, Korb</a></td></tr>
+<tr><td>Socken, Unterwäsche<span class="von">aus: D, Schubladen</span></td><td><a href="#skubb-boxen">SKUBB-Boxen in D</a></td></tr>
+<tr><td>Saisonkleidung (Winter/Sommer)<span class="von">aus: Schlafzimmer</span></td><td><a href="#skubb-taschen">Tasche, Hutboden B</a></td></tr>
+<tr><td>Mützen, Beanies, Handschuhe</td><td><span class="badge offen">offen</span> Ort noch festlegen. Oben in C liegt jetzt eine Tasche; eine SKUBB-Box 28×28 dort nur, falls Boxen übrig bleiben.</td></tr>
+</tbody></table></div>
+<h3>Sport</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was <span class="small">(von)</span></th><th>nach</th></tr></thead><tbody>
+<tr><td>Helm, Kletterschuhe<span class="von">aus: Büro-PAX links</span></td><td><a href="schlafzimmer.html#weisser-pax">weisser PAX</a>, oben</td></tr>
+<tr><td>Skijacke, Skihose<span class="von">aus: Büro-PAX links</span></td><td><a href="schlafzimmer.html#weisser-pax">weisser PAX</a>, Fach 2</td></tr>
+<tr><td>Sporttasche(n)<span class="von">aus: Korpus A</span></td><td><a href="schlafzimmer.html#weisser-pax">weisser PAX</a>, unten neben den Sportschuhen, stehend <span class="badge offen">Vorschlag</span></td></tr>
+<tr><td>Sportschuhe ohne Box<span class="von">aus: Garderobe</span></td><td><a href="schlafzimmer.html#weisser-pax">weisser PAX</a>, Schrankboden</td></tr>
+<tr><td>Wanderschuhe (Sommer)<span class="von">aus: Auto</span></td><td>Schuhschublade der <a href="wohnen-eingang.html#garderobe">Garderobe</a> beim Eingang, zählen bei den max. 8 Paar mit. Im Winter im Auto (<a href="keller.html#saisonwechsel">Saisonwechsel</a>). Nicht in den weissen PAX, nicht in den Keller.</td></tr>
+</tbody></table></div>
+<h3>Bettwäsche, Decken, Textilien</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was <span class="small">(von)</span></th><th>nach</th></tr></thead><tbody>
+<tr><td>Bettwäsche (satzweise)<span class="von">aus: C und D oben</span></td><td><a href="#skubb-taschen">Taschen, Hutböden C/D</a></td></tr>
+<tr><td>Ersatzdecke<span class="von">aus: Schlafzimmer</span></td><td><a href="#skubb-taschen">Tasche, Hutboden D</a> <span class="badge offen">Vorschlag</span></td></tr>
+<tr><td>Handtücher<span class="von">aus: Hutboden B</span></td><td><span class="badge offen">offen</span> Ort noch festlegen (nicht in Korpus A)</td></tr>
+</tbody></table></div>
+<h3>Büro, Technik, Haushalt</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was <span class="small">(von)</span></th><th>nach</th></tr></thead><tbody>
+<tr><td>Alu-Koffer<span class="von">aus: Wirtschaftsraum, Abdeckplatte</span></td><td><a href="buero.html#pax-links">Büro-PAX links</a>, Bodenfach</td></tr>
+<tr><td>«Technik» aus Keller-Kartons<span class="von">aus: Keller</span></td><td><a href="buero.html#pax-links">Büro-PAX links</a>, Bodenfach</td></tr>
+<tr><td>Kabel (Seegraskorb, MALM)<span class="von">aus: MALM</span></td><td><a href="buero.html#pax-links">Büro-PAX links, Kabelschublade</a> und <a href="#skubb-boxen">MALM Mitte</a></td></tr>
+<tr><td>Weisse Steckdosenleiste<span class="von">aus: MALM Mitte</span></td><td><a href="schlafzimmer.html#kallax">Schlafzimmer-TV</a>, sobald der alte TV dort steht (erst wenn der neue TV da ist)</td></tr>
+<tr><td>Xbox-Zubehör, Controller<span class="von">aus: Büro-PAX</span></td><td><a href="wohnen-eingang.html#sideboard-tv">Sideboard</a> links oben</td></tr>
+<tr><td>Spiele, Puzzle<span class="von">aus: Büro-PAX</span></td><td><a href="wohnen-eingang.html#sideboard-tv">Sideboard</a> links unten</td></tr>
+<tr><td>Wäschekorb (gelb)<span class="von">aus: Büro-PAX rechts</span></td><td><a href="bad-wc.html#wr-abdeckplatte">Wirtschaftsraum, Boden neben den Geräten</a> (sonst bleibt er)</td></tr>
+<tr><td>Reinigerflasche<span class="von">aus: Büro-PAX rechts</span></td><td><a href="bad-wc.html#wr-hochschrank">Hochschrank im Wirtschaftsraum</a>, oben</td></tr>
+<tr><td>Schuhregal (<span class="produkt">KOMPLEMENT</span>)<span class="von">aus: Büro-PAX rechts</span></td><td><a href="schlafzimmer.html#korpus-b">Korpus B</a>, falls 50 breit, sonst Keller <span class="badge offen">offen</span> stört in B die langen Hosen</td></tr>
+</tbody></table></div>
+</section>
+<section class="card" id="skubb-boxen">
+<h2>SKUBB-Boxen: 24 Stück <span class="badge neu">4 Sets</span></h2>
+<p><strong>Kurzfazit:</strong> 12 Boxen in die 3 MALM-Schubladen, 12 in die Socken- und Unterwäsche-Schublade von D. In D passen zwei 28er-Boxen <strong>nie</strong> hintereinander (28 + 28 = 56 &gt; 53.3).</p>
+<div class="table-wrap"><table class="kompakt">
+<thead><tr><th>Ort</th><th class="zahl">14×14</th><th class="zahl">28×14</th><th class="zahl">28×28</th><th class="zahl">Σ</th></tr></thead>
+<tbody>
+<tr><td><a href="buero.html#malm">MALM oben</a></td><td class="zahl">2</td><td class="zahl">–</td><td class="zahl">2</td><td class="zahl">4</td></tr>
+<tr><td><a href="buero.html#malm">MALM Mitte</a></td><td class="zahl">–</td><td class="zahl">4</td><td class="zahl">–</td><td class="zahl">4</td></tr>
+<tr><td><a href="buero.html#malm">MALM unten</a></td><td class="zahl">2</td><td class="zahl">–</td><td class="zahl">2</td><td class="zahl">4</td></tr>
+<tr><td><a href="schlafzimmer.html#korpus-d">D Socken</a> <span class="badge offen">Vorschlag</span></td><td class="zahl">4</td><td class="zahl">1</td><td class="zahl">1</td><td class="zahl">6</td></tr>
+<tr><td><a href="schlafzimmer.html#korpus-d">D Unterw.</a> <span class="badge offen">Vorschlag</span></td><td class="zahl">–</td><td class="zahl">3</td><td class="zahl">3</td><td class="zahl">6</td></tr>
+<tr class="summe"><td>Total = 4 Sets</td><td class="zahl">8</td><td class="zahl">8</td><td class="zahl">8</td><td class="zahl">24</td></tr>
+</tbody></table></div>
+<p class="small"><span class="badge offen">Vorschlag</span> Fest ist nur: 2 Sets in die MALM, 2 Sets nach Korpus D. Die Aufteilung auf die einzelnen Schubladen ist ein Vorschlag.</p>
+<ul class="legend"><li><span class="swatch" style="color:var(--neu);background:#f1f8f1"></span>14×14</li><li><span class="swatch" style="color:var(--neu);background:#d9eeda"></span>28×14</li><li><span class="swatch" style="color:var(--neu);background:#c3e3c5"></span>28×28</li><li>alle 13 cm hoch · Draufsicht, Front unten</li></ul>
+<h3 class="sub">MALM, Büro (IMG_0789–0791) – innen ca. 70×40×17 (geschätzt)</h3>
+<div class="grid grid-3 mini">
+<figure class="drawing"><svg viewBox="0 0 86 61" role="img" aria-labelledby="t-malm-o d-malm-o">
+<title id="t-malm-o">MALM oberste Schublade mit SKUBB, Draufsicht</title>
+<desc id="d-malm-o">Draufsicht MALM-Schublade innen ca. 70×40: zwei Boxen 28×28 nebeneinander, rechts zwei Boxen 14×14 hintereinander. Vorne bleiben ca. 12 cm frei.</desc>
+<rect class="korpus" x="9" y="11" width="70" height="40"/>
+<text class="lbl-klein" x="44" y="57.5" text-anchor="middle">vorne (Front)</text>
+<text class="lbl-klein lbl-offen" x="44" y="7.5" text-anchor="middle">56 + 14 = 70 → ohne Spiel!</text>
+<text class="lbl-klein" x="6" y="31" text-anchor="middle" transform="rotate(-90 6 31)">tief 40</text>
+<rect class="box b28" x="9" y="11" width="28" height="28"/>
+<text class="lbl" x="23" y="26.5" text-anchor="middle">28×28</text>
+<rect class="box b28" x="37" y="11" width="28" height="28"/>
+<text class="lbl" x="51" y="26.5" text-anchor="middle">28×28</text>
+<rect class="box b14" x="65" y="11" width="14" height="14"/>
+<text class="lbl-klein" x="72" y="19.2" text-anchor="middle">14</text>
+<rect class="box b14" x="65" y="25" width="14" height="14"/>
+<text class="lbl-klein" x="72" y="33.2" text-anchor="middle">14</text>
+<line class="front" x1="9" x2="79" y1="51" y2="51"/>
+<text class="lbl-klein lbl-frei" x="44" y="46.2" text-anchor="middle">vorne frei ca. 12</text>
+</svg><figcaption><strong>Oben:</strong> täglicher Bürobedarf (Stifte, Couverts, etwas Papier, Brillentücher).</figcaption></figure>
+<figure class="drawing"><svg viewBox="0 0 86 61" role="img" aria-labelledby="t-malm-m d-malm-m">
+<title id="t-malm-m">MALM mittlere Schublade mit SKUBB, Draufsicht</title>
+<desc id="d-malm-m">Draufsicht MALM-Schublade innen ca. 70×40: vier Boxen 28×14 längs gestellt nebeneinander, rechts 14 cm und vorne ca. 12 cm frei.</desc>
+<rect class="korpus" x="9" y="11" width="70" height="40"/>
+<text class="lbl-klein" x="44" y="57.5" text-anchor="middle">vorne (Front)</text>
+<text class="lbl-klein" x="44" y="7.5" text-anchor="middle">innen 70</text>
+<text class="lbl-klein" x="6" y="31" text-anchor="middle" transform="rotate(-90 6 31)">tief 40</text>
+<rect class="box b2814" x="9" y="11" width="14" height="28"/>
+<text class="lbl-klein" x="16" y="26.2" text-anchor="middle">28×14</text>
+<rect class="box b2814" x="23" y="11" width="14" height="28"/>
+<text class="lbl-klein" x="30" y="26.2" text-anchor="middle">28×14</text>
+<rect class="box b2814" x="37" y="11" width="14" height="28"/>
+<text class="lbl-klein" x="44" y="26.2" text-anchor="middle">28×14</text>
+<rect class="box b2814" x="51" y="11" width="14" height="28"/>
+<text class="lbl-klein" x="58" y="26.2" text-anchor="middle">28×14</text>
+<line class="front" x1="9" x2="79" y1="51" y2="51"/>
+<text class="lbl-klein lbl-frei" x="44" y="46.2" text-anchor="middle">vorne frei ca. 12</text>
+<text class="lbl-klein lbl-frei" x="72" y="26" text-anchor="middle">frei</text>
+</svg><figcaption><strong>Mitte:</strong> häufige Ladekabel und Netzteile, nach Typ getrennt, Boxen längs.</figcaption></figure>
+<figure class="drawing"><svg viewBox="0 0 86 61" role="img" aria-labelledby="t-malm-u d-malm-u">
+<title id="t-malm-u">MALM unterste Schublade mit SKUBB, Draufsicht</title>
+<desc id="d-malm-u">Draufsicht MALM-Schublade innen ca. 70×40: zwei Boxen 28×28 nebeneinander, rechts zwei Boxen 14×14 hintereinander. Vorne bleiben ca. 12 cm frei.</desc>
+<rect class="korpus" x="9" y="11" width="70" height="40"/>
+<text class="lbl-klein" x="44" y="57.5" text-anchor="middle">vorne (Front)</text>
+<text class="lbl-klein lbl-offen" x="44" y="7.5" text-anchor="middle">56 + 14 = 70 → ohne Spiel!</text>
+<text class="lbl-klein" x="6" y="31" text-anchor="middle" transform="rotate(-90 6 31)">tief 40</text>
+<rect class="box b28" x="9" y="11" width="28" height="28"/>
+<text class="lbl" x="23" y="26.5" text-anchor="middle">28×28</text>
+<rect class="box b28" x="37" y="11" width="28" height="28"/>
+<text class="lbl" x="51" y="26.5" text-anchor="middle">28×28</text>
+<rect class="box b14" x="65" y="11" width="14" height="14"/>
+<text class="lbl-klein" x="72" y="19.2" text-anchor="middle">14</text>
+<rect class="box b14" x="65" y="25" width="14" height="14"/>
+<text class="lbl-klein" x="72" y="33.2" text-anchor="middle">14</text>
+<line class="front" x1="9" x2="79" y1="51" y2="51"/>
+<text class="lbl-klein lbl-frei" x="44" y="46.2" text-anchor="middle">vorne frei ca. 12</text>
+</svg><figcaption><strong>Unten:</strong> Papiervorrat, Scanner- und Druckerzubehör.</figcaption></figure>
+</div>
+<div class="callout">
+<p><strong>Messen: MALM-Schubladen innen.</strong> Oben und unten braucht es genau 56 + 14 = 70 cm Breite. Ist die Schublade schmaler, passen die 14er auch nicht hinter die 28er: Dafür bräuchte es 42 cm Tiefe (geschätzt sind 40).</p>
+<p><strong>A4-Papier</strong> (21×29.7) ist länger als jede Box (28). Das Druckerpapier kommt auf den <a href="buero.html#pax-links">Boden bei ca. 86 cm im Büro-PAX links</a>.</p>
+</div>
+<h3 class="sub">Korpus D, Schubladen (<span class="produkt">IMG_0754</span>) – innen 90.1×53.3 angenommen</h3>
+<div class="grid grid-2 mini-d">
+<figure class="drawing"><svg viewBox="0 0 106.1 74.3" role="img" aria-labelledby="t-dsock d-dsock">
+<title id="t-dsock">D, Socken-Schublade mit SKUBB, Draufsicht</title>
+<desc id="d-dsock">Draufsicht Schublade innen 90.1×53.3 (Annahme): vorne links vier Boxen 14×14 im Quadrat, daneben eine 28×28 und eine 28×14 längs. Rechts ca. 20 cm und hinten ca. 25 cm frei.</desc>
+<rect class="korpus" x="9" y="11" width="90.1" height="53.3"/>
+<text class="lbl-klein" x="54.05" y="70.8" text-anchor="middle">vorne (Front)</text>
+<text class="lbl-klein lbl-offen" x="54.05" y="7.5" text-anchor="middle">innen 90.1 (Annahme, messen)</text>
+<text class="lbl-klein" x="6" y="37.65" text-anchor="middle" transform="rotate(-90 6 37.65)">tief 53.3</text>
+<rect class="box b14" x="9" y="36.3" width="14" height="14"/>
+<text class="lbl-klein" x="16" y="44.5" text-anchor="middle">14</text>
+<rect class="box b14" x="23" y="36.3" width="14" height="14"/>
+<text class="lbl-klein" x="30" y="44.5" text-anchor="middle">14</text>
+<rect class="box b14" x="9" y="50.3" width="14" height="14"/>
+<text class="lbl-klein" x="16" y="58.5" text-anchor="middle">14</text>
+<rect class="box b14" x="23" y="50.3" width="14" height="14"/>
+<text class="lbl-klein" x="30" y="58.5" text-anchor="middle">14</text>
+<rect class="box b28" x="37" y="36.3" width="28" height="28"/>
+<text class="lbl" x="51" y="51.8" text-anchor="middle">28×28</text>
+<rect class="box b2814" x="65" y="36.3" width="14" height="28"/>
+<text class="lbl-klein" x="72" y="51.5" text-anchor="middle">28×14</text>
+<line class="front" x1="9" x2="99.1" y1="64.3" y2="64.3"/>
+<text class="lbl-klein lbl-frei" x="54" y="24.85" text-anchor="middle">hinten frei ca. 25</text>
+<text class="lbl-klein lbl-frei" x="89" y="51.5" text-anchor="middle">frei 20</text>
+</svg><figcaption><strong>Socken:</strong> die 4 kleinen Boxen vorne links, dazu 1× 28×28 und 1× 28×14. Tiefe nur 28 cm genutzt.</figcaption></figure>
+<figure class="drawing"><svg viewBox="0 0 106.1 74.3" role="img" aria-labelledby="t-dunter d-dunter">
+<title id="t-dunter">D, Unterwäsche-Schublade mit SKUBB, Draufsicht</title>
+<desc id="d-dunter">Draufsicht Schublade innen 90.1×53.3 (Annahme): vorne drei Boxen 28×28 nebeneinander, dahinter drei Boxen 28×14 quer. Tiefe 28 + 14 = 42 cm, hinten ca. 11 cm frei.</desc>
+<rect class="korpus" x="9" y="11" width="90.1" height="53.3"/>
+<text class="lbl-klein" x="54.05" y="70.8" text-anchor="middle">vorne (Front)</text>
+<text class="lbl-klein lbl-offen" x="54.05" y="7.5" text-anchor="middle">innen 90.1 (Annahme, messen)</text>
+<text class="lbl-klein" x="6" y="37.65" text-anchor="middle" transform="rotate(-90 6 37.65)">tief 53.3</text>
+<rect class="box b28" x="9" y="36.3" width="28" height="28"/>
+<text class="lbl" x="23" y="51.8" text-anchor="middle">28×28</text>
+<rect class="box b28" x="37" y="36.3" width="28" height="28"/>
+<text class="lbl" x="51" y="51.8" text-anchor="middle">28×28</text>
+<rect class="box b28" x="65" y="36.3" width="28" height="28"/>
+<text class="lbl" x="79" y="51.8" text-anchor="middle">28×28</text>
+<rect class="box b2814" x="9" y="22.3" width="28" height="14"/>
+<text class="lbl-klein" x="23" y="30.5" text-anchor="middle">28×14</text>
+<rect class="box b2814" x="37" y="22.3" width="28" height="14"/>
+<text class="lbl-klein" x="51" y="30.5" text-anchor="middle">28×14</text>
+<rect class="box b2814" x="65" y="22.3" width="28" height="14"/>
+<text class="lbl-klein" x="79" y="30.5" text-anchor="middle">28×14</text>
+<line class="front" x1="9" x2="99.1" y1="64.3" y2="64.3"/>
+<text class="lbl-klein lbl-frei" x="54" y="17.85" text-anchor="middle">hinten frei ca. 11</text>
+</svg><figcaption><strong>Unterwäsche:</strong> vorne 3× 28×28, dahinter 3× 28×14 quer (28 + 14 = 42 cm Tiefe).</figcaption></figure>
+</div>
+<div class="callout warn">
+<p><strong>Messen: Schubladen in D innen mindestens 13 cm hoch</strong> (bzw. ca. 15 cm frei über dem Schubladenboden). Nur dann kommen Boxen hinein. Breite und Tiefe sind nicht gemessen; 90.1×53.3 gilt für KOMPLEMENT 100×58.</p>
+<p><strong>Sonst:</strong> Die MALM ist mit 12 Boxen schon voll. Die 2 übrigen Sets dann für die <a href="buero.html#pax-links">Kabelschublade im Büro-PAX links</a> (3× 28×28 + 1× 28×14) oder eine Mützenbox oben in <a href="schlafzimmer.html#korpus-c">Korpus C</a> (1× 28×28) nutzen, ungeöffnete Sets zurückgeben. <span class="badge offen">Vorschlag</span></p>
+</div>
+<div class="photos"><a href="bilder/IMG_0789.jpg"><img src="bilder/klein/IMG_0789.jpg" alt="MALM mit offener unterster Schublade" loading="lazy"><span>IMG_0789</span></a><a href="bilder/IMG_0790.jpg"><img src="bilder/klein/IMG_0790.jpg" alt="MALM mit offener mittlerer Schublade voller Kabel" loading="lazy"><span>IMG_0790</span></a><a href="bilder/IMG_0791.jpg"><img src="bilder/klein/IMG_0791.jpg" alt="MALM, weitere Schublade" loading="lazy"><span>IMG_0791</span></a><a href="bilder/IMG_0754.jpg"><img src="bilder/klein/IMG_0754.jpg" alt="Korpus D mit drei Schubladen und Korb" loading="lazy"><span>IMG_0754</span></a><a href="bilder/IMG_0753.jpg"><img src="bilder/klein/IMG_0753.jpg" alt="Korpus D gesamt" loading="lazy"><span>IMG_0753</span></a></div>
+</section>
+<section class="card" id="skubb-taschen">
+<h2>SKUBB-Taschen auf den Hutböden <span class="badge neu">4 Taschen</span></h2>
+<p><strong>Kurzfazit:</strong> B: 1 Tasche Saisonkleidung. C/D: 3 Taschen Bettwäsche und Ersatzdecke. Eine Tasche (43 breit) passt in jeden 50er-Korpus (innen 46.4), zwei in D.</p>
+<div class="cab-section">
+<figure class="drawing"><svg viewBox="0 0 124 90" role="img" aria-labelledby="t-hut-bc d-hut-bc">
+<title id="t-hut-bc">Hutböden B und C mit je einer SKUBB-Tasche, Frontansicht</title>
+<desc id="d-hut-bc">Ausschnitt 170 bis 236 cm: B 50 mit einer Tasche Saisonkleidung, C 50 (Spiegeltür) mit einer Tasche Bettwäsche. Hutbodenhöhen aus Fotos geschätzt: B ca. 200, C ca. 196 cm.</desc>
+<line class="massstab" x1="14.5" x2="16" y1="76" y2="76"/>
+<line class="massstab" x1="14.5" x2="16" y1="66" y2="66"/>
+<line class="massstab" x1="14.5" x2="16" y1="56" y2="56"/>
+<line class="massstab" x1="13" x2="16" y1="46" y2="46"/>
+<text class="massstab-text" x="12" y="47.2" text-anchor="end">200</text>
+<line class="massstab" x1="14.5" x2="16" y1="36" y2="36"/>
+<line class="massstab" x1="14.5" x2="16" y1="26" y2="26"/>
+<line class="massstab" x1="14.5" x2="16" y1="16" y2="16"/>
+<line class="massstab" x1="13" x2="16" y1="10" y2="10"/>
+<text class="massstab-text" x="12" y="11.2" text-anchor="end">236</text>
+<text class="massstab-text" x="12" y="77.2" text-anchor="end">170</text>
+<line class="massstab" x1="16" x2="16" y1="10" y2="76"/>
+<rect class="korpus graugruen" x="20" y="10" width="50" height="66"/>
+<rect class="innen" x="21.8" y="11.8" width="46.4" height="64.2"/>
+<rect class="boden" x="21.8" y="46" width="46.4" height="1.8"/>
+<line class="schnitt" x1="19" x2="71" y1="76" y2="76"/>
+<text class="lbl-klein lbl-offen" x="45" y="52.5" text-anchor="middle">ca. 200, messen</text>
+<text class="lbl-klein" x="45" y="62" text-anchor="middle">Stange: Hosen</text>
+<text class="lbl-fett" x="45" y="83" text-anchor="middle">B · 50</text>
+<rect class="korpus graugruen" x="70" y="10" width="50" height="66"/>
+<rect class="innen" x="71.8" y="11.8" width="46.4" height="64.2"/>
+<rect class="boden" x="71.8" y="50" width="46.4" height="1.8"/>
+<line class="schnitt" x1="69" x2="121" y1="76" y2="76"/>
+<text class="lbl-klein lbl-offen" x="95" y="56.5" text-anchor="middle">ca. 196, messen</text>
+<text class="lbl-klein" x="95" y="66" text-anchor="middle">Stange: Hemden</text>
+<text class="lbl-fett" x="95" y="83" text-anchor="middle">C · 50 Spiegel</text>
+<rect class="tasche" x="23.5" y="27" width="43" height="19" rx="1.5"/>
+<circle class="nr-kreis neu" cx="45" cy="22.5" r="3.2"/><text class="nr-text" x="45" y="22.5">1</text>
+<text class="lbl" x="45" y="36.7" text-anchor="middle">Saison</text>
+<text class="lbl-klein" x="45" y="42" text-anchor="middle">Winter/Sommer</text>
+<rect class="tasche vorschlag" x="73.5" y="31" width="43" height="19" rx="1.5"/>
+<circle class="nr-kreis neu" cx="95" cy="26.5" r="3.2"/><text class="nr-text" x="95" y="26.5">2</text>
+<text class="lbl" x="95" y="40.7" text-anchor="middle">Bettwäsche</text>
+<text class="lbl-klein" x="95" y="46" text-anchor="middle">satzweise</text>
+</svg><svg viewBox="0 0 124 90" role="img" aria-labelledby="t-hut-d d-hut-d">
+<title id="t-hut-d">Hutboden D mit zwei SKUBB-Taschen, Frontansicht</title>
+<desc id="d-hut-d">Ausschnitt 170 bis 236 cm: D 100 mit zwei Taschen, Bettwäsche und Ersatzdecke. Hutbodenhöhe aus IMG_0753 geschätzt: ca. 210 cm.</desc>
+<line class="massstab" x1="14.5" x2="16" y1="76" y2="76"/>
+<line class="massstab" x1="14.5" x2="16" y1="66" y2="66"/>
+<line class="massstab" x1="14.5" x2="16" y1="56" y2="56"/>
+<line class="massstab" x1="13" x2="16" y1="46" y2="46"/>
+<text class="massstab-text" x="12" y="47.2" text-anchor="end">200</text>
+<line class="massstab" x1="14.5" x2="16" y1="36" y2="36"/>
+<line class="massstab" x1="14.5" x2="16" y1="26" y2="26"/>
+<line class="massstab" x1="14.5" x2="16" y1="16" y2="16"/>
+<line class="massstab" x1="13" x2="16" y1="10" y2="10"/>
+<text class="massstab-text" x="12" y="11.2" text-anchor="end">236</text>
+<text class="massstab-text" x="12" y="77.2" text-anchor="end">170</text>
+<line class="massstab" x1="16" x2="16" y1="10" y2="76"/>
+<rect class="korpus graugruen" x="20" y="10" width="100" height="66"/>
+<rect class="innen" x="21.8" y="11.8" width="96.4" height="64.2"/>
+<rect class="boden" x="21.8" y="36" width="96.4" height="1.8"/>
+<rect class="boden" x="21.8" y="74" width="96.4" height="1.8"/>
+<line class="schnitt" x1="19" x2="121" y1="76" y2="76"/>
+<text class="lbl-klein lbl-offen" x="70" y="43" text-anchor="middle">ca. 210, messen</text>
+<text class="lbl-klein lbl-offen" x="70" y="53" text-anchor="middle">Strick: wohin? offen</text>
+<text class="lbl-klein" x="70" y="66" text-anchor="middle">Boden 2: Hoodies</text>
+<text class="lbl-fett" x="70" y="83" text-anchor="middle">D · 100</text>
+<rect class="tasche vorschlag" x="23.5" y="17" width="43" height="19" rx="1.5"/>
+<circle class="nr-kreis neu" cx="28.5" cy="22" r="3.2"/><text class="nr-text" x="28.5" y="22">3</text>
+<text class="lbl" x="48" y="27.5" text-anchor="middle">Bettwäsche</text>
+<text class="lbl-klein" x="48" y="32.5" text-anchor="middle">satzweise</text>
+<rect class="tasche vorschlag" x="73.5" y="17" width="43" height="19" rx="1.5"/>
+<circle class="nr-kreis neu" cx="78.5" cy="22" r="3.2"/><text class="nr-text" x="78.5" y="22">4</text>
+<text class="lbl" x="98" y="28.5" text-anchor="middle">Ersatzdecke</text>
+</svg><figcaption>Frontansicht, massstäblich, Ausschnitt 170–236 cm. Hutbodenhöhen aus Fotos geschätzt (B ca. 200, C ca. 196, D ca. 210 cm, wie auf der Seite Schlafzimmer) – messen. Gestrichelt: Die Aufteilung C 1 / D 2 ist ein Vorschlag.</figcaption></figure>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th class="h">Ort</th><th>Inhalt</th></tr></thead>
+<tbody>
+<tr class="is-neu"><td class="nr">1</td><td class="h"><a href="schlafzimmer.html#korpus-b">Hutboden B</a></td><td>Saisonkleidung (Winter/Sommer)</td></tr>
+<tr class="is-neu"><td class="nr">2</td><td class="h"><a href="schlafzimmer.html#korpus-c">Hutboden C</a></td><td>Bettwäsche, satzweise <span class="badge offen">Vorschlag</span></td></tr>
+<tr class="is-neu"><td class="nr">3</td><td class="h"><a href="schlafzimmer.html#korpus-d">Hutboden D</a></td><td>Bettwäsche, satzweise <span class="badge offen">Vorschlag</span></td></tr>
+<tr class="is-neu"><td class="nr">4</td><td class="h"><a href="schlafzimmer.html#korpus-d">Hutboden D</a></td><td>Ersatzdecke <span class="badge offen">Vorschlag</span></td></tr>
+</tbody></table></div>
+<ul class="small">
+<li><span class="badge offen">messen</span> Höhe über den Hutböden: geschätzt sind je nach Korpus nur ca. 24–38 cm frei. Die Tasche (19 hoch) passt, in D bleiben darüber aber nur wenige cm.</li>
+<li><span class="badge offen">offen</span> <strong>D:</strong> Wohin kommt der Strick? Auf IMG_0753 hat D 5 Böden, der oberste ist der Hutboden. Geplant waren auf Boden 1 (oben) Strick, Cardigan und Funktionsjacke. Mit 2 Taschen (2× 43 = 86 von 96.4 cm) bleibt dort kaum Platz.</li>
+<li><span class="badge offen">offen</span> <strong>B:</strong> Saisonjacken (falls der geschlossene Schrankteil der <a href="wohnen-eingang.html#garderobe">Garderobe</a> voll ist) haben neben der Tasche (43 von 46.4 cm) keinen Platz mehr: <strong>in die Saison-Tasche</strong> (Vorschlag) oder in den Keller.</li>
+<li>Fest ist: Bettwäsche und Ersatzdecke auf die Hutböden C/D, Saisonkleidung auf den Hutboden B. Die Verteilung C 1 / D 2 ist ein Vorschlag.</li>
+<li>Taschen sind staubgeschützt, aber nicht für Alltags-Shirts. Tiefe 53 passt in die 58 cm tiefen Korpusse.</li>
+</ul>
+</div></div>
+<div class="photos"><a href="bilder/IMG_0751.jpg"><img src="bilder/klein/IMG_0751.jpg" alt="Korpus B mit Hutboden" loading="lazy"><span>IMG_0751</span></a><a href="bilder/IMG_0752.jpg"><img src="bilder/klein/IMG_0752.jpg" alt="Korpus C mit Hutboden voller Bettwäsche" loading="lazy"><span>IMG_0752</span></a><a href="bilder/IMG_0753.jpg"><img src="bilder/klein/IMG_0753.jpg" alt="Korpus D mit oberstem Fach" loading="lazy"><span>IMG_0753</span></a></div>
+</section>
+<section class="card" id="keller">
+<h2>Keller und Keller-Kartons <span class="badge vorhanden">kein Kauf</span></h2>
+<p><strong>Kurzfazit:</strong> Zuerst das Kellerabteil ausmessen. Dann einen Karton nach dem anderen hochholen und in drei Haufen teilen: Wohnung, Keller, weg. Was 12 Monate nicht gebraucht wurde, bleibt im Keller oder kommt weg.</p>
+<div class="callout info">
+<p><strong>Neuer TV (83″):</strong> Das Ersatzgerät kommt noch und hat einen mittleren Standfuss. Bis dahin steht der alte TV mittig auf dem Sideboard über der Soundbar.</p>
+<p><strong>Karton:</strong> Der TV-Karton im Büro (<span class="produkt">IMG_0804</span>) geht zurück. Der Karton des Ersatzgeräts wird nach dem Funktionstest entsorgt (siehe Tabelle «In den Keller»).</p>
+</div>
+<div class="grid grid-2">
+<div>
+<h3>Aus den Kartons in die Wohnung</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was</th><th>nach</th></tr></thead>
+<tbody>
+<tr><td>Thermoskannen, höchstens 2</td><td><a href="kueche.html#oberschraenke">Küche, Oberschrank Doppeltür rechts oben</a> (<span class="produkt">IMG_0776</span>)</td></tr>
+<tr><td>Küchenkleinteile (Picknick, Kühltaschen)</td><td><a href="kueche.html#hochschraenke">Oberfach über dem Backofen</a> (<span class="produkt">IMG_0784</span>), sonst <a href="kueche.html#insel-vorne">Insel-Schublade links oben</a></td></tr>
+<tr><td>Haushaltskleinkram</td><td><a href="buero.html#pax-rechts">Büro-PAX rechts, Drahtkorb 3</a></td></tr>
+<tr><td>Technik</td><td><a href="buero.html#pax-links">Büro-PAX links, Bodenfach</a></td></tr>
+</tbody></table></div>
+<p class="small"><strong>Bleibt im Keller:</strong> übrige Thermoskannen, Kühlakkus (ausser 2 fürs Gefrierfach), Kühlbox.</p>
+</div>
+<div>
+<h3>In den Keller</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was</th><th>Bedingung</th></tr></thead>
+<tbody>
+<tr class="is-raus"><td>Kleiderstange 100 und Hosenauszug</td><td>aus dem <a href="buero.html#pax-links">Büro-PAX links</a>, immer</td></tr>
+<tr><td>Schuhregal (<span class="produkt">KOMPLEMENT</span>)</td><td>falls es nicht in <a href="schlafzimmer.html#korpus-b">B</a> passt <span class="badge offen">offen</span></td></tr>
+<tr><td>Überzählige Schuhe, Jacken ausser Saison</td><td>falls der geschlossene Schrankteil der <a href="wohnen-eingang.html#garderobe">Garderobe</a> voll ist</td></tr>
+<tr><td>TV-Karton <span class="von">vom Ersatzgerät</span></td><td>kommt nicht in den Keller: Flach ist er ca. 200×120 cm, dafür hat das Abteil keinen Platz. Nach dem Funktionstest entsorgen (<a href="keller.html#aus-wohnung">Keller</a>).</td></tr>
+<tr><td>Leiter</td><td>zuletzt, nach Schritt 9 (Bilder), und nur wenn ein Tritt in der Wohnung ist</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<ul class="small">
+<li><span class="badge offen">messen</span> Kellerabteil ausmessen, sobald die Kisten draussen sind. Erst dann Regal kaufen und die ausgebauten Teile einräumen. → <a href="keller.html">Keller</a></li>
+<li><strong>Leiter:</strong> Gibt es keinen kleinen Tritt, bleibt sie zusammengeklappt hinter der Tür zum Wirtschaftsraum oder neben dem weissen PAX. Sie wird für die oberen Fächer gebraucht (ca. 170–236 cm).</li>
+<li><strong>Leere Kartons:</strong> flach lagern oder entsorgen. Den Karton auf dem Balkon (<span class="produkt">IMG_0792</span>) entsorgen.</li>
+</ul>
+</section>
+<footer class="page-foot">Stand Dezember 2026 · Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>
+</main>
+</body>
+</html>

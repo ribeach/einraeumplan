@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übersicht – Wohnung einrichten</title>
+<meta name="description" content="Einräumplan für die neue Wohnung: massstäbliche Zeichnungen aller Schränke, was wo hineinkommt, Reihenfolge und offene Punkte.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Übersicht – Wohnung einrichten">
+<meta property="og:description" content="Einräumplan: welche Teile in welchen Schrank kommen und was hineingehört. Für alle, die beim Einräumen helfen.">
+<link rel="stylesheet" href="style.css">
+<style>
+  details.direkt > summary { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+  /* Einstieg: So liest man die Seiten */
+  .lesen { margin: 10px 0 0; padding-left: 0; list-style: none; }
+  .lesen li { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; font-size: 15px; }
+  .lesen .swatch { flex: 0 0 auto; position: relative; top: 1px; }
+  .nr-bsp {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%; background: var(--neu); color: #fff;
+    font-size: 12px; font-weight: 700;
+  }
+
+  /* Grundriss: auf dem Handy seitlich wischen statt winzig */
+  .plan-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .plan-scroll svg { min-width: 860px; }
+  .wisch { font-weight: 600; white-space: nowrap; }
+  @media (min-width: 900px) { .wisch { display: none; } }
+  .gr-wand { fill: #3a3a3a; }
+  .gr-raum { fill: #fff; }
+  .gr-balkon { fill: url(#balkon-muster); stroke: #8c8c8c; stroke-width: 2; }
+  .gr-luecke { fill: #fff; }
+  .gr-fenster { fill: #cfe3f3; }
+  a:hover .gr-raum, a:focus .gr-raum { fill: #fffbe6; }
+  .gr-zone { stroke: #b9b5ab; stroke-width: 2; stroke-dasharray: 8 6; fill: none; }
+  .gr-m { stroke-width: 2.5; fill: var(--vorhanden-bg); stroke: var(--vorhanden); }
+  .gr-m.neu { fill: var(--neu-bg); stroke: var(--neu); }
+  .gr-m.umgesetzt { fill: var(--umgesetzt-bg); stroke: var(--umgesetzt); }
+  .gr-m.offen { fill: url(#offen-muster); stroke: var(--offen); stroke-dasharray: 6 4; }
+  .gr-m.ober { fill: #fff; stroke-dasharray: 5 4; }
+  /* Möbel und Sanitär ohne Schrankinhalt: nur zur Orientierung, neutral grau */
+  .gr-m.moebel { fill: #fafaf8; stroke: #a9a59c; stroke-width: 1.5; }
+  .gr-lehne { fill: #e4e2dc; stroke: #a9a59c; stroke-width: 1; }
+  .gr-tv { fill: #2b2d30; }
+  .gr-soundbar { fill: #6b6b6b; }
+  .gr-glas { stroke: #7fb3d5; stroke-width: 4; }
+  .gr-stange { stroke: #8c8c8c; stroke-width: 3; stroke-linecap: round; }
+  .gr-spiegel { fill: #dfe8ee; stroke: #7d8f9b; stroke-width: 1; }
+  a:hover .gr-m, a:focus .gr-m { stroke-width: 5; }
+  .gr-name { font-size: 24px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+  .gr-sub  { font-size: 15px; fill: var(--muted); text-anchor: middle; }
+  .gr-lbl  { font-size: 16px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+  .gr-lbl.klein { font-size: 14px; }
+  .gr-lbl.gross { font-size: 22px; font-weight: 700; }
+  .gr-lbl.m { fill: var(--muted); }
+  .gr-lbl.offen-t { fill: var(--offen-text); font-weight: 700; }
+  .gr-hinweis { font-size: 17px; fill: var(--muted); }
+  .gr-massstab { stroke: var(--ink); stroke-width: 3; }
+
+  .direkt .toc { margin-top: 2px; }
+
+  ul.offen-liste { list-style: none; padding: 0; margin: 6px 0; }
+  ul.offen-liste li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  ul.offen-liste .badge { margin-right: 6px; }
+  .zeit { color: var(--muted); white-space: nowrap; }
+  #gekauft td:nth-child(2), #gekauft th:nth-child(2) { width: 2.6em; text-align: center; font-weight: 700; }
+  .fortschritt { font-size: 14px; color: var(--muted); }
+  button.reset {
+    font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="korb-muster" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff"/><path d="M0 1.5H3M1.5 0V3" stroke="#a9a9a9" stroke-width="0.35"/></pattern>
+<pattern id="offen-muster" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#fff"/><rect width="1.5" height="3" fill="#ffe0c2"/></pattern>
+</defs></svg>
+
+<nav class="topnav" aria-label="Seiten"><ul>
+ <li><a href="index.html" aria-current="page">Übersicht</a></li>
+ <li><a href="buero.html">Büro</a></li>
+ <li><a href="schlafzimmer.html">Schlafzimmer</a></li>
+ <li><a href="kueche.html">Küche</a></li>
+ <li><a href="wohnen-eingang.html">Wohnen &amp; Eingang</a></li>
+ <li><a href="bad-wc.html">Bad &amp; WC</a></li>
+ <li><a href="umbau-skubb.html">Umbau &amp; SKUBB</a></li>
+ <li><a href="keller.html">Keller</a></li>
+</ul></nav>
+
+<main>
+<h1>Wohnung einrichten: Was kommt wohin?</h1>
+<p class="lead">In der neuen Wohnung werden alle Schränke neu eingeräumt. Diese Seiten zeigen Raum für Raum und massstäblich, welche Böden, Schubladen und Körbe in welchen Schrank kommen und was hineingehört. Sie sind für alle gedacht, die beim Einräumen helfen, und als Spickzettel fürs Handy. Jede Seite beginnt mit dem, was zuerst gemessen oder entschieden werden muss.</p>
+
+<section class="card" id="lesen" aria-labelledby="lesen-titel">
+<h2 id="lesen-titel">So liest man die Zeichnungen</h2>
+<ul class="lesen">
+  <li><span class="swatch neu"></span><span><strong>Grün:</strong> neu gekauft (IKEA, Dezember 2026)</span></li>
+  <li><span class="swatch umgesetzt"></span><span><strong>Blau:</strong> vorhandenes Teil, wird umgesetzt</span></li>
+  <li><span class="swatch vorhanden"></span><span><strong>Grau:</strong> vorhanden, bleibt wo es ist</span></li>
+  <li><span class="swatch raus" style="border-style:dashed"></span><span><strong>Rot gestrichelt:</strong> wird ausgebaut (meist in den Keller)</span></li>
+  <li><span class="swatch offen"></span><span><strong>Orange schraffiert:</strong> noch offen – zuerst messen oder entscheiden</span></li>
+  <li><span class="nr-bsp" aria-hidden="true">3</span><span><strong>Nummer im Kreis</strong> = gleiche Nummer in der Tabelle neben der Zeichnung (Höhe, Teil, Inhalt).</span></li>
+  <li><span class="nr-bsp" aria-hidden="true" style="background:var(--muted)">≈</span><span><strong>«ca.»</strong> = geschätzt, meist aus Fotos, nicht gemessen. Masse in cm, Breite×Tiefe; Höhen ab Boden.</span></li>
+  <li><span class="nr-bsp" aria-hidden="true" style="background:var(--muted)">▣</span><span><strong>IMG_0787</strong> usw. = Foto-Nummer. Foto antippen zum Vergrössern.</span></li>
+</ul>
+<p class="small">Fachbegriffe wie PAX, Korpus oder Hutboden sind unten im <a href="#glossar">Glossar</a> erklärt.</p>
+</section>
+
+<div class="callout info"><p><strong>Neuer TV (83″):</strong> Das Ersatzgerät kommt noch und hat einen mittleren Standfuss. Bis dahin steht der alte TV mittig auf dem Sideboard über der Soundbar.</p></div>
+
+<div class="callout" id="zuerst">
+<h2>Zuerst erledigen</h2>
+<ul class="todo">
+  <li><span class="verb">Messen:</span> Büro-PAX links, Scharnierhöhen an beiden Türen. Erst dann die Schubladen einbauen.</li>
+  <li><span class="verb">Messen:</span> Korpus A und B im Schlafzimmer, Scharnierhöhen. Erst dann Körbe und Böden setzen.</li>
+  <li><span class="verb">Messen:</span> Schubladen in Korpus D, innen mind. 13 cm hoch? Sonst keine SKUBB-Boxen dort.</li>
+  <li><span class="verb">Messen:</span> MALM-Schubladen im Büro, innen 70 cm breit?</li>
+  <li><span class="verb">Warten:</span> Pakete erst nach dem Messen öffnen.</li>
+</ul>
+<p><a href="#offen">Alle offenen Punkte →</a></p>
+</div>
+
+<ul class="toc" aria-label="Sprungmarken">
+  <li><a href="#seiten">Räume</a></li>
+  <li><a href="#grundriss">Grundriss</a></li>
+  <li><a href="#gekauft">Gekauft</a></li>
+  <li><a href="#reihenfolge">Reihenfolge</a></li>
+  <li><a href="#offen">Offene Punkte</a></li>
+  <li><a href="#glossar">Glossar</a></li>
+</ul>
+
+<section id="seiten" aria-labelledby="seiten-titel">
+<h2 id="seiten-titel">Räume und Seiten</h2>
+<div class="tiles">
+  <a class="card tile" href="buero.html">
+    <h3>Büro <span class="badge neu">Umbau</span></h3>
+    <p>Büro-PAX links bekommt neue Böden und Schubladen; PAX rechts, MALM, Schreibtisch</p>
+    <span class="ids">Fotos IMG_0767, IMG_0786–0791, IMG_0804</span>
+  </a>
+  <a class="card tile" href="schlafzimmer.html">
+    <h3>Schlafzimmer <span class="badge neu">Umbau</span></h3>
+    <p>PAX-Wand mit Korpus A–D, weisser PAX, KALLAX mit altem TV, Bett, Rudergerät</p>
+    <span class="ids">Fotos IMG_0746–0754, IMG_0797</span>
+  </a>
+  <a class="card tile" href="kueche.html">
+    <h3>Küche <span class="badge vorhanden">nur umräumen</span></h3>
+    <p>Ober-, Unter- und Hochschränke, Kücheninsel – nichts gekauft; geplant: Steckdosenleiste an der Insel</p>
+    <span class="ids">Fotos IMG_0768–0770, IMG_0772–0782, IMG_0784, IMG_0785, IMG_0804</span>
+  </a>
+  <a class="card tile" href="wohnen-eingang.html">
+    <h3>Wohnen &amp; Eingang <span class="badge vorhanden">nur umräumen</span></h3>
+    <p>Garderobe, Sideboard mit Soundbar und TV, Esstisch, Balkon</p>
+    <span class="ids">Fotos IMG_0758–0761, IMG_0792, IMG_0795, IMG_0796, IMG_0800, IMG_0802, IMG_0803</span>
+  </a>
+  <a class="card tile" href="bad-wc.html">
+    <h3>Bad &amp; WC <span class="badge umgesetzt">1 Boden umsetzen</span></h3>
+    <p>WC/Wirtschaftsraum mit Hochschrank und Abdeckplatte, Waschtisch, Dusche/WC</p>
+    <span class="ids">Fotos IMG_0755–0757, IMG_0762–0766, IMG_0798, IMG_0799, IMG_0803</span>
+  </a>
+  <a class="card tile" href="umbau-skubb.html">
+    <h3>Umbau &amp; SKUBB <span class="badge neu">Teileliste</span></h3>
+    <p>Alle gekauften Teile und wohin sie kommen, was umgesetzt wird, 24 SKUBB-Boxen, 4 Taschen</p>
+    <span class="ids">Fotos IMG_0749–0754, IMG_0787–0791</span>
+  </a>
+  <a class="card tile" href="keller.html">
+    <h3>Keller <span class="badge vorhanden">ausräumen</span></h3>
+    <p>Kellerabteil: Schwerlastregal, Gefrierschrank, Ladeplatz, fester Platz für Schneeschuhe, Kisten ausräumen</p>
+    <span class="ids">Fotos IMG_0805–0808, IMG_0810</span>
+  </a>
+</div>
+<p class="small"><strong>Entsorgung:</strong> Altpapier, Karton, Glas → <a href="buero.html#pax-rechts">Büro-PAX rechts, oberster Korb</a> · PET, Alu → Eimer im <a href="kueche.html#unterschraenke">Spülenschrank</a> · Es sammelt sich wenig an.</p>
+</section>
+
+<section class="card" id="grundriss">
+<h2>Grundriss</h2>
+<p>Raum oder Möbel antippen, um zum passenden Abschnitt zu springen. Im Bauplan heisst das Schlafzimmer «Zimmer» und das Büro «Essen». WR = Wirtschaftsraum (mit Waschmaschine). <span class="wisch">Auf dem Handy: Plan seitlich wischen →</span></p>
+<ul class="legend">
+  <li><span class="swatch neu"></span>bekommt gekaufte Teile</li>
+  <li><span class="swatch umgesetzt"></span>gibt Körbe ab (umsetzen)</li>
+  <li><span class="swatch vorhanden"></span>nur umräumen</li>
+  <li><span class="swatch offen"></span>offen: messen oder entscheiden</li>
+  <li><span class="swatch" style="color:#a9a59c;background:#fafaf8"></span>Möbel/Sanitär (nur Orientierung)</li>
+</ul>
+<figure class="drawing">
+<div class="plan-scroll">
+<svg id="grundriss-svg" viewBox="190 70 1310 1020" role="img" aria-labelledby="gr-titel">
+<title id="gr-titel">Schematischer Grundriss der Wohnung mit Schränken und Möbeln, jeweils verlinkt</title>
+<defs>
+  <pattern id="balkon-muster" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#fff"/><path d="M0 0V14" stroke="#c9c5bb" stroke-width="1.5"/>
+  </pattern>
+</defs>
+
+<polygon class="gr-wand" points="200,90 1455,90 1455,330 1490,330 1490,1032 1045,1032 1045,645 655,645 655,1050 200,1050"/>
+<polygon class="gr-raum" points="445,115 1120,115 1120,640 612,640 612,1020 228,1020 228,392 580,392 580,455 598,455 598,372 445,372"/>
+
+<a href="bad-wc.html#wr-hochschrank" aria-label="WC/Wirtschaftsraum (WR)">
+  <rect class="gr-raum" x="228" y="115" width="204" height="257"/>
+  <text class="gr-name" x="330" y="262" style="font-size:20px">WC / Wirtschaftsr.</text>
+</a>
+<a href="wohnen-eingang.html#garderobe" aria-label="Eingang / Garderobe">
+  <polygon class="gr-raum" points="445,115 640,115 640,372 445,372"/>
+  <text class="gr-name" x="542" y="215" style="font-size:22px">Eingang</text>
+</a>
+<a href="wohnen-eingang.html#sideboard-tv" aria-label="Wohnen">
+  <polygon class="gr-raum" points="640,115 1120,115 1120,640 612,640 612,455 598,455 598,372 640,372"/>
+  <text class="gr-name" x="905" y="585" style="font-size:28px">Wohnen</text>
+</a>
+<a href="kueche.html#oberschraenke" aria-label="Küche">
+  <polygon class="gr-raum" points="228,392 580,392 580,455 612,455 612,700 228,700"/>
+  <text class="gr-name" x="525" y="545">Kochen</text>
+</a>
+<a href="buero.html#pax-links" aria-label="Büro (im Grundriss «Essen»)">
+  <rect class="gr-raum" x="228" y="700" width="384" height="320"/>
+  <text class="gr-name" x="420" y="768">Büro</text>
+  <text class="gr-sub" x="420" y="790">(«Essen»)</text>
+</a>
+<a href="bad-wc.html#dusche-wc" aria-label="Dusche/WC">
+  <rect class="gr-raum" x="1125" y="115" width="307" height="207"/>
+  <text class="gr-name" x="1268" y="140" style="font-size:20px">Dusche / WC</text>
+</a>
+<a href="schlafzimmer.html#pax-wand" aria-label="Schlafzimmer (im Grundriss «Zimmer»)">
+  <polygon class="gr-raum" points="1135,335 1440,335 1440,990 1080,990 1080,645 1135,645"/>
+  <text class="gr-name" x="1258" y="472">Schlafzimmer</text>
+  <text class="gr-sub" x="1258" y="496">(«Zimmer»)</text>
+</a>
+<a href="wohnen-eingang.html#balkon" aria-label="Balkon">
+  <rect class="gr-balkon" x="655" y="645" width="390" height="390"/>
+  <text class="gr-name" x="850" y="848">Balkon</text>
+</a>
+
+<path class="gr-zone" d="M640 115V372 M612 455V640 M228 700H612"/>
+
+<rect class="gr-luecke" x="468" y="88" width="100" height="29"/>
+<rect class="gr-luecke" x="430" y="208" width="17" height="85"/>
+<rect class="gr-luecke" x="1118" y="522" width="19" height="86"/>
+<rect class="gr-luecke" x="1242" y="320" width="86" height="17"/>
+<rect class="gr-fenster" x="290" y="1022" width="235" height="26"/>
+<rect class="gr-fenster" x="1160" y="992" width="230" height="38"/>
+<rect class="gr-fenster" x="680" y="640" width="330" height="7"/>
+
+<a href="bad-wc.html#wr-raum" aria-label="WC im Wirtschaftsraum">
+  <title>WC (wandhängend), Lage nach Grundriss</title>
+  <rect class="gr-m moebel" x="262" y="122" width="36" height="52" rx="14"/>
+  <text class="gr-lbl klein m" x="280" y="192">WC</text>
+</a>
+<a href="bad-wc.html#waschtisch" aria-label="Waschtisch im Wirtschaftsraum">
+  <rect class="gr-m" x="330" y="122" width="68" height="62"/>
+  <text class="gr-lbl" x="364" y="210">Waschtisch</text>
+</a>
+<a href="bad-wc.html#wr-abdeckplatte" aria-label="Abdeckplatte über Waschmaschine/Tumbler">
+  <rect class="gr-m" x="232" y="305" width="136" height="64"/>
+  <text class="gr-lbl" x="300" y="326">Abdeckplatte</text>
+  <text class="gr-lbl klein m" x="300" y="350">über WM + Tumbler</text>
+</a>
+<a href="bad-wc.html#wr-hochschrank" aria-label="Hochschrank im Wirtschaftsraum">
+  <rect class="gr-m" x="370" y="305" width="58" height="64"/>
+  <text class="gr-lbl" x="428" y="291" style="text-anchor:end">Hochschrank</text>
+</a>
+
+<text class="gr-lbl klein m" x="518" y="136">Wohnungstür</text>
+<g>
+  <title>Sicherungskasten neben der Tür zum Wirtschaftsraum: frei lassen (IMG_0760, IMG_0803)</title>
+  <rect class="gr-m moebel" x="447" y="128" width="8" height="70"/>
+  <text class="gr-lbl klein m" x="460" y="176" style="text-anchor:start">Sicherungen</text>
+</g>
+<a href="wohnen-eingang.html#garderobe" aria-label="Garderobe">
+  <rect class="gr-m" x="455" y="312" width="138" height="58"/>
+  <text class="gr-lbl" x="524" y="341">Garderobe</text>
+</a>
+
+<g>
+  <title>Schuhregal schwarz, 3 Ebenen, ca. 80×30 (IMG_0802)</title>
+  <rect class="gr-m moebel" x="590" y="118" width="77" height="33"/>
+  <text class="gr-lbl klein m" x="628" y="166">Schuhregal</text>
+</g>
+<rect class="gr-lehne" x="680" y="118" width="58" height="6"><title>Bild (Hirsch), angelehnt, zum Aufhängen (IMG_0802)</title></rect>
+<a href="wohnen-eingang.html#esstisch" aria-label="Esstisch, ca. 220×100, messen">
+  <title>Esstisch Massivholz mit Baumkante, ca. 220×100 (aus Fotos geschätzt, messen)</title>
+  <rect class="gr-m moebel" x="630" y="178" width="45" height="48" rx="7"/>
+  <rect class="gr-m moebel" x="630" y="268" width="45" height="48" rx="7"/>
+  <rect class="gr-m moebel" x="680" y="135" width="110" height="242" rx="8"/>
+  <text class="gr-lbl m" x="724" y="256" transform="rotate(-90 724 256)">Esstisch</text>
+  <text class="gr-lbl klein offen-t" x="752" y="256" transform="rotate(-90 752 256)">ca. 220×100 · messen</text>
+</a>
+<g>
+  <title>Grünes Ecksofa, Rücken zum Esstisch, Liegeteil Richtung TV (ca. 280×170)</title>
+  <path class="gr-m moebel" d="M797 125H905V330H985V433H797Z"/>
+  <rect class="gr-lehne" x="797" y="125" width="18" height="308"/>
+  <text class="gr-lbl m" x="860" y="228" transform="rotate(-90 860 228)">Ecksofa</text>
+  <text class="gr-lbl klein m" x="945" y="382">Liege</text>
+</g>
+<circle class="gr-m moebel" cx="958" cy="172" r="22"><title>Runder Beistelltisch (IMG_0796)</title></circle>
+<circle class="gr-m moebel" cx="862" cy="480" r="22"><title>Runder Beistelltisch (IMG_0795)</title></circle>
+<g>
+  <title>Stehlampe mit 3 Spots in der Ecke (IMG_0795)</title>
+  <circle class="gr-m moebel" cx="1094" cy="146" r="13"/>
+  <circle class="gr-tv" cx="1094" cy="146" r="4"/>
+  <text class="gr-lbl klein m" x="1072" y="146" style="text-anchor:end">Stehlampe</text>
+</g>
+<g>
+  <title>Saugroboter-Station (IMG_0795)</title>
+  <rect class="gr-m moebel" x="1082" y="188" width="36" height="40" rx="5"/>
+  <text class="gr-lbl klein m" x="1072" y="208" style="text-anchor:end">Saugroboter</text>
+</g>
+<a href="wohnen-eingang.html#sideboard-tv" aria-label="Sideboard mittig an der TV-Wand, darauf Soundbar mit TV">
+  <title>Sideboard ca. 120×40, mittig an der TV-Wand; darauf die Soundbar (ca. 110 breit), auf der der TV mit mittlerem Standfuss steht (zurzeit der alte TV, ca. 140 breit)</title>
+  <rect class="gr-m" x="1074" y="255" width="44" height="132"/>
+  <rect class="gr-soundbar" x="1082" y="261" width="30" height="120" rx="2"/>
+  <rect class="gr-tv" x="1100" y="244" width="6" height="154" rx="2"/>
+  <text class="gr-lbl klein" x="1064" y="262" style="text-anchor:end">Sideboard (mittig)</text>
+  <text class="gr-lbl klein" x="1064" y="284" style="text-anchor:end">Soundbar,</text>
+  <text class="gr-lbl klein" x="1064" y="306" style="text-anchor:end">darauf TV</text>
+</a>
+<g>
+  <title>Orangenbäumchen, daneben Steckdosen (IMG_0795)</title>
+  <circle class="gr-m moebel" cx="1098" cy="445" r="15"/>
+  <text class="gr-lbl klein m" x="1076" y="445" style="text-anchor:end">Pflanze</text>
+</g>
+
+<a href="kueche.html#oberschraenke" aria-label="Oberschränke (über der Arbeitsplatte)">
+  <rect class="gr-m ober" x="232" y="394" width="211" height="22"/>
+  <text class="gr-lbl klein" x="337" y="405">Oberschränke</text>
+</a>
+<a href="kueche.html#unterschraenke" aria-label="Unterschränke der Zeile">
+  <rect class="gr-m" x="232" y="418" width="211" height="35"/>
+  <text class="gr-lbl" x="337" y="436">Unterschränke</text>
+</a>
+<a href="kueche.html#hochschraenke" aria-label="Hochschränke (Backofen, Kühlschrank)">
+  <rect class="gr-m" x="447" y="394" width="131" height="59"/>
+  <text class="gr-lbl" x="512" y="424">Hochschränke</text>
+</a>
+<a href="kueche.html#arbeitsplatte" aria-label="Arbeitsplatte">
+  <text class="gr-lbl klein" x="337" y="478" style="text-decoration:underline">Arbeitsplatte ↑</text>
+</a>
+<a href="kueche.html#insel-vorne" aria-label="Insel, Schubladenseite">
+  <rect class="gr-m" x="240" y="578" width="210" height="51"/>
+  <text class="gr-lbl" x="345" y="603">Insel vorne</text>
+</a>
+<a href="kueche.html#insel-hinten" aria-label="Insel, Rückseite zum Büro">
+  <rect class="gr-m" x="240" y="629" width="210" height="51"/>
+  <text class="gr-lbl" x="345" y="654">Insel hinten</text>
+</a>
+<a href="kueche.html#insel-strom" aria-label="Steckdosenleiste zwischen Insel und Wand (Vorschlag)">
+  <title>Steckdosenleiste zwischen Insel und Wand (Vorschlag, Lage der Wandsteckdose offen)</title>
+  <rect class="gr-m offen" x="230" y="606" width="9" height="46"/>
+  <text class="gr-lbl klein offen-t" x="234" y="566" style="text-anchor:start">Steckdosenleiste? ↓</text>
+</a>
+
+<a href="buero.html#malm" aria-label="MALM-Kommode">
+  <rect class="gr-m neu" x="556" y="706" width="54" height="88"/>
+  <text class="gr-lbl klein" x="583" y="750">MALM</text>
+</a>
+<a href="buero.html#pax-links" aria-label="Büro-PAX links, 100 cm (Umbau)">
+  <rect class="gr-m neu" x="548" y="798" width="62" height="106"/>
+  <text class="gr-lbl klein" x="579" y="840">PAX</text>
+  <text class="gr-lbl klein" x="579" y="860">links</text>
+</a>
+<a href="buero.html#pax-rechts" aria-label="Büro-PAX rechts, 100 cm">
+  <rect class="gr-m" x="548" y="907" width="62" height="108"/>
+  <text class="gr-lbl klein" x="579" y="950">PAX</text>
+  <text class="gr-lbl klein" x="579" y="970">rechts</text>
+</a>
+<a href="buero.html#schreibtisch" aria-label="Schreibtisch">
+  <rect class="gr-m" x="232" y="850" width="78" height="165"/>
+  <text class="gr-lbl" x="271" y="932" transform="rotate(-90 271 932)">Schreibtisch</text>
+</a>
+
+<a href="schlafzimmer.html#weisser-pax" aria-label="Weisser PAX, 50 cm">
+  <rect class="gr-m umgesetzt" x="1137" y="337" width="55" height="64"/>
+  <text class="gr-lbl klein" x="1140" y="420" style="text-anchor:start">weisser PAX</text>
+</a>
+<a href="schlafzimmer.html#korpus-a" aria-label="Korpus A, 50 cm">
+  <rect class="gr-m neu" x="1376" y="340" width="62" height="55"/>
+  <text class="gr-lbl gross" x="1407" y="368">A</text>
+</a>
+<a href="schlafzimmer.html#korpus-b" aria-label="Korpus B, 50 cm">
+  <rect class="gr-m neu" x="1376" y="395" width="62" height="55"/>
+  <text class="gr-lbl gross" x="1407" y="423">B</text>
+</a>
+<a href="schlafzimmer.html#korpus-c" aria-label="Korpus C, 50 cm, Spiegeltür">
+  <rect class="gr-m neu" x="1376" y="450" width="62" height="55"/>
+  <text class="gr-lbl gross" x="1407" y="478">C</text>
+</a>
+<a href="schlafzimmer.html#korpus-d" aria-label="Korpus D, 100 cm">
+  <rect class="gr-m neu" x="1376" y="505" width="62" height="110"/>
+  <text class="gr-lbl gross" x="1407" y="560">D</text>
+</a>
+<a href="schlafzimmer.html#pax-wand" aria-label="Graugrüne PAX-Wand A bis D">
+  <text class="gr-lbl" x="1360" y="478" transform="rotate(-90 1360 478)" style="text-decoration:underline">PAX-Wand A–D</text>
+</a>
+<a href="schlafzimmer.html#kallax" aria-label="KALLAX mit altem TV">
+  <rect class="gr-m offen" x="1084" y="660" width="43" height="162"/>
+  <text class="gr-lbl klein" x="1105" y="741" transform="rotate(-90 1105 741)">KALLAX + alter TV</text>
+</a>
+<a href="schlafzimmer.html#raumskizze" aria-label="Bett ca. 140×200, Kopf an der PAX-Wand">
+  <title>Bett ca. 140×200, Kopf an der Wand der PAX-Wand, Nachttisch daneben (IMG_0746, IMG_0748)</title>
+  <rect class="gr-m moebel" x="1392" y="622" width="44" height="44"/>
+  <rect class="gr-m moebel" x="1220" y="678" width="218" height="154"/>
+  <rect class="gr-lehne" x="1428" y="672" width="10" height="166"/>
+  <text class="gr-lbl m" x="1322" y="745">Bett</text>
+  <text class="gr-lbl klein m" x="1322" y="767">ca. 140×200</text>
+</a>
+<a href="schlafzimmer.html#raumskizze" aria-label="Rudergerät ca. 245×60 vor dem Fenster, mit Luftreiniger">
+  <title>Rudergerät ca. 245×60, parallel vor dem Fenster, Luftreiniger auf dem Sitz (IMG_0797)</title>
+  <rect class="gr-m moebel" x="1135" y="901" width="270" height="66" rx="6"/>
+  <circle class="gr-lehne" cx="1165" cy="934" r="25"/>
+  <circle class="gr-m moebel" cx="1300" cy="934" r="13"/>
+  <text class="gr-lbl klein m" x="1270" y="886">Rudergerät ca. 245×60</text>
+  <text class="gr-lbl klein m" x="1300" y="980">Luftreiniger</text>
+</a>
+
+<a href="bad-wc.html#dusche-wc" aria-label="Dusche/WC: WC, Waschtisch mit Spiegelschrank, Dusche mit Glaswand">
+  <title>Dusche/WC: WC und Waschtisch mit Spiegelschrank an der Vorwand, bodenebene Dusche mit Glaswand, Handtuchstangen (Lage schematisch)</title>
+  <rect class="gr-m moebel" x="1150" y="143" width="52" height="38" rx="14"/>
+  <text class="gr-lbl klein m" x="1212" y="164" style="text-anchor:start">WC</text>
+  <rect class="gr-spiegel" x="1139" y="206" width="10" height="98"/>
+  <rect class="gr-m moebel" x="1150" y="212" width="48" height="86" rx="4"/>
+  <text class="gr-lbl klein m" x="1208" y="236" style="text-anchor:start">Waschtisch +</text>
+  <text class="gr-lbl klein m" x="1208" y="256" style="text-anchor:start">Spiegelschrank</text>
+  <rect class="gr-m moebel" x="1337" y="118" width="95" height="200"/>
+  <line class="gr-glas" x1="1337" y1="190" x2="1337" y2="318"/>
+  <text class="gr-lbl m" x="1384" y="168">Dusche</text>
+  <text class="gr-lbl klein m" x="1384" y="190">bodeneben</text>
+  <text class="gr-lbl klein m" x="1384" y="290">Glaswand ←</text>
+  <line class="gr-stange" x1="1352" y1="124" x2="1402" y2="124"/>
+  <line class="gr-stange" x1="1158" y1="314" x2="1214" y2="314"/>
+  <line class="gr-stange" x1="1427" y1="205" x2="1427" y2="258"/>
+  <text class="gr-lbl klein m" x="1222" y="302" style="text-anchor:start">Handtuchst.</text>
+</a>
+
+<text class="gr-hinweis" x="200" y="1078">schematisch: nach Grundriss nachgezeichnet, Möbel aus Fotos abgeleitet, Grössen ca.</text>
+<line class="gr-massstab" x1="1380" y1="1070" x2="1490" y2="1070"/>
+<line class="gr-massstab" x1="1380" y1="1062" x2="1380" y2="1078"/>
+<line class="gr-massstab" x1="1490" y1="1062" x2="1490" y2="1078"/>
+<text class="gr-hinweis" x="1435" y="1058" style="text-anchor:middle">ca. 1 m</text>
+</svg>
+</div>
+<figcaption>Schematisch nach dem Grundriss (2.5 Zimmer, 73 m²), Möbelgrössen ca. Der Balken unten rechts ist ca. 1 m. Die zwei Kreise beim Sofa sind runde Beistelltische.</figcaption>
+</figure>
+<details><summary>Wie gezeichnet?</summary><p class="small muted">Wände nach dem Grundriss nachgezeichnet. Lage und Grösse der Möbel aus den Fotos geschätzt (IMG_0746–IMG_0748, IMG_0755–IMG_0762, IMG_0767, IMG_0786, IMG_0795–IMG_0800, IMG_0802–IMG_0804), nicht vermessen. Im Bad sind Glaswand (zwischen Raum und Dusche, ab der Türwand) und Handtuchstangen nur schematisch eingezeichnet.</p></details>
+
+<details class="direkt">
+  <summary>Direkt zu einzelnen Schränken</summary>
+  <ul class="toc">
+    <li><a href="buero.html#pax-links">Büro: PAX links</a></li>
+    <li><a href="buero.html#pax-rechts">PAX rechts</a></li>
+    <li><a href="buero.html#malm">MALM</a></li>
+    <li><a href="buero.html#schreibtisch">Schreibtisch</a></li>
+  </ul>
+  <ul class="toc">
+    <li><a href="schlafzimmer.html#pax-wand">Schlafzimmer: PAX-Wand</a></li>
+    <li><a href="schlafzimmer.html#korpus-a">A</a></li>
+    <li><a href="schlafzimmer.html#korpus-b">B</a></li>
+    <li><a href="schlafzimmer.html#korpus-c">C</a></li>
+    <li><a href="schlafzimmer.html#korpus-d">D</a></li>
+    <li><a href="schlafzimmer.html#weisser-pax">weisser PAX</a></li>
+    <li><a href="schlafzimmer.html#kallax">KALLAX</a></li>
+  </ul>
+  <ul class="toc">
+    <li><a href="kueche.html#oberschraenke">Küche: Oberschränke</a></li>
+    <li><a href="kueche.html#unterschraenke">Unterschränke</a></li>
+    <li><a href="kueche.html#hochschraenke">Hochschränke</a></li>
+    <li><a href="kueche.html#insel-vorne">Insel vorne</a></li>
+    <li><a href="kueche.html#insel-hinten">Insel hinten</a></li>
+    <li><a href="kueche.html#insel-strom">Insel-Strom</a></li>
+    <li><a href="kueche.html#arbeitsplatte">Arbeitsplatte</a></li>
+  </ul>
+  <ul class="toc">
+    <li><a href="wohnen-eingang.html#garderobe">Garderobe</a></li>
+    <li><a href="wohnen-eingang.html#sideboard-tv">Sideboard + TV</a></li>
+    <li><a href="wohnen-eingang.html#esstisch">Esstisch</a></li>
+    <li><a href="wohnen-eingang.html#balkon">Balkon</a></li>
+  </ul>
+  <ul class="toc">
+    <li><a href="bad-wc.html#wr-hochschrank">WR-Hochschrank</a></li>
+    <li><a href="bad-wc.html#wr-abdeckplatte">Abdeckplatte</a></li>
+    <li><a href="bad-wc.html#waschtisch">Waschtisch</a></li>
+    <li><a href="bad-wc.html#dusche-wc">Dusche/WC</a></li>
+  </ul>
+  <ul class="toc">
+    <li><a href="umbau-skubb.html#gekauft">Umbau: Gekauft</a></li>
+    <li><a href="umbau-skubb.html#umsetzen">Umsetzen</a></li>
+    <li><a href="umbau-skubb.html#skubb-boxen">SKUBB-Boxen</a></li>
+    <li><a href="umbau-skubb.html#skubb-taschen">SKUBB-Taschen</a></li>
+    <li><a href="umbau-skubb.html#keller">Keller (Umbau-Teile)</a></li>
+  </ul>
+  <ul class="toc">
+    <li><a href="keller.html#ziel">Keller: Ziel-Plan</a></li>
+    <li><a href="keller.html#regal">Regal</a></li>
+    <li><a href="keller.html#gefrierschrank">Gefrierschrank</a></li>
+    <li><a href="keller.html#ausraeumen">Ausräumen</a></li>
+    <li><a href="keller.html#aus-wohnung">Aus der Wohnung</a></li>
+    <li><a href="keller.html#saisonwechsel">Saisonwechsel</a></li>
+  </ul>
+</details>
+</section>
+
+<section class="card" id="gekauft">
+<h2>Gekauft (Dezember 2026)</h2>
+<p><strong>Kurzfazit:</strong> Der Einkauf ist erledigt: IKEA, 5 Artikel, 15 Teile. Alles ist für das Büro-PAX links, Korpus A und B im Schlafzimmer, die MALM, die Schubladen in D und die Hutböden.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Teil</th><th>Stk</th><th>wohin</th></tr></thead>
+  <tbody>
+    <tr><td>Boden <span class="mass">100×58</span><br><span class="small muted">KOMPLEMENT 702.779.57</span></td><td>3</td><td>Büro-PAX links, ca. 86 / 122 / 158 cm</td></tr>
+    <tr><td>Schublade <span class="mass">100×58</span><br><span class="small muted">KOMPLEMENT 902.463.52</span></td><td>2</td><td>Büro-PAX links, ab ca. 46 und ca. 66–82 cm <span class="badge offen">messen</span></td></tr>
+    <tr><td>Boden <span class="mass">50×58</span><br><span class="small muted">KOMPLEMENT 302.779.59</span></td><td>2</td><td>Korpus A und B, je 1</td></tr>
+    <tr><td>SKUBB Box-Set (6 Stk)<br><span class="small muted">004.285.49</span></td><td>4</td><td>2× MALM, 2× Korpus D (Socken, Unterwäsche)</td></tr>
+    <tr><td>SKUBB Tasche <span class="mass">43×53×19</span><br><span class="small muted">605.910.47</span></td><td>4</td><td>Hutböden B 1, C 1, D 2 <span class="badge offen">Vorschlag</span></td></tr>
+  </tbody>
+</table>
+</div>
+<p class="small"><span class="badge umgesetzt">umsetzen</span> 3 Netzdrahtkörbe <span class="mass">50×58</span> samt Schienen vom weissen PAX nach Korpus A, den 4. nach Korpus B. <span class="badge raus">raus</span> Kleiderstange 100 und Hosenauszug aus dem Büro-PAX links in den Keller.</p>
+<p class="small muted">Nicht gekauft: Schubladen 50×58, ein 4. Boden 100×58, die 2 Zusatzböden für den Hochschrank im Wirtschaftsraum. Pakete erst nach dem Messen öffnen.</p>
+<p><a href="umbau-skubb.html#gekauft">Details: Umbau &amp; SKUBB →</a></p>
+</section>
+
+<section class="card" id="reihenfolge">
+<h2>Reihenfolge beim Einräumen</h2>
+<p class="fortschritt"><span id="fortschritt-zahl">0 von 9</span> erledigt · Häkchen bleiben auf diesem Gerät gespeichert.</p>
+
+<h3>Nachmittag 1 <span class="zeit">ca. 3–4 Std.</span></h3>
+<ul class="check">
+  <li><label><input type="checkbox" id="schritt-1"><span><strong>1. Neuer TV, sobald das Ersatzgerät da ist:</strong> Standfussmasse prüfen, aufstellen, Kabel ordnen. Danach den alten TV aufs KALLAX im Schlafzimmer, mit Kippsicherung. Bis dahin bleibt der alte TV auf dem Sideboard. <span class="zeit">45 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-2"><span><strong>2. Büro-PAX links:</strong> leeren, Stange und Hosenauszug in den Keller. Scharnierhöhen an BEIDEN Türen messen, dann 2 Schubladen und 3 Böden einbauen. <span class="zeit">60 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-3"><span><strong>3. Korpus A:</strong> leeren, Scharniere prüfen, Stange bleibt. 3 Körbe samt Schienen aus dem weissen PAX umsetzen, 1 Boden 50 einbauen. In Korpus B 1 Korb (der 4. aus dem weissen PAX) und 1 Boden 50. <span class="zeit">45 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-4"><span><strong>4. Schlafzimmer einräumen:</strong> A, B, C oben, D, weisser PAX. Alles vom Bett und vom Boden einsortieren, SKUBB-Boxen in die D-Schubladen (nur wenn hoch genug), Taschen auf die Hutböden. <span class="zeit">60–90 Min.</span></span></label></li>
+</ul>
+
+<h3>Nachmittag 2 <span class="zeit">ca. 3 Std.</span></h3>
+<ul class="check">
+  <li><label><input type="checkbox" id="schritt-5"><span><strong>5. Büro:</strong> die drei MALM-Schubladen auskippen, Kabel sortieren und wickeln, auf MALM (2 SKUBB-Sets) und PAX links verteilen. PAX rechts einräumen, Schuhregal messen. <span class="zeit">60 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-6"><span><strong>6. Küche:</strong> zuerst Schrankdächer und Konserven aus dem Kühlschrank, dann Oberschrank links, Vorratsschrank, Inselschubladen, Backfach. <span class="zeit">60 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-7"><span><strong>7. WC/Wirtschaftsraum:</strong> unteren Boden im Hochschrank von 45 auf ca. 110 cm umsetzen, Abdeckplatte leeren, Platz für den Wäschekorb, Handgerät prüfen, Waschtisch füllen. <span class="zeit">20 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-8"><span><strong>8. Dusche/WC und Garderobe,</strong> dabei den geschlossenen Schrankteil der Garderobe (Einbaufront rechts oben) öffnen und füllen. <span class="zeit">30 Min.</span></span></label></li>
+  <li><label><input type="checkbox" id="schritt-9"><span><strong>9. Bilder aufhängen,</strong> danach die Keller-Kartons einzeln. Ausgebaute Teile in den Keller, die Leiter zuletzt (nur wenn ein Tritt in der Wohnung ist). <span class="zeit">45 Min.</span></span></label></li>
+</ul>
+<p><button type="button" class="reset" id="reihenfolge-reset">Alle Häkchen löschen</button></p>
+</section>
+
+<section class="card" id="offen">
+<h2>Offene Punkte</h2>
+<p><strong>Kurzfazit:</strong> Vor dem Einbau vor allem Scharnierhöhen und Schubladen-Innenmasse messen. Ein paar Orte (Handtücher, Mützen) sind noch zu entscheiden.</p>
+<h3>Messen, bevor eingebaut wird</h3>
+<ul class="offen-liste">
+  <li><span class="badge offen">messen</span><strong>Büro-PAX links:</strong> Scharnierhöhen an beiden Türen (Mittelscharniere grob 90–112 cm, links und rechts versetzt). Die obere Schublade muss unter dem tiefsten Mittelscharnier enden (ca. 80 cm); geplant ist sie bei ca. 66–82 cm.</li>
+  <li><span class="badge offen">messen</span><strong>Korpus A:</strong> Scharnierhöhen (unten ca. 5–15, Mitte ca. 115–135 cm), danach die Höhen der 3 Körbe und des Bodens festlegen. Prüfen, ob die Tür neben der Badtür-Zarge ganz aufgeht.</li>
+  <li><span class="badge offen">messen</span><strong>Korpus B:</strong> Scharnierhöhen (unten ca. 5–15, Mitte ca. 100–125 cm, nur aus IMG_0751 geschätzt). Korb und Boden erst setzen, wenn die Hosen hängen.</li>
+  <li><span class="badge offen">messen</span><strong>Schubladen in Korpus D:</strong> innen mind. 13 cm hoch (ca. 15 cm frei)? Sonst keine Boxen in D. Die MALM ist mit 12 Boxen schon voll: Die 2 Sets dann ungeöffnet zurückgeben oder anderswo nutzen.</li>
+  <li><span class="badge offen">messen</span><strong>MALM-Schubladen:</strong> innen wirklich 70 cm breit (ca. 70×40×17 ist geschätzt)? Oben und unten liegen 28 + 28 + 14 = 70 cm ohne Spiel.</li>
+  <li><span class="badge offen">messen</span><strong>Ordner im Büro-PAX links:</strong> Die Fächer über den Böden bei 122 und 158 cm sind nur ca. 34–35 cm hoch. Ordner messen; sind sie zu hoch, den Boden 122 eine Lochreihe tiefer setzen.</li>
+  <li><span class="badge offen">messen</span><strong>Hutböden B, C, D:</strong> Höhe messen (geschätzt ca. 196–210 cm). Die Taschen sind 19 cm hoch.</li>
+  <li><span class="badge offen">prüfen</span><strong>Neuer TV, sobald er da ist:</strong> Standfussmasse (Breite×Tiefe) gegen die Deckplatte des Sideboards (ca. 120×40) inklusive Soundbar, Tragkraft von Soundbar und Deckplatte, Kippsicherung. Passt der Standfuss nicht: Wandmontage (Lochabstand der Wandhalterung, «VESA», prüfen) oder ein breiteres Lowboard.</li>
+  <li><span class="badge offen">messen</span><strong>KALLAX für den alten TV:</strong> Höhe messen – bis ca. 115 cm kommt der TV mittig drauf, sonst an die Wand. Diagonale des alten TV auf der Rückseite ablesen; Breite gegen das KALLAX (ca. 147), Gewicht gegen ca. 25 kg und Standfuss gegen 39 cm Tiefe prüfen. Erst wenn der neue TV steht.
+    <details><summary>Wie geschätzt?</summary><p class="small muted">Geplant war ein alter TV mit ca. 55″. Auf IMG_0795 und IMG_0796 wirkt er im Verhältnis zum Sideboard (ca. 120) eher ca. 140 cm breit.</p></details></li>
+  <li><span class="badge offen">messen</span><strong>Keller:</strong> Abteil ausmessen, sobald die Kisten draussen sind: Platz für Regal, Gefrierschrank und die ausgebauten Teile? Der Karton des neuen TV (flach ca. 200×120 cm) hat dort keinen Platz und wird nach dem Funktionstest entsorgt. Der TV-Karton im Büro (IMG_0804) geht zurück. → <a href="keller.html">Keller</a></li>
+</ul>
+<h3>Noch zu entscheiden</h3>
+<ul class="offen-liste">
+  <li><span class="badge offen">offen</span><strong>Handtücher:</strong> Ort festlegen. In Korpus A ist kein Fach mehr dafür frei.</li>
+  <li><span class="badge offen">offen</span><strong>Korpus D oben:</strong> Die 2 Taschen auf dem Hutboden (IMG_0753) lassen kaum Platz für Strick und Cardigan, die dort geplant waren. Böden zählen, dann entscheiden. Die 3. Schublade in D ist noch frei.</li>
+  <li><span class="badge offen">offen</span><strong>Mützen, Beanies, Handschuhe:</strong> Ort festlegen. Oben in C liegt jetzt eine Tasche; eine SKUBB-Box 28×28 dort nur, falls Boxen übrig bleiben.</li>
+  <li><span class="badge offen">offen</span><strong>Saisonjacken:</strong> Neben der Saison-Tasche auf dem Hutboden B ist kein Platz mehr. In die Tasche legen (Vorschlag) oder in den Keller.</li>
+  <li><span class="badge offen">offen</span><strong>Schuhregal aus dem Büro-PAX rechts:</strong> Breite messen. Passt es in B, stört es dort die langen Hosen; sonst in den Keller.</li>
+  <li><span class="badge offen">offen</span><strong>Noch frei:</strong> das Hutfach von Korpus A sowie Boden und Korb in B.</li>
+  <li><span class="badge offen">Vorschlag</span><strong>Westen, Flanellhemd:</strong> an die Stange in A (in B hängen jetzt die langen Hosen). Die Aufteilung der Taschen B 1 / C 1 / D 2 ist ebenfalls ein Vorschlag.</li>
+</ul>
+<p class="small"><span class="badge vorhanden">entschieden</span> <strong>Körbe im Büro-PAX rechts</strong> von oben: Wertstoffe, Post, Haushalt, Textilien, Geschenkpapier (<a href="buero.html#pax-rechts">Büro</a>) · <strong>Wanderschuhe</strong> im Sommer in die Schuhschublade der <a href="wohnen-eingang.html#garderobe">Garderobe</a>, im Winter im Auto · <strong>Weisser PAX</strong> gibt alle 4 Körbe ab (3 nach A, 1 nach B), die Sportkleidung liegt dort auf einem Boden (<a href="schlafzimmer.html#weisser-pax">Schlafzimmer</a>).</p>
+<h3>Beim Einräumen prüfen</h3>
+<ul class="offen-liste">
+  <li><span class="badge offen">prüfen</span><strong>Körbe zählen:</strong> Vorhanden sind 4 Körbe 50×58 und 5 Körbe 100×58. Auf den Fotos haben auch C (IMG_0752) und D (IMG_0754) je einen Korb. Vor dem Umsetzen vor Ort zählen. Hat der weisse PAX nur 3 Körbe, ist offen, woher der Korb für B kommt.</li>
+  <li><span class="badge offen">prüfen</span><strong>Büro:</strong> Ist der obere Boden im PAX links wirklich ein Glasboden (trägt nur ca. 8 kg)? Auf IMG_0787 wirkt er weiss.</li>
+  <li><span class="badge offen">prüfen</span><strong>Wirtschaftsraum:</strong> Hat der Wäschekorb neben den Geräten Bodenplatz? Was für ein Handgerät steht dort (Typ)?</li>
+  <li><span class="badge offen">prüfen</span><strong>Küche:</strong> Steckdose in der Mikrowellen-Nische? Höhe des Bücherbodens in der Insel-Rückseite («halbe Höhe»). Welcher Boden im Backfach herauskommt (ca. 45 cm frei).</li>
+  <li><span class="badge offen">ansehen</span><strong>Auf den Fotos nicht zu sehen:</strong> geschlossener Schrankteil der Garderobe, KALLAX-Körbe, Schublade und Korb in C, übrige Insel-Türen, Spiegelschrank. Beim Einräumen öffnen.</li>
+  <li><span class="badge offen">messen</span><strong>Steckdosenleiste an der Kücheninsel:</strong> Lage der nächsten Wandsteckdose und Spalt zwischen Insel und Wand messen. Welche Geräte auf die Insel kommen und ob sie dort bleiben, ist offen. → <a href="kueche.html#insel-strom">Küche</a></li>
+  <li><span class="badge offen">offen</span><strong>Kleinkram:</strong> Steckdosenleiste für den Schreibtisch? Ist ein Tritt vorhanden?</li>
+  <li><span class="badge offen">später</span><strong>Hochschrank im Wirtschaftsraum:</strong> 2 Zusatzböden nur kaufen, wenn Innentiefe ≥ 57.5 cm, Breite 46.4 ±0.5 cm und 5-mm-Löcher im 32-mm-Raster.</li>
+  <li><span class="badge offen">später</span><strong>Möbel im Grundriss:</strong> Esstisch (ca. 220×100), Bett (ca. 140×200) und Ecksofa (ca. 280×170) sind nur aus Fotos geschätzt. Bei Bedarf nachmessen.</li>
+</ul>
+</section>
+
+<section class="card" id="glossar">
+<h2>Glossar</h2>
+<p><strong>Kurzfazit:</strong> Die Namen in Grossbuchstaben (PAX, KOMPLEMENT, SKUBB, KALLAX, MALM) sind IKEA-Produktlinien. Alles andere sind Teile im Schrank oder Räume.</p>
+<dl class="glossar">
+  <dt id="g-pax">PAX</dt>
+  <dd>IKEA-Kleiderschrank aus einzelnen Schrankkästen. Hier sind alle 236 cm hoch und 58 cm tief, 50 oder 100 cm breit.</dd>
+  <dt id="g-korpus">Korpus</dt>
+  <dd>Ein einzelner Schrankkasten (das Gehäuse, in das Böden, Körbe und Stangen kommen). Die graugrüne PAX-Wand im Schlafzimmer hat vier, gezählt ab der Badtür: A, B, C (je 50 breit, C mit Spiegeltür) und D (100 breit).</dd>
+  <dt id="g-komplement">KOMPLEMENT</dt>
+  <dd>IKEA-Innenausstattung für PAX: Böden, Schubladen, Drahtkörbe, Kleiderstangen, Hosenauszüge.</dd>
+  <dt id="g-hutboden">Hutboden</dt>
+  <dd>Der oberste Boden im Schrank (hier ca. 196–210 cm hoch). Gut für Seltenes; man braucht eine Leiter oder einen Tritt.</dd>
+  <dt id="g-scharnier">Scharnier, Scharnierzone</dt>
+  <dd>Die Türangeln an der Innenseite der Tür ragen in den Schrank hinein. Auf ihrer Höhe (Scharnierzone) lassen sich Schubladen und Körbe nicht herausziehen – deshalb zuerst messen.</dd>
+  <dt id="g-lochreihe">Lochreihe</dt>
+  <dd>Die Löcher in den Seitenwänden. Böden und Schienen werden darin eingesteckt, ihre Höhe lässt sich also in kleinen Stufen verstellen.</dd>
+  <dt id="g-netzdrahtkorb">Netzdrahtkorb</dt>
+  <dd>Ausziehbarer Drahtkorb für den PAX, läuft auf einem Paar Schienen. Vorhanden in 50×58 und 100×58.</dd>
+  <dt id="g-hosenauszug">Hosenauszug</dt>
+  <dd>Ausziehbarer Rahmen mit Stangen, über die Hosen gefaltet gehängt werden.</dd>
+  <dt id="g-skubb">SKUBB</dt>
+  <dd>Stoffaufbewahrung von IKEA: Boxen (13 cm hoch) für Schubladen und Taschen 43×53×19 für die Hutböden.</dd>
+  <dt id="g-kallax">KALLAX</dt>
+  <dd>IKEA-Regal mit quadratischen Fächern. Im Schlafzimmer 4 Spalten × 3 Reihen, darauf kommt der alte TV.</dd>
+  <dt id="g-malm">MALM</dt>
+  <dd>IKEA-Kommode im Büro mit 3 Schubladen.</dd>
+  <dt id="g-eurobox">Eurobox</dt>
+  <dd>Stapelbare Kunststoffkiste in Normmassen, im Keller verwendet.</dd>
+  <dt id="g-wr">WR</dt>
+  <dd>Wirtschaftsraum: das WC beim Eingang mit Waschmaschine, Tumbler und Hochschrank.</dd>
+  <dt id="g-einbaufront">Einbaufront</dt>
+  <dd>Der geschlossene Schrankteil rechts oben in der Garderobe beim Eingang. Was darin liegt, ist auf den Fotos nicht zu sehen.</dd>
+  <dt id="g-kippsicherung">Kippsicherung</dt>
+  <dd>Winkel oder Band, das ein Möbel oder den TV an der Wand gegen Umfallen sichert.</dd>
+  <dt id="g-organizer">Acryl-Organizer</dt>
+  <dd>Durchsichtige Kunststoff-Einsätze, die eine Schublade in Fächer teilen.</dd>
+  <dt id="g-typ13">Typ 13</dt>
+  <dd>Schweizer Stecker und Steckdose für höchstens 10 A. Eine Steckdosenleiste damit verträgt zusammen ca. 2300 W.</dd>
+  <dt id="g-wertstoffhof">Wertstoffhof</dt>
+  <dd>Sammelstelle für Altpapier, Karton, Glas usw. Es sammelt sich in der Wohnung wenig an.</dd>
+  <dt id="g-tritt">Tritt</dt>
+  <dd>Kleine Trittleiter mit 2–3 Stufen für die oberen Fächer. Ob einer in der Wohnung ist, ist noch offen.</dd>
+</dl>
+</section>
+
+<footer class="page-foot">Stand Dezember 2026 · Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>
+</main>
+
+<script>
+(function () {
+  var KEY = 'wohnung-reihenfolge-v1';
+  var boxes = document.querySelectorAll('#reihenfolge input[type="checkbox"]');
+  var zahl = document.getElementById('fortschritt-zahl');
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  function speichern() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function zaehlen() {
+    var n = 0;
+    boxes.forEach(function (b) { if (b.checked) n++; });
+    zahl.textContent = n + ' von ' + boxes.length;
+  }
+  boxes.forEach(function (b) {
+    b.checked = !!state[b.id];
+    b.addEventListener('change', function () { state[b.id] = b.checked; speichern(); zaehlen(); });
+  });
+  document.getElementById('reihenfolge-reset').addEventListener('click', function () {
+    if (!confirm('Alle Häkchen löschen?')) return;
+    state = {};
+    boxes.forEach(function (b) { b.checked = false; });
+    speichern(); zaehlen();
+  });
+  zaehlen();
+})();
+</script>
+</body>
+</html>
