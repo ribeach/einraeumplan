@@ -113,8 +113,8 @@ abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cur
   background: linear-gradient(to right, rgba(246,245,241,0), rgb(246,245,241) 85%);
   pointer-events: none;
 }
-@media (max-width: 839px) { .topnav ul { padding-right: 30px; } }
-@media (min-width: 840px) { .topnav::after { display: none; } }
+@media (max-width: 979px) { .topnav ul { padding-right: 30px; } }
+@media (min-width: 980px) { .topnav::after { display: none; } }
 
 h1 { font-size: 1.55rem; line-height: 1.2; margin: 14px 0 6px; }
 h2 { font-size: 1.25rem; margin: 28px 0 10px; }

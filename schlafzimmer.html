@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schlafzimmer – Wohnung einrichten</title>
-<meta name="description" content="Schlafzimmer: Was in welchen Schrank kommt – PAX-Wand A bis D, weisser PAX und KALLAX, massstäblich gezeichnet, mit Messpunkten vor dem Umbau.">
+<meta name="description" content="Schlafzimmer: Was in welchen Schrank kommt – PAX-Wand A bis D, weisser PAX und KALLAX, massstäblich gezeichnet, mit Messpunkten vor dem Umbau. Dazu Nachttisch, Licht und Deko.">
 <meta property="og:title" content="Schlafzimmer – Wohnung einrichten">
 <meta property="og:description" content="Einräumplan fürs Schlafzimmer: Schränke massstäblich, was wohin kommt und was vorher gemessen werden muss.">
 <meta name="robots" content="noindex, nofollow">
@@ -20,7 +20,7 @@
  svg .lbl-tasche { fill: var(--neu); font-weight: 600; }
  svg .tasche { fill: var(--neu-bg); stroke: var(--neu); stroke-width: 0.8; }
  svg .skubb { fill: none; stroke: var(--neu); stroke-width: 0.6; stroke-dasharray: 1.6 1; }
- svg .nr-kreis.offen { fill: var(--offen); }
+ svg .nr-kreis.offen { fill: var(--offen); stroke: none; }
  svg .leader { fill: none; stroke: #b9b5ab; stroke-width: 0.35; }
  svg .punkt { fill: #9a968c; }
  svg .boden-linie { stroke: #b9b5ab; stroke-width: 0.6; }
@@ -58,6 +58,15 @@
  svg .kx-klein { font-size: 4.6px; fill: var(--muted); }
  svg .grenze { stroke: var(--offen); stroke-width: 0.6; stroke-dasharray: 2 1.5; }
  svg .inhalt.vorschlag { stroke: var(--offen); stroke-width: 0.6; stroke-dasharray: 1.6 1; }
+ svg.raum text.rf-neu { fill: var(--offen-text); font-weight: 600; }
+ svg.raum .neu-platz { fill: var(--offen-bg); stroke: var(--offen); stroke-width: 1.6; stroke-dasharray: 4 2.5; }
+ svg.raum .neu-weg { fill: none; stroke: var(--offen); stroke-width: 1.6; stroke-dasharray: 5 3; }
+ svg.raum .nr-text { font-size: 11px; }
+ svg.nt .lbl { font-size: 3.7px; }
+ svg.nt .lbl-klein, svg.nt .massstab-text { font-size: 3.5px; }
+ svg.nt .nr-text { font-size: 3.7px; }
+ svg.nt .lbl-weg { fill: var(--raus); }
+ #nachttisch figure.drawing svg { max-width: 480px; margin: 0 auto; }
  .swatch.sz { color: #c62828; background: rgba(198, 40, 40, 0.12); }
  .swatch.augen { color: #c9b458; background: #fff6c9; }
  .vn { display: grid; gap: 10px; }
@@ -105,6 +114,7 @@
 </defs></svg>
 <nav class="topnav" aria-label="Seiten"><ul>
  <li><a href="index.html">Übersicht</a></li>
+ <li><a href="einrichtung.html">Geräte, Licht &amp; Deko</a></li>
  <li><a href="buero.html">Büro</a></li>
  <li><a href="schlafzimmer.html" aria-current="page">Schlafzimmer</a></li>
  <li><a href="kueche.html">Küche</a></li>
@@ -115,7 +125,7 @@
 </ul></nav>
 <main>
 <h1>Schlafzimmer</h1>
-<p class="lead">Umgebaut werden nur die Schränke A und B der graugrünen <abbr title="IKEA-Kleiderschranksystem aus einzelnen Schrankelementen">PAX</abbr>-Wand: Beide bekommen je einen neuen Boden, A dazu 3 Körbe aus dem weissen PAX, B den 4. Korb von dort. C und D bleiben, wie sie sind, und bekommen nur Aufbewahrungstaschen und -boxen. Der weisse PAX gibt alle Drahtkörbe ab und wird zum Sportschrank. Seine 2 Wäschekörbe (weiss, schwarz) bleiben für die Schmutzwäsche. Auf das <abbr title="IKEA-Regal mit quadratischen Fächern">KALLAX</abbr>-Regal kommt später der alte TV.</p>
+<p class="lead">Umgebaut werden nur die Schränke A und B der graugrünen <abbr title="IKEA-Kleiderschranksystem aus einzelnen Schrankelementen">PAX</abbr>-Wand: Beide bekommen je einen neuen Boden, A dazu 3 Körbe aus dem weissen PAX, B den 4. Korb von dort. C und D bleiben, wie sie sind, und bekommen nur Aufbewahrungstaschen und -boxen. Der weisse PAX gibt alle Drahtkörbe ab und wird zum Sportschrank. Seine 2 Wäschekörbe (weiss, schwarz) bleiben für die Schmutzwäsche. Auf das <abbr title="IKEA-Regal mit quadratischen Fächern">KALLAX</abbr>-Regal kommt später der alte TV. Was offen im Raum steht: <a href="#nachttisch">Nachttisch</a> und <a href="#licht-deko">Licht &amp; Deko</a>.</p>
 <p class="lesehilfe">So lesen: Nummer im Kreis = Zeile in der Tabelle daneben. Masse in cm, Höhen ab Boden. «ca.» = geschätzt, nicht gemessen. Orange = noch messen oder entscheiden. Fachbegriffe erklärt das <a href="index.html#glossar">Glossar</a>.</p>
 
 <div class="callout" id="zuerst">
@@ -154,6 +164,8 @@
  <li><a href="#korpus-d">D</a></li>
  <li><a href="#weisser-pax">weisser PAX</a></li>
  <li><a href="#kallax">KALLAX + TV</a></li>
+ <li><a href="#nachttisch">Nachttisch</a></li>
+ <li><a href="#licht-deko">Licht &amp; Deko</a></li>
 </ul>
 
 <section class="card" id="raumskizze">
@@ -163,12 +175,13 @@
  <li><span class="swatch vorhanden" style="background:#eef1ed"></span>PAX graugrün (A–D)</li>
  <li><span class="swatch vorhanden" style="background:#fff"></span>weisser PAX / KALLAX</li>
  <li><span class="swatch dose"></span>Steckdose (auf Foto sichtbar)</li>
- <li><span style="display:inline-block;width:16px;border-top:2px dashed #6f9fc4"></span>Balkontüren offen</li>
+ <li><span style="display:inline-block;width:16px;border-top:2px dashed #6f9fc4"></span>Fenstertüren offen</li>
+ <li><span style="display:inline-block;width:16px;border-top:2px dashed var(--offen)"></span>Vorschlag, zuerst messen</li>
 </ul>
 <div class="raum-wrap"><figure class="drawing">
 <svg class="raum" viewBox="0 0 400 720" role="img" aria-labelledby="t-raum d-raum">
 <title id="t-raum">Schlafzimmer in der Draufsicht</title>
-<desc id="d-raum">Raum in L-Form, ca. 285 bzw. 333 breit und 615 lang. Oben die Badtür, links daneben der weisse PAX. An der rechten Wand die graugrüne PAX-Wand A bis D, dann der Nachttisch und das Bett mit dem Kopf an dieser Wand. Links oben die Tür zum Wohnen, nach dem Wandvorsprung das KALLAX, auf das später der alte TV kommt. Vor dem Fenster unten das Rudergerät, auf dem Sitz der Luftreiniger. Die Balkontüren öffnen nach innen.</desc>
+<desc id="d-raum">Raum in L-Form, ca. 285 bzw. 333 breit und 615 lang. Oben die Badtür, links daneben der weisse PAX. An der rechten Wand die graugrüne PAX-Wand A bis D, dann der Nachttisch und das Bett mit dem Kopf an dieser Wand. Links oben die Tür zum Wohnen, nach dem Wandvorsprung das KALLAX, auf das später der alte TV kommt. Vor dem Fenster unten das Rudergerät, auf dem Sitz heute der Luftreiniger. Vorschlag: Er kommt auf den Boden an die Kopfwand, neben die Stableuchte auf der Fensterseite des Betts. Links neben dem weissen PAX die Yogamatte. Die Fenstertüren öffnen nach innen.</desc>
 <g transform="translate(40,40)">
 <path d="M48 0H333V615H0V300H48Z" fill="#faf8f3" stroke="#cfcac0" stroke-width="5"/>
 <rect x="160" y="-3" width="80" height="6" fill="#faf8f3"/>
@@ -183,6 +196,8 @@
 <text class="rf-s" x="54" y="270">Tür zum Wohnen</text>
 
 <a href="#weisser-pax"><title>Weisser PAX 50×58</title><rect class="korpus" x="85" y="0" width="50" height="58"/><text class="rf-s" x="110" y="26" text-anchor="middle">weisser</text><text class="rf-s" x="110" y="39" text-anchor="middle">PAX 50</text></a>
+<circle cx="74" cy="47" r="8" fill="#e3c79f" stroke="#a77d4a" stroke-width="0.8"><title>Yogamatte, stehend</title></circle><circle cx="62" cy="55" r="5" fill="#2b2d30"><title>Faszienrolle, stehend</title></circle>
+<text class="rf-s" x="54" y="76">Yogamatte</text>
 
 <a href="#korpus-a"><title>Korpus A</title><rect class="korpus graugruen" x="275" y="0" width="58" height="50"/><text class="rf-b" x="304" y="25">A</text></a>
 <a href="#korpus-b"><title>Korpus B</title><rect class="korpus graugruen" x="275" y="50" width="58" height="50"/><text class="rf-b" x="304" y="75">B</text></a>
@@ -191,14 +206,17 @@
 <text class="rf" x="266" y="118" text-anchor="end">graugrüne</text>
 <text class="rf" x="266" y="132" text-anchor="end">PAX-Wand 250</text>
 
-<rect x="288" y="255" width="45" height="45" fill="#5b4f4a" stroke="#3a3330" stroke-width="0.8"/>
-<text class="rf-s" x="310" y="274" text-anchor="middle" style="fill:#fff">Nacht-</text><text class="rf-s" x="310" y="286" text-anchor="middle" style="fill:#fff">tisch</text>
+<a href="#nachttisch"><title>Nachttisch</title><rect x="288" y="251" width="45" height="45" fill="#5b4f4a" stroke="#3a3330" stroke-width="0.8"/>
+<text class="rf-s" x="309" y="270" text-anchor="middle" style="fill:#fff">Nacht-</text><text class="rf-s" x="309" y="283" text-anchor="middle" style="fill:#fff">tisch</text></a>
 
 <rect x="123" y="302" width="200" height="140" fill="#e4e7eb" stroke="#7c828a" stroke-width="1"/>
 <rect x="323" y="297" width="10" height="150" fill="#9aa1a8" stroke="#6f757c" stroke-width="0.8"/>
 <rect x="293" y="312" width="24" height="46" rx="4" fill="#f4efe8" stroke="#b9b5ab" stroke-width="0.6"/>
 <text class="rf" x="215" y="376" text-anchor="middle">Bett ca. 140×200</text>
-<circle cx="322" cy="458" r="4" fill="#2b2d30"><title>Stehlampe</title></circle>
+<a href="#licht-deko"><title>Stableuchte, bleibt</title><circle cx="322" cy="458" r="4" fill="#2b2d30"/>
+<text class="rf-s" x="312" y="462" text-anchor="end">Stableuchte</text></a>
+<a href="#licht-deko"><title>Luftreiniger, neuer Platz am Boden (Vorschlag)</title><circle class="neu-platz" cx="314" cy="484" r="12.5"/>
+<text class="rf-s rf-neu" x="297" y="486" text-anchor="end">Luftreiniger (Vorschlag)</text></a>
 
 <a href="#kallax"><title>KALLAX 4×3, später mit altem TV</title><rect class="korpus" x="0" y="305" width="39" height="147"/><rect x="14" y="308.5" width="6" height="140" fill="#2b2d30"/></a>
 <text class="rf-s" x="46" y="372">KALLAX +</text>
@@ -210,12 +228,14 @@
 <rect x="55" y="543" width="215" height="14" fill="#3a3d42"/>
 <circle cx="55" cy="550" r="26" fill="#2b2d30" stroke="#111" stroke-width="0.8"/>
 <circle cx="165" cy="550" r="13" fill="#fff" stroke="#3f6fb0" stroke-width="2"/>
-<text class="rf-s" x="165" y="533" text-anchor="middle">Luftreiniger</text>
+<text class="rf-s" x="165" y="533" text-anchor="middle">Luftreiniger heute</text>
+<path class="neu-weg" d="M181 552H246L305 496"/>
 
-<rect x="329" y="257" width="4" height="8" fill="var(--umgesetzt)"/>
+<rect x="329" y="286" width="4" height="8" fill="var(--umgesetzt)"/>
+<rect x="329" y="465" width="4" height="8" fill="var(--umgesetzt)"/>
 <rect x="0" y="566" width="4" height="8" fill="var(--umgesetzt)"/>
 
-<text class="rf-s" x="166" y="634" text-anchor="middle">Fenster / Balkontüren ca. 215</text>
+<text class="rf-s" x="166" y="634" text-anchor="middle">Fenster / Fenstertüren ca. 215</text>
 <line class="massstab" x1="0" y1="650" x2="333" y2="650"/>
 <line class="massstab" x1="0" y1="646" x2="0" y2="654"/>
 <line class="massstab" x1="333" y1="646" x2="333" y2="654"/>
@@ -230,27 +250,30 @@
 <text class="rf-m" x="-24" y="307" text-anchor="middle" transform="rotate(-90 -24 307)">ca. 615</text>
 </g>
 </svg>
-<figcaption>Draufsicht, 1 Einheit = 1 cm, Raum 19 m². Blau gestrichelt: Balkontüren offen (sie öffnen nach innen).</figcaption>
+<figcaption>Draufsicht, 1 Einheit = 1 cm, Raum 19 m². Blau gestrichelt: Fenstertüren offen (sie öffnen nach innen).</figcaption>
 </figure></div>
 <div class="table-wrap raum-tab" style="margin-top:12px"><table><thead><tr><th>Teil</th><th>ca.-Mass</th><th>Foto</th></tr></thead><tbody>
 <tr><td>Raum (L-Form)</td><td class="mass">285/333×615</td><td>Grundriss</td></tr>
 <tr><td>Bett, Kopf an der PAX-Wand</td><td class="mass">140×200</td><td>IMG_0748</td></tr>
 <tr><td>Rudergerät vor dem Fenster</td><td class="mass">245×60</td><td>IMG_0797</td></tr>
-<tr><td>Luftreiniger auf dem Sitz</td><td class="mass">Ø 25</td><td>IMG_0797</td></tr>
+<tr><td>Luftreiniger, heute auf dem Rudersitz. Vorschlag: Boden neben der Stableuchte</td><td class="mass">Ø 25</td><td>IMG_0797</td></tr>
 <tr><td>PAX-Wand A–D</td><td class="mass">250×58</td><td>IMG_0746</td></tr>
 <tr><td>Weisser PAX</td><td class="mass">50×58</td><td>IMG_0749</td></tr>
-<tr><td>KALLAX (Pflanze weg)</td><td class="mass">147×39</td><td>IMG_0747</td></tr>
-<tr><td>Stehlampe am Bettkopf</td><td class="mass">–</td><td>IMG_0748</td></tr>
+<tr><td>Nachttisch (nur einer, PAX-Seite)</td><td class="mass">45×45</td><td>IMG_0746</td></tr>
+<tr><td>Yogamatte, Faszienrolle</td><td class="mass">–</td><td>IMG_0746</td></tr>
+<tr><td>KALLAX (Pflanze weg, bevor der TV kommt)</td><td class="mass">147×39</td><td>IMG_0747</td></tr>
+<tr><td>Stableuchte am Bettkopf, Fensterseite</td><td class="mass">–</td><td>IMG_0748</td></tr>
 </tbody></table></div>
 <ul class="offen-liste">
- <li>Die Balkontüren schwenken über das Rudergerät: vor dem Öffnen wegrollen oder hochkant stellen. <span class="badge offen">prüfen</span></li>
+ <li>Die Fenstertüren schwenken über das Rudergerät: vor dem Öffnen wegrollen oder hochkant stellen. <span class="badge offen">prüfen</span></li>
  <li>Bettbreite ca. 140 (geschätzt). <span class="badge offen">messen</span></li>
+ <li>Luftreiniger: ca. 30 cm Platz neben der Stableuchte, ausserhalb der Fensterflügel. <span class="badge offen">messen</span></li>
 </ul>
 <details>
 <summary>Wie geschätzt?</summary>
 <p class="small">Raumform mit Wandvorsprung und Masse aus dem Grundriss, Lage der Möbel aus IMG_0746–IMG_0748 und IMG_0797. Der Grundriss zeichnet das Bett breiter (ca. 165), auf IMG_0748 ist es deutlich schmaler. Die Pflanze auf IMG_0748 und IMG_0797 steht auf dem KALLAX und kommt dort weg.</p>
 </details>
-<div class="photos"><a href="bilder/IMG_0797.jpg"><img src="bilder/klein/IMG_0797.jpg" alt="Rudergerät vor dem Fenster, Luftreiniger auf dem Sitz, rechts Pflanze auf dem KALLAX" loading="lazy"><span>IMG_0797</span></a><a href="bilder/IMG_0748.jpg"><img src="bilder/klein/IMG_0748.jpg" alt="Bett mit Kopfteil an der Wand, Stehlampe, Fenster, Rudergerät, rechts KALLAX" loading="lazy"><span>IMG_0748</span></a><a href="bilder/IMG_0746.jpg"><img src="bilder/klein/IMG_0746.jpg" alt="Weisser PAX, Badtür, graugrüne PAX-Wand, Nachttisch" loading="lazy"><span>IMG_0746</span></a><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="KALLAX nach dem Wandvorsprung, links Rudergerät und Steckdosen, rechts Tür zum Wohnen" loading="lazy"><span>IMG_0747</span></a></div>
+<div class="photos"><a href="bilder/IMG_0797.jpg"><img src="bilder/klein/IMG_0797.jpg" alt="Rudergerät vor dem Fenster, Luftreiniger auf dem Sitz, rechts Pflanze auf dem KALLAX" loading="lazy"><span>IMG_0797</span></a><a href="bilder/IMG_0748.jpg"><img src="bilder/klein/IMG_0748.jpg" alt="Bett mit Kopfteil an der Wand, Stableuchte, Fenster, Rudergerät, rechts KALLAX" loading="lazy"><span>IMG_0748</span></a><a href="bilder/IMG_0746.jpg"><img src="bilder/klein/IMG_0746.jpg" alt="Weisser PAX, Badtür, graugrüne PAX-Wand, Nachttisch" loading="lazy"><span>IMG_0746</span></a><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="KALLAX nach dem Wandvorsprung, links Rudergerät und Steckdosen, rechts Tür zum Wohnen" loading="lazy"><span>IMG_0747</span></a></div>
 </section>
 
 <section class="card" id="teile">
@@ -1442,7 +1465,7 @@
 <tr><td class="nr">6</td><td class="h">6–55</td><td>unten links, ohne Boden <span class="badge offen">Vorschlag</span></td><td>Sporttaschen stehend: 4 Stück (3 von Fach 1–3, 1 aus A). Dadurch wird Fach 3 frei.</td></tr>
 <tr><td class="nr">7</td><td class="h">6–20</td><td>Schrankboden, rechts</td><td>Sportschuhe, ohne Box</td></tr>
 <tr class="is-umgesetzt"><td class="nr">–</td><td class="h">6–80</td><td>4 Drahtkörbe + Schienen <span class="badge umgesetzt">umgesetzt</span></td><td>3 nach <a href="#korpus-a">A</a>, 1 nach <a href="#korpus-b">B</a>. Hier bleibt kein Drahtkorb.</td></tr>
-<tr><td class="nr">–</td><td class="h">daneben</td><td>neben dem Schrank</td><td>Yogamatte und Faszienrolle stehend (wie heute) <span class="badge offen">Vorschlag</span></td></tr>
+<tr><td class="nr">–</td><td class="h">daneben</td><td>neben dem Schrank</td><td>Yogamatte und Faszienrolle stehend, wie heute <span class="badge vorhanden">bleibt</span></td></tr>
 </tbody></table></div>
 <div class="callout">
 <ul class="todo">
@@ -1451,7 +1474,7 @@
 </ul>
 </div>
 <p class="small"><strong>Schmutzwäsche:</strong> Nur trockene Wäsche hinein, verschwitzte Sportsachen erst auslüften. Am Waschtag den vollen Korb in den <abbr title="Wirtschaftsraum: WC mit Waschmaschine und Tumbler">WR</abbr> tragen und sauber zurückbringen.</p>
-<p class="small"><strong>Raus aus den Wäschekörben:</strong> Sportsocken, Schwimmsachen → Korb unten in <a href="#korpus-b">B</a>. Sportzubehör → oberstes Fach. Faszienrolle → neben den Schrank zur Yogamatte.</p>
+<p class="small"><strong>Raus aus den Wäschekörben:</strong> Sportsocken, Schwimmsachen → Korb unten in <a href="#korpus-b">B</a>. Sportzubehör → oberstes Fach.</p>
 <p class="small">Rein kommen aus dem Büro: Helm, Kletterschuhe, Skijacke, Skihose. Aus A: Sporttasche. Aus der Garderobe: Sportschuhe.</p>
 <p class="small"><strong>Wanderschuhe:</strong> nicht hierher. Im Sommer in die Schuhschublade der <a href="wohnen-eingang.html#garderobe">Garderobe</a> beim Eingang (zählen dort bei den max. 8 Paar mit), im Winter im Auto (<a href="keller.html#saisonwechsel">Saisonwechsel</a>).</p>
 </div>
@@ -1471,7 +1494,7 @@
 <p class="wisch-hinweis">↔ Zeichnung seitlich wischen</p>
 <div class="wisch"><svg class="kx" viewBox="0 0 200 210" role="img" aria-labelledby="t-kallax d-kallax">
 <title id="t-kallax">KALLAX 4×3 mit altem TV, Frontansicht</title>
-<desc id="d-kallax">Massstab 1 cm = 1 Einheit. KALLAX ca. 147 breit, 112 hoch, 39 tief (geschätzt). Darauf mittig der alte TV, ca. 140 breit gezeichnet, Grösse offen. Oben 4 Bambuskörbe, in der Mitte ein Schubladeneinsatz und offene Fächer, unten 3 Körbe. Gestrichelte Linie: Grenze ca. 115 cm für den TV obendrauf.</desc>
+<desc id="d-kallax">Massstab 1 cm = 1 Einheit. KALLAX ca. 147 breit, 112 hoch, 39 tief (geschätzt). Darauf mittig der alte TV, ca. 140 breit gezeichnet, Grösse offen. Oben 4 Bambuskörbe, in der Mitte ein offenes Fach, ein Schubladeneinsatz, ein Kreuzeinsatz mit 4 kleinen Fächern und ein offenes Fach, unten 3 Körbe und ein offenes Fach. Gestrichelte Linie: Grenze ca. 115 cm für den TV obendrauf.</desc>
 <line class="massstab" x1="19" y1="200" x2="19" y2="10"/>
 <line class="massstab" x1="15.5" y1="200" x2="19" y2="200"/>
 <text class="massstab-text" x="14.6" y="201.8" text-anchor="end">0</text>
@@ -1547,8 +1570,8 @@
 <text class="nr-text" x="79.94" y="138.17">2</text>
 <text class="kx-lbl" x="79.94" y="148.17">Ladekabel</text>
 <circle class="nr-kreis " cx="115.06" cy="138.17" r="4"/>
-<text class="nr-text" x="115.06" y="138.17">3</text>
-<text class="kx-lbl" x="115.06" y="148.17">Selteneres</text>
+<text class="nr-text" x="115.06" y="138.17">6</text>
+<text class="kx-lbl" x="115.06" y="148.17">Kleines</text>
 <circle class="nr-kreis " cx="150.19" cy="138.17" r="4"/>
 <text class="nr-text" x="150.19" y="138.17">3</text>
 <text class="kx-lbl" x="150.19" y="148.17">Selteneres</text>
@@ -1582,12 +1605,13 @@
 <div class="table-wrap"><table class="kompakt"><thead><tr>
 <th class="nr">Nr</th><th class="h">Wo</th><th>Teil</th><th>Inhalt</th>
 </tr></thead><tbody>
-<tr><td class="nr">TV</td><td class="h">oben</td><td>alter TV, ca. 60–65″? <span class="badge offen">offen</span></td><td>erst, wenn der neue TV im Wohnzimmer steht. Mittig, wenn KALLAX ≤ ca. 115 hoch. Ca. 140 breit</td></tr>
+<tr><td class="nr">TV</td><td class="h">oben</td><td>alter TV, ca. 60–65″? <span class="badge offen">offen</span></td><td>erst, wenn der neue TV im Wohnzimmer steht. Vorher muss die Pflanze weg. Mittig, wenn KALLAX ≤ ca. 115 hoch. Ca. 140 breit</td></tr>
 <tr><td class="nr">1</td><td class="h">R1 (oben)</td><td>4 Bambuskörbe</td><td>Bettnahes: Bücher, Schlafmasken</td></tr>
 <tr><td class="nr">2</td><td class="h">R2 F2</td><td>Schubladeneinsatz</td><td>Ladekabel</td></tr>
-<tr><td class="nr">3</td><td class="h">R2 F3, R2 F4, R3 F4</td><td>offene Fächer</td><td>Selteneres</td></tr>
-<tr><td class="nr">4</td><td class="h">R2 F1 (links)</td><td>offenes Fach</td><td>Streaming-Box, Fernbedienung (nahe am Kabelweg)</td></tr>
+<tr><td class="nr">3</td><td class="h">R2 F4, R3 F4</td><td>2 offene Fächer</td><td>Selteneres</td></tr>
+<tr><td class="nr">4</td><td class="h">R2 F1 (links)</td><td>offenes Fach</td><td>Streaming-Box, Fernbedienung (nahe am Kabelweg). Heute stehen hier 2 Bücher → in einen Bambuskorb (Nr 1)</td></tr>
 <tr><td class="nr">5</td><td class="h">R3 F1–F3</td><td>Körbe <span class="badge offen">offen</span></td><td>Inhalt nicht einsehbar – beim Einräumen prüfen</td></tr>
+<tr><td class="nr">6</td><td class="h">R2 F3</td><td>Kreuzeinsatz, 4 kleine Fächer <span class="badge vorhanden">bleibt</span></td><td>nur Kleines, selten Gebrauchtes (je ca. 15×15)</td></tr>
 </tbody></table></div>
 <p class="small muted">R = Reihe von oben, F = Fach von links.</p>
 <h3>Regel für den TV-Platz</h3>
@@ -1598,25 +1622,140 @@
 <h3>Checkliste (Pflicht)</h3>
 <ul class="check" data-key="schlafzimmer-kallax-v1">
  <li><label><input type="checkbox"><span>Neuer TV steht im Wohnzimmer. Erst dann den alten TV vom Sideboard holen.</span></label></li>
- <li><label><input type="checkbox"><span>Pflanze vom KALLAX weg (z.B. ins Büro oder Wohnen).</span></label></li>
+ <li><label><input type="checkbox"><span>Grünlilie vom KALLAX weg. Vorschlag: ins Wohnen, zum linken, festen Teil des Balkonfensters, erhöht. Platz noch offen.</span></label></li>
  <li><label><input type="checkbox"><span>KALLAX-Höhe messen (≤ ca. 115 cm?).</span></label></li>
  <li><label><input type="checkbox"><span>KALLAX an der Wand verschrauben.</span></label></li>
  <li><label><input type="checkbox"><span>Diagonale hinten am TV ablesen, Breite gegen das KALLAX (ca. 147) prüfen.</span></label></li>
  <li><label><input type="checkbox"><span>TV inkl. Fuss wiegen: höchstens ca. 25 kg auf der Oberseite.</span></label></li>
  <li><label><input type="checkbox"><span>Fusstiefe messen: Der Fuss muss ganz auf der 39 cm tiefen Platte stehen.</span></label></li>
  <li><label><input type="checkbox"><span>TV gegen Kippen sichern.</span></label></li>
+ <li><label><input type="checkbox"><span>Steckdosenleiste für TV und Streaming-Box suchen (siehe Strom-Weg).</span></label></li>
 </ul>
 <h3>Strom-Weg</h3>
 <ol class="steps">
  <li>Steckdose links hinter dem Rudergerät, an der KALLAX-Wand nahe beim Fenster (IMG_0747, in der <a href="#raumskizze">Raumskizze</a> unten links).</li>
  <li>Kabel an der Sockelleiste entlang zum KALLAX.</li>
- <li>Die weisse Steckdosenleiste aus der MALM-Schublade (Büro) gehört fest zu diesem TV.</li>
+ <li>1 Steckdosenleiste fest für diesen TV: <strong>Leiste noch suchen</strong>, evtl. in der obersten <a href="buero.html#malm">MALM-Schublade</a> im Büro (IMG_0791). Das weisse Teil in der mittleren Schublade ist ein Netzteil (IMG_0790). <span class="badge offen">offen</span></li>
  <li>Streaming-Box im Fach Reihe 2 links, nahe am Kabelweg.</li>
 </ol>
-<p class="small muted">Die Wand über dem KALLAX bleibt für den TV frei: die 8–10 Bilderrahmen als Gruppe über das Bett oder neben die Badtür hängen. Rudergerät hochkant stellen, wenn es nicht gebraucht wird.</p>
+<p class="small muted">Die Wand über dem KALLAX bleibt für den TV frei. Die Bilderrahmen vom Boden daneben (4 sichtbar, evtl. mehr dahinter) kommen als Gruppe über das Bett, siehe <a href="#licht-deko">Licht &amp; Deko</a>. Rudergerät hochkant stellen, wenn es nicht gebraucht wird.</p>
 </div>
 </div>
-<div class="photos"><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="KALLAX 4×3 mit Bambuskörben oben, Schubladeneinsatz, Pflanze obendrauf; links das Rudergerät" loading="lazy"><span>IMG_0747</span></a><a href="bilder/IMG_0797.jpg"><img src="bilder/klein/IMG_0797.jpg" alt="Rudergerät vor dem Fenster, Steckdosen rechts an der Wand" loading="lazy"><span>IMG_0797</span></a></div>
+<div class="photos"><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="KALLAX 4×3 mit Bambuskörben oben, Schubladen- und Kreuzeinsatz, Grünlilie obendrauf; links Bilderrahmen am Boden und das Rudergerät" loading="lazy"><span>IMG_0747</span></a><a href="bilder/IMG_0797.jpg"><img src="bilder/klein/IMG_0797.jpg" alt="Rudergerät vor dem Fenster, Steckdosen rechts an der Wand" loading="lazy"><span>IMG_0797</span></a></div>
+</section>
+<section class="card" id="nachttisch">
+<h2>Nachttisch · oben <span class="badge vorhanden">bleibt</span></h2>
+<p><strong>Kurzfazit:</strong> Oben stehen nur 3 Sachen: kleiner Lautsprecher, Thermo-/Hygrometer, Ladepuck fürs Handy. Alles andere kommt in die 3 Schubladen.</p>
+<ul class="legend"><li><span class="swatch vorhanden"></span>bleibt</li><li><span class="swatch raus"></span>steht heute oben, wegräumen</li><li><span class="swatch dose"></span>Steckdose</li></ul>
+<div class="cab-section">
+<figure class="drawing">
+<svg class="nt" viewBox="0 -11 90 77" role="img" aria-labelledby="t-nt d-nt">
+<title id="t-nt">Nachttisch in der Draufsicht</title>
+<desc id="d-nt">Nachttisch ca. 45×45, oben die Wand, links die PAX-Wand, rechts das Bett. Hinten links der kleine Lautsprecher, davor das Thermo-/Hygrometer, vorne an der Bettseite der Ladepuck. Die Fernbedienung, heute hinten an der Wand, kommt in die oberste Schublade. Über dem Nachttisch eine Steckdose mit 2 Ladegeräten.</desc>
+<rect x="0" y="-3" width="90" height="3" fill="#cfcac0"/>
+<rect class="korpus graugruen" x="-2" y="0" width="14" height="58"/>
+<text class="lbl-klein" x="6" y="29" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 6 29)">PAX-Wand, Korpus D</text>
+<rect x="61" y="0" width="31" height="10" fill="#9aa1a8" stroke="#6f757c" stroke-width="0.6"/>
+<text class="lbl" x="75.5" y="5" text-anchor="middle" dominant-baseline="central">Kopfteil</text>
+<rect x="63" y="10" width="29" height="48" fill="#e4e7eb" stroke="#7c828a" stroke-width="0.6"/>
+<text class="lbl" x="76.5" y="34" text-anchor="middle" dominant-baseline="central">Bett</text>
+<rect x="14" y="0" width="45" height="45" fill="#ddd6d1" stroke="#3a3330" stroke-width="1"/>
+<rect class="schublade" x="14.5" y="45" width="44" height="10" stroke-dasharray="2 1.5"/>
+<path class="griff" d="M30 55H43V56.2H30Z"/>
+<rect x="52" y="-3" width="6" height="3" fill="var(--umgesetzt)"/>
+<path d="M54 0C53 1.6 47 2 44 1.2S30 1 24.6 3.4" fill="none" stroke="#2b2d30" stroke-width="0.5"/>
+<path d="M56.4 0C60.4 9 60.6 26 57 32" fill="none" stroke="#8a857a" stroke-width="0.5"/>
+<circle cx="20" cy="6.2" r="4.9" fill="#2b2d30" stroke="#111" stroke-width="0.4"/><circle cx="20" cy="6.2" r="2.6" fill="#45484d"/>
+<rect x="26" y="17.6" width="8" height="2.8" rx="0.8" fill="#fff" stroke="#6b6b6b" stroke-width="0.5" transform="rotate(-12 30 19)"/>
+<circle cx="54" cy="32" r="3" fill="#fff" stroke="#6b6b6b" stroke-width="0.5"/>
+<rect class="raus" x="35" y="10" width="13.5" height="3.2" rx="1" transform="rotate(-8 41.7 11.6)"/>
+<circle class="nr-kreis" cx="28.5" cy="6.2" r="2.7"/><text class="nr-text" x="28.5" y="6.2">1</text><text class="lbl" x="32" y="6.2" dominant-baseline="central">Lautsprecher</text>
+<text class="lbl lbl-weg" x="35.5" y="16.6" dominant-baseline="central">weg → Nr 5</text>
+<circle class="nr-kreis" cx="18.4" cy="25" r="2.7"/><text class="nr-text" x="18.4" y="25">2</text><text class="lbl" x="22" y="25" dominant-baseline="central">Thermometer</text>
+<circle class="nr-kreis" cx="18.4" cy="34" r="2.7"/><text class="nr-text" x="18.4" y="34">3</text><text class="lbl" x="22" y="34" dominant-baseline="central">Ladepuck</text><path class="leader" style="stroke:#6b6b6b" d="M41 33.8L50.6 32.4"/>
+<circle class="nr-kreis" cx="48.4" cy="-7" r="2.7"/><text class="nr-text" x="48.4" y="-7">4</text><text class="lbl" x="52" y="-7" dominant-baseline="central">Steckdose + Kabel</text>
+<circle class="nr-kreis" cx="18.4" cy="50" r="2.7"/><text class="nr-text" x="18.4" y="50">5</text><text class="lbl" x="22" y="50" dominant-baseline="central">3 Schubladen</text>
+<line class="massstab" x1="14" y1="60" x2="59" y2="60"/><line class="massstab" x1="14" y1="58.8" x2="14" y2="61.2"/><line class="massstab" x1="59" y1="58.8" x2="59" y2="61.2"/>
+<text class="massstab-text" x="36.5" y="64.6" text-anchor="middle">ca. 45 breit · ca. 45 tief</text>
+</svg>
+<figcaption>Draufsicht, 1 Einheit = 1 cm. Masse und Positionen nach IMG_0746 geschätzt (ca.).</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table><thead><tr><th class="nr">Nr</th><th>Teil</th><th>Platz</th></tr></thead><tbody>
+<tr><td class="nr">1</td><td>kleiner Lautsprecher (schwarz) <span class="badge vorhanden">bleibt</span></td><td>hinten links, bei der PAX-Wand</td></tr>
+<tr><td class="nr">2</td><td>Thermo-/Hygrometer <span class="badge vorhanden">bleibt</span></td><td>vor dem Lautsprecher</td></tr>
+<tr><td class="nr">3</td><td>Ladepuck fürs Handy <span class="badge vorhanden">bleibt</span></td><td>vorne an der Bettseite. Kabel an der Kante festmachen, sonst rutscht er herunter</td></tr>
+<tr><td class="nr">4</td><td>Steckdose mit 2 Ladegeräten <span class="badge vorhanden">bleibt</span></td><td>an der Wand darüber. Kabel bündeln und hinter dem Nachttisch führen</td></tr>
+<tr><td class="nr">5</td><td>3 Schubladen <span class="badge vorhanden">bleibt</span></td><td>für alles andere</td></tr>
+<tr class="is-raus"><td class="nr">–</td><td>Fernbedienung <span class="badge raus">wegräumen</span></td><td>heute oben hinten → oberste Schublade. Gehört sie zur Streaming-Box: später ins <a href="#kallax">KALLAX</a>, Reihe 2 links</td></tr>
+</tbody></table></div>
+<p class="small muted">Nr 1–4 stehen heute schon so. Fernbedienung wegräumen und Kabel bündeln sind ein Vorschlag. Was in den 3 Schubladen liegt, zeigt kein Foto.</p>
+<p class="small">Alle Lautsprecher der Wohnung: <a href="einrichtung.html#lautsprecher">Geräte, Licht &amp; Deko</a>.</p>
+</div>
+</div>
+<div class="photos"><a href="bilder/IMG_0746.jpg"><img src="bilder/klein/IMG_0746.jpg" alt="Nachttisch rechts unten: kleiner Lautsprecher, Thermo-/Hygrometer, Fernbedienung, Ladepuck, Steckdose mit 2 Ladegeräten" loading="lazy"><span>IMG_0746</span></a><a href="bilder/IMG_0748.jpg"><img src="bilder/klein/IMG_0748.jpg" alt="Nachttisch links neben dem Bett, darüber die Steckdose" loading="lazy"><span>IMG_0748</span></a></div>
+</section>
+<section class="card" id="licht-deko">
+<h2>Licht, Deko &amp; was am Boden steht</h2>
+<p><strong>Kurzfazit:</strong> Leuchten und Vorhänge bleiben. Vorschlag: Luftreiniger vom Rudersitz auf den Boden neben die Stableuchte, Bilderrahmen als Gruppe über das Bett, Turnschuhe in den weissen PAX. Offen: wohin die Grünlilie kommt und ob für die Bilder gebohrt werden darf.</p>
+<ul class="legend"><li><span class="swatch vorhanden"></span>bleibt</li><li><span style="display:inline-block;width:16px;border-top:2px dashed var(--offen)"></span>Vorschlag, zuerst messen</li><li><span class="swatch dose"></span>Steckdose</li></ul>
+<div class="cab-section">
+<figure class="drawing breit">
+<svg class="raum" viewBox="-4 -8 376 290" role="img" aria-labelledby="t-kw d-kw">
+<title id="t-kw">Kopfwand mit Bett, Ansicht von vorn (Vorschlag)</title>
+<desc id="d-kw">Wand hinter dem Bett, ca. 365 breit von der PAX-Wand links bis zur Fensterwand rechts. Von links: Nachttisch, Kopfteil des Betts, Stableuchte, Steckdose, Luftreiniger am Boden, Vorhang. Über dem Kopfteil eine Gruppe von 4 Bilderrahmen. Luftreiniger und Rahmen sind ein Vorschlag.</desc>
+<rect x="0" y="0" width="365" height="250" fill="#faf8f3" stroke="#cfcac0" stroke-width="2"/>
+<rect x="338" y="4" width="27" height="244" fill="#e6dccb" stroke="#c9b99a" stroke-width="0.8"/>
+<path d="M345 4V248M352 4V248M359 4V248" stroke="#c9b99a" stroke-width="0.8"/>
+<rect x="1" y="195" width="45" height="55" fill="#5b4f4a" stroke="#3a3330" stroke-width="0.8"/>
+<text class="rf-s" x="23.5" y="220" text-anchor="middle" style="fill:#fff">Nacht-</text><text class="rf-s" x="23.5" y="234" text-anchor="middle" style="fill:#fff">tisch</text>
+<rect x="47" y="130" width="150" height="120" rx="4" fill="#9aa1a8" stroke="#6f757c" stroke-width="1"/>
+<rect x="52" y="190" width="140" height="56" rx="4" fill="#e4e7eb" stroke="#7c828a" stroke-width="0.8"/>
+<text class="rf" x="122" y="222" text-anchor="middle">Bett</text>
+<text class="rf-s" x="122" y="158" text-anchor="middle">Kopfteil</text>
+<rect class="neu-platz" x="60" y="58" width="50" height="26"/>
+<rect class="neu-platz" x="60" y="90" width="36" height="28"/>
+<rect class="neu-platz" x="116" y="58" width="68" height="26"/>
+<rect class="neu-platz" x="102" y="90" width="28" height="28"/>
+<text class="rf-s rf-neu" x="122" y="47" text-anchor="middle">Rahmengruppe (Vorschlag)</text>
+<circle class="nr-kreis offen" cx="150" cy="104" r="9"/><text class="nr-text" x="150" y="104">3</text>
+<rect x="207" y="90" width="4" height="158" fill="#2b2d30"/><rect x="199" y="247" width="20" height="3" fill="#2b2d30"/>
+<text class="rf-s" x="223" y="80">Stableuchte</text><circle class="nr-kreis" cx="209" cy="76" r="9"/><text class="nr-text" x="209" y="76">1</text>
+<rect x="226" y="166" width="8" height="8" fill="var(--umgesetzt)"/><rect x="33" y="166" width="8" height="8" fill="var(--umgesetzt)"/>
+<rect class="neu-platz" x="226" y="198" width="26" height="50" rx="4"/>
+<circle class="nr-kreis offen" cx="266" cy="212" r="9"/><text class="nr-text" x="266" y="212">2</text><text class="rf-s rf-neu" x="258" y="234">Luftreiniger</text><text class="rf-m rf-neu" x="258" y="247">(Vorschlag)</text>
+<text class="rf-s" x="332" y="24" text-anchor="end">Vorhang</text><circle class="nr-kreis" cx="351" cy="20" r="9"/><text class="nr-text" x="351" y="20">4</text>
+<line class="massstab" x1="0" y1="260" x2="365" y2="260"/><line class="massstab" x1="0" y1="256" x2="0" y2="264"/><line class="massstab" x1="365" y1="256" x2="365" y2="264"/>
+<text class="rf-m" x="182" y="276" text-anchor="middle">PAX-Wand ← ca. 365 → Fenster</text>
+</svg>
+<figcaption>Kopfwand vom Fussende aus gesehen, 1 Einheit = 1 cm. Höhen, Rahmengrössen und Abstände geschätzt (ca., IMG_0746–IMG_0748).</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table><thead><tr><th class="nr">Nr</th><th>Teil</th><th>Platz</th></tr></thead><tbody>
+<tr><td class="nr">1</td><td>Stableuchte <span class="badge vorhanden">bleibt</span></td><td>neben dem Kopfteil, Fensterseite</td></tr>
+<tr class="is-offen"><td class="nr">2</td><td>Luftreiniger <span class="badge umgesetzt">umstellen</span></td><td>heute auf dem Rudersitz. Vorschlag: Boden an der Kopfwand neben der Stableuchte</td></tr>
+<tr class="is-offen"><td class="nr">3</td><td>Bilderrahmen <span class="badge umgesetzt">aufhängen</span></td><td>heute am Boden beim KALLAX: 4 sichtbar, evtl. mehr dahinter. Vorschlag: Gruppe über dem Bett</td></tr>
+<tr><td class="nr">4</td><td>Vorhänge <span class="badge vorhanden">bleibt</span></td><td>Seitenteile und durchsichtiger Store. Nichts darunter einklemmen</td></tr>
+<tr><td class="nr">–</td><td>Deckenleuchte mit Federschirm <span class="badge vorhanden">bleibt</span></td><td>beim Bett</td></tr>
+<tr><td class="nr">–</td><td>Deckenspots <span class="badge vorhanden">bleibt</span></td><td>an der Decke vor der PAX-Wand</td></tr>
+<tr class="is-offen"><td class="nr">–</td><td>Grünlilie <span class="badge offen">offen</span></td><td>heute auf dem KALLAX, muss vor dem alten TV weg. Vorschlag: <a href="wohnen-eingang.html#licht-deko">Wohnen</a>, linker Fensterteil, erhöht</td></tr>
+<tr><td class="nr">–</td><td>Rudergerät <span class="badge vorhanden">bleibt</span></td><td>vor dem Fenster, Sitz und Schiene frei</td></tr>
+<tr><td class="nr">–</td><td>Turnschuhe <span class="badge raus">wegräumen</span></td><td>heute auf der Ruderschiene → <a href="#weisser-pax">weisser PAX</a>, unten rechts</td></tr>
+<tr><td class="nr">–</td><td>Yogamatte, Faszienrolle <span class="badge vorhanden">bleibt</span></td><td>stehend neben dem weissen PAX</td></tr>
+<tr><td class="nr">–</td><td>Türstopper <span class="badge vorhanden">bleibt</span></td><td>an der Tür zum Wohnen</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="callout">
+<ul class="todo">
+ <li><span class="verb">Messen:</span> ca. 30 cm Platz für den Luftreiniger, ausserhalb der Fensterflügel und nicht unter dem Vorhang. Strom aus der Steckdose daneben, Kabel an der Sockelleiste.</li>
+ <li><span class="verb">Entscheiden:</span> Stimmt der Platz der Bilder, und darf gebohrt werden? Über dem Bett nur leichte Rahmen, fest verschraubt. Vorher am Boden auslegen.</li>
+ <li><span class="verb">Entscheiden:</span> Wohin kommt die Grünlilie, wenn der alte TV aufs KALLAX zieht?</li>
+</ul>
+</div>
+<p class="small"><strong>Frei lassen:</strong> Thermostat und Lichtschalter neben der Tür zum Wohnen, die Wand über dem KALLAX (für den TV). Neben der Badtür haben höchstens 1–2 schmale Rahmen Platz.</p>
+<p class="small">Ganze Wohnung im Überblick: <a href="einrichtung.html#licht">Licht</a>, <a href="einrichtung.html#pflanzen">Pflanzen</a>, <a href="einrichtung.html#bilder">Bilder</a>.</p>
+<div class="photos"><a href="bilder/IMG_0748.jpg"><img src="bilder/klein/IMG_0748.jpg" alt="Bett, Stableuchte und Steckdose an der Kopfwand, Federleuchte, Vorhänge, Luftreiniger auf dem Rudergerät, rechts Grünlilie" loading="lazy"><span>IMG_0748</span></a><a href="bilder/IMG_0797.jpg"><img src="bilder/klein/IMG_0797.jpg" alt="Luftreiniger auf dem Rudersitz, Turnschuhe auf der Schiene, Vorhänge, rechts am Boden Bilderrahmen" loading="lazy"><span>IMG_0797</span></a><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="Bilderrahmen am Boden zwischen Rudergerät und KALLAX, Grünlilie, rechts Thermostat und Lichtschalter" loading="lazy"><span>IMG_0747</span></a><a href="bilder/IMG_0746.jpg"><img src="bilder/klein/IMG_0746.jpg" alt="Deckenspots vor der PAX-Wand, links Yogamatte, Faszienrolle und Türstopper" loading="lazy"><span>IMG_0746</span></a></div>
 </section>
 <footer class="page-foot">Stand Dezember 2026 · Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>
 </main>

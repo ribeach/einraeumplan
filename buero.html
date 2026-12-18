@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Büro – Wohnung einrichten</title>
-<meta name="description" content="Büro: Umbau des linken Kleiderschranks (IKEA PAX) zum Büroschrank, Einteilung des rechten PAX und der MALM-Kommode. Massstäbliche Zeichnungen mit Höhen in cm.">
+<meta name="description" content="Büro: Umbau des linken Kleiderschranks (IKEA PAX) zum Büroschrank, Einteilung des rechten PAX und der MALM-Kommode, dazu was auf MALM und Schreibtisch steht. Massstäbliche Zeichnungen mit Höhen in cm.">
 <meta property="og:title" content="Büro – Wohnung einrichten">
 <meta property="og:description" content="Was im Büro wohin kommt: PAX links mit neuen Böden und Schubladen, PAX rechts, MALM-Kommode mit SKUBB-Boxen.">
 <meta name="robots" content="noindex, nofollow">
@@ -28,6 +28,30 @@
  svg.malm-front .lbl { font-size: 4.8px; }
  svg.malm-front .lbl-klein { font-size: 4.3px; }
  svg.malm-front .massstab-text { font-size: 4.2px; }
+ /* Draufsichten: MALM-Platte und Schreibtisch */
+ svg.oben .lbl-klein { font-size: 4px; }
+ svg.oben .massstab-text { font-size: 4px; }
+ svg.oben .nr-text { font-size: 5px; }
+ svg.tisch .lbl, svg.tisch .lbl-klein, svg.tisch .massstab-text { font-size: 6px; }
+ svg.tisch .nr-text { font-size: 6.4px; }
+ svg.tisch .korpus { stroke-width: 1; }
+ svg .wandstueck { fill: #3a3a3a; }
+ svg .fenster { fill: #cfe3f3; stroke: #7fb3d5; stroke-width: 0.5; }
+ svg .haengt { fill: var(--umgesetzt); }
+ svg .geraet { fill: var(--vorhanden-bg); stroke: var(--vorhanden); stroke-width: 0.7; }
+ svg .schlitz { fill: #cfcfcf; }
+ svg .schlitzlinie { stroke: var(--vorhanden); stroke-width: 0.7; }
+ svg .draht { fill: #fff; stroke: #b87333; stroke-width: 0.8; }
+ svg .drahtlinie { fill: none; stroke: #b87333; stroke-width: 0.5; }
+ svg .kabel { fill: none; stroke: #8c8c8c; stroke-width: 0.6; stroke-dasharray: 2 1.4; }
+ svg .dunkel { fill: #55585c; }
+ svg .dunkelhell { fill: #dcdcda; stroke: var(--vorhanden); stroke-width: 0.6; }
+ svg .kabelhaufen { fill: #fff; stroke: #8c8c8c; stroke-width: 0.8; stroke-dasharray: 2 1.4; }
+ svg .stuhl { fill: #e4e2dc; stroke: #a9a59c; stroke-width: 0.8; }
+ svg .lehne { fill: none; stroke: #55585c; stroke-width: 2.5; stroke-linecap: round; }
+ svg .hocker { fill: #dfe5b0; stroke: #8c9440; stroke-width: 0.8; }
+ svg .laub { fill: #dcebd8; stroke: #7c9a74; stroke-width: 0.8; stroke-dasharray: 3 2; }
+ svg .topf { fill: #fff; stroke: #a9a59c; stroke-width: 0.8; }
  @media (max-width: 600px) { td.h { white-space: normal; width: 4.4em; } }
 </style>
 </head>
@@ -38,6 +62,7 @@
 </defs></svg>
 <nav class="topnav" aria-label="Seiten"><ul>
  <li><a href="index.html">Übersicht</a></li>
+ <li><a href="einrichtung.html">Geräte, Licht &amp; Deko</a></li>
  <li><a href="buero.html" aria-current="page">Büro</a></li>
  <li><a href="schlafzimmer.html">Schlafzimmer</a></li>
  <li><a href="kueche.html">Küche</a></li>
@@ -48,7 +73,7 @@
 </ul></nav>
 <main>
 <h1>Büro</h1>
-<p class="lead">Der linke Kleiderschrank (<abbr title="IKEA-Schranksystem; hier 100 cm breit, 58 cm tief, 236 cm hoch">PAX</abbr>) wird zum Büroschrank: Kleiderstange raus, 3 neue Böden und 2 neue Schubladen rein. Der rechte PAX und die <abbr title="IKEA-Kommode mit 3 Schubladen">MALM</abbr>-Kommode werden nur neu eingeräumt. Das Büro ist der Raum neben der Küche, im <a href="index.html#grundriss">Grundriss</a> als «Essen» (10.5 m²) bezeichnet.</p>
+<p class="lead">Der linke Kleiderschrank (<abbr title="IKEA-Schranksystem; hier 100 cm breit, 58 cm tief, 236 cm hoch">PAX</abbr>) wird zum Büroschrank: Kleiderstange raus, 3 neue Böden und 2 neue Schubladen rein. Der rechte PAX und die <abbr title="IKEA-Kommode mit 3 Schubladen">MALM</abbr>-Kommode werden nur neu eingeräumt. Dazu kommt, was oben auf MALM und Schreibtisch steht, und wo Licht, Pflanze und Bilder hingehören. Das Büro ist der Raum neben der Küche, im <a href="index.html#grundriss">Grundriss</a> als «Essen» (10.5 m²) bezeichnet.</p>
 <p class="lesehilfe">So lesen: Nummer im Kreis = Zeile in der Tabelle daneben. Masse in cm, Höhen ab Boden. «ca.» = geschätzt, nicht gemessen. Orange = noch messen oder entscheiden. Fachbegriffe erklärt das <a href="index.html#glossar">Glossar</a>.</p>
 
 <div class="callout" id="zuerst">
@@ -58,6 +83,7 @@
  <li><span class="verb">Bestätigen:</span> oberster Boden im PAX links laut IMG_0787 kein Glas (beim Ausräumen kurz ansehen).</li>
  <li><span class="verb">Messen:</span> MALM-Schublade innen (geschätzt ca. 70×40×17), bevor die SKUBB-Boxen ausgepackt werden. <a href="#malm">MALM</a></li>
  <li><span class="verb">Messen:</span> Breite des Schuhregals im PAX rechts. <a href="#pax-rechts">PAX rechts</a></li>
+ <li><span class="verb">Suchen:</span> 1 Steckdosenleiste für den TV im Schlafzimmer, evtl. in der obersten MALM-Schublade (IMG_0791). Das weisse Teil in der mittleren Schublade ist ein Netzteil. <a href="#malm">MALM</a></li>
  <li><span class="verb">Stehen lassen:</span> den TV-Karton im Büro (geht zurück). <a href="#tv-karton">Details</a></li>
 </ul>
 <details class="wie"><summary>Wie geschätzt? (Scharnier ca. 75 cm)</summary>
@@ -88,7 +114,10 @@
  <li><a href="#pax-links">PAX links</a></li>
  <li><a href="#pax-rechts">PAX rechts</a></li>
  <li><a href="#malm">MALM</a></li>
- <li><a href="#schreibtisch">Schreibtisch, Bilder, TV-Karton</a></li>
+ <li><a href="#malm-oben">Oben auf der MALM</a></li>
+ <li><a href="#schreibtisch">Schreibtisch: Kabel, TV-Karton</a></li>
+ <li><a href="#schreibtisch-oben">Auf dem Schreibtisch</a></li>
+ <li><a href="#licht-deko">Licht, Pflanze, Bilder</a></li>
 </ul>
 
 <section class="card" id="pax-links">
@@ -203,7 +232,7 @@
 <tr><td class="nr">1</td><td class="h">über ca. <span class="mass">190</span></td><td class="nowrap">oben</td><td>Selten Genutztes, flacher Karton. <span class="badge raus">raus</span> Gelber Wäschekorb: kaputt, entsorgen.</td></tr>
 <tr><td class="nr">2</td><td class="h">ca. <span class="mass">156–190</span></td><td class="nowrap">Boden</td><td>Taschen und Tüten gebündelt, gelbe Tüte ausmisten. <span class="badge raus">raus</span> schwarzes Kabel-/Schlauchbündel → <a href="#pax-links">PAX links</a>, Bodenfach (vor Ort prüfen, ob es das Verlängerungskabel/der Schlauch ist).</td></tr>
 <tr><td class="nr">3</td><td class="h">ca. <span class="mass">124–156</span></td><td class="nowrap">Boden</td><td>Papiere und Mappen stehend, Bastel- und Geschenkmaterial in der transparenten Box. <span class="badge raus">raus</span> Reinigerflasche in den <a href="bad-wc.html#wr-hochschrank">Wirtschaftsraum</a>.</td></tr>
-<tr><td class="nr">4</td><td class="h">ca. <span class="mass">99–124</span></td><td class="nowrap">Boden</td><td>Versandkarton leeren, Blechdose, Kleinkram. <span class="badge offen">messen</span> Schuhregal raus (siehe unten). <span class="badge raus">raus</span> Puzzle und Spielkonsole ins <a href="wohnen-eingang.html#sideboard-tv">Sideboard</a>.</td></tr>
+<tr><td class="nr">4</td><td class="h">ca. <span class="mass">99–124</span></td><td class="nowrap">Boden</td><td>Versandkarton leeren, Blechdose, Kleinkram. <span class="badge offen">messen</span> Schuhregal raus (siehe unten). <span class="badge raus">raus</span> Puzzle und Technik ins <a href="wohnen-eingang.html#sideboard-tv">Sideboard</a>.</td></tr>
 <tr><td class="nr">5</td><td class="h" rowspan="5">ca. <span class="mass">7–94</span></td><td class="nowrap">Korb 1<br><span class="small">oberster</span></td><td><strong>Sammelstelle für den <abbr title="Sammelstelle für Altpapier, Karton, Glas usw.">Wertstoffhof</abbr>:</strong> Altpapier und Zeitungen (auch die vom Esstisch), Karton flach gefaltet. Glas in einer Box im Korb (z.B. kleine feste Box), damit nichts bricht. PET und Alu bleiben im Eimer im Spülenschrank (<a href="kueche.html#unterschraenke">Küche</a>).</td></tr>
 <tr><td class="nr">6</td><td class="nowrap">Korb 2</td><td>Post «zu erledigen» (Drahtablage auf der MALM ist nur Posteingang)</td></tr>
 <tr><td class="nr">7</td><td class="nowrap">Korb 3</td><td>«Haushalt» aus den Umzugskisten im Keller</td></tr>
@@ -228,7 +257,7 @@
 
 <section class="card" id="malm">
 <h2>MALM-Kommode, 3 Schubladen <span class="badge neu">2 SKUBB-Sets</span></h2>
-<p><strong>Kurzfazit:</strong> 12 SKUBB-Boxen (2 Sets) teilen die drei Schubladen ein: oben Bürobedarf, Mitte Ladekabel nach Typ, unten Drucker- und Scannerzubehör. Oben auf der Kommode nur Drucker, Scanner und die Drahtablage als Posteingang.</p>
+<p><strong>Kurzfazit:</strong> 12 SKUBB-Boxen (2 Sets) teilen die drei Schubladen ein: oben Bürobedarf, Mitte Ladekabel nach Typ, unten Drucker- und Scannerzubehör. Oben auf der Kommode stehen nur Drucker, Scanner und die Drahtablage als Posteingang (<a href="#malm-oben">Draufsicht</a>).</p>
 <ul class="legend">
  <li><span class="swatch neu"></span>neu gekauft</li>
  <li><span class="swatch umgesetzt"></span>vorhanden, umgesetzt</li>
@@ -245,9 +274,9 @@
 <div class="table-wrap"><table>
 <thead><tr><th class="nr">Nr</th><th class="h">Schublade, SKUBB</th><th>Inhalt</th></tr></thead>
 <tbody>
-<tr><td class="nr">–</td><td class="h">oben drauf</td><td>Nur Drucker, Scanner, Drahtablage (= Posteingang). <span class="badge raus">raus</span> Seegraskorb mit Kabeln leeren, Meterstab in die untere Schublade im PAX links. Leeren Korb: weiterverwenden oder weg (entscheiden).</td></tr>
-<tr class="is-neu"><td class="nr">1</td><td class="h">oben<br><span class="small">2× 28×28<br>2× 14×14</span></td><td>Täglicher Bürobedarf: Stifte, Couverts, etwas Papier, Brillentücher (Papier siehe unten)</td></tr>
-<tr class="is-neu"><td class="nr">2</td><td class="h">Mitte<br><span class="small">4× 28×14</span></td><td>Häufig gebrauchte Ladekabel und Netzteile, je Box ein Typ. Alles Übrige → Kabelschublade im PAX links. <span class="badge raus">raus</span> Weisse Steckdosenleiste → Schlafzimmer-TV, erst wenn der alte TV aufs KALLAX zieht (nach dem Ersatzgerät). Bis dahin im freien 14-cm-Streifen dieser Schublade lassen.</td></tr>
+<tr><td class="nr">–</td><td class="h">oben drauf</td><td>Nur Drucker, Scanner, Drahtablage (= Posteingang). Wohin der Rest kommt: <a href="#malm-oben">Oben auf der MALM</a>.</td></tr>
+<tr class="is-neu"><td class="nr">1</td><td class="h">oben<br><span class="small">2× 28×28<br>2× 14×14</span></td><td>Täglicher Bürobedarf: Stifte, Schere (vom Esstisch), Couverts, etwas Papier, Brillentücher (Papier siehe unten)</td></tr>
+<tr class="is-neu"><td class="nr">2</td><td class="h">Mitte<br><span class="small">4× 28×14</span></td><td>Häufig gebrauchte Ladekabel und Netzteile, je Box ein Typ. Alles Übrige → Kabelschublade im PAX links. Das weisse Netzteil (IMG_0790) bleibt hier, es ist keine Steckdosenleiste. <span class="badge offen">offen</span> Leiste noch suchen (evtl. in der obersten MALM-Schublade, IMG_0791): 1 Leiste braucht es für den TV im Schlafzimmer, sobald der alte TV aufs KALLAX zieht (nach dem Ersatzgerät).</td></tr>
 <tr class="is-neu"><td class="nr">3</td><td class="h">unten<br><span class="small">2× 28×28<br>2× 14×14</span></td><td>Drucker- und Scannerzubehör, Kleinteile. Werbung ins Altpapier (<a href="#pax-rechts">oberster Korb im PAX rechts</a>), Post in die Ablage.</td></tr>
 </tbody></table></div>
 <p class="small">Total: 4× 28×28, 4× 28×14, 4× 14×14 = 12 Boxen = 2 Sets. Die anderen 2 Sets gehen in Korpus D (Schlafzimmer).</p>
@@ -262,8 +291,8 @@
 <figcaption>1 · oben: 28+28+14 = 70 cm breit, 28 cm tief, Boxen hinten. Eine 14er-Box bleibt frei.</figcaption>
 </figure>
 <figure class="drawing">
-<svg viewBox="0 0 82 60" role="img" aria-labelledby="t-m2"><title id="t-m2">MALM Mitte: 4× 28×14 längs</title><rect class="korpus" x="6" y="8" width="70" height="40"/><rect class="inhalt" x="6" y="36" width="56" height="12"/><text class="lbl-klein" x="34" y="42" text-anchor="middle" dominant-baseline="central" style="fill:var(--muted)">vorne frei ca. 56×12</text><rect class="raus" x="64" y="9.5" width="10" height="37"/><text class="lbl-klein" x="69" y="28" text-anchor="middle" dominant-baseline="central" style="fill:var(--raus)" transform="rotate(-90 69 28)">Leiste raus</text><rect class="schublade neu" x="6.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="13" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="13" y="23.9" text-anchor="middle" dominant-baseline="central">A</text><rect class="schublade neu" x="20.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="27" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="27" y="23.9" text-anchor="middle" dominant-baseline="central">B</text><rect class="schublade neu" x="34.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="41" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="41" y="23.9" text-anchor="middle" dominant-baseline="central">C</text><rect class="schublade neu" x="48.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="55" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="55" y="23.9" text-anchor="middle" dominant-baseline="central">D</text><text class="lbl-klein" x="41.0" y="4.5" text-anchor="middle" dominant-baseline="central">innen ca. 70 (geschätzt)</text><text class="lbl-klein" x="3" y="28.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 3 28.0)">ca. 40</text><text class="lbl-klein" x="41.0" y="52.5" text-anchor="middle" dominant-baseline="central">vorne (Front)</text></svg>
-<figcaption>2 · Mitte: 4 Boxen längs (14 breit, 28 tief) = 56 cm, rechts 14 cm frei.</figcaption>
+<svg viewBox="0 0 82 60" role="img" aria-labelledby="t-m2"><title id="t-m2">MALM Mitte: 4× 28×14 längs</title><rect class="korpus" x="6" y="8" width="70" height="40"/><rect class="inhalt" x="6" y="36" width="56" height="12"/><text class="lbl-klein" x="34" y="42" text-anchor="middle" dominant-baseline="central" style="fill:var(--muted)">vorne frei ca. 56×12</text><rect class="inhalt" x="62" y="8.6" width="13.4" height="38.8"/><text class="lbl-klein" x="69" y="28" text-anchor="middle" dominant-baseline="central" style="fill:var(--muted)" transform="rotate(-90 69 28)">frei ca. 14×40</text><rect class="schublade neu" x="6.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="13" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="13" y="23.9" text-anchor="middle" dominant-baseline="central">A</text><rect class="schublade neu" x="20.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="27" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="27" y="23.9" text-anchor="middle" dominant-baseline="central">B</text><rect class="schublade neu" x="34.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="41" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="41" y="23.9" text-anchor="middle" dominant-baseline="central">C</text><rect class="schublade neu" x="48.3" y="8.3" width="13.4" height="27.4" rx="1"/><text class="lbl-klein" x="55" y="20.1" text-anchor="middle" dominant-baseline="central">Typ</text><text class="lbl-klein" x="55" y="23.9" text-anchor="middle" dominant-baseline="central">D</text><text class="lbl-klein" x="41.0" y="4.5" text-anchor="middle" dominant-baseline="central">innen ca. 70 (geschätzt)</text><text class="lbl-klein" x="3" y="28.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 3 28.0)">ca. 40</text><text class="lbl-klein" x="41.0" y="52.5" text-anchor="middle" dominant-baseline="central">vorne (Front)</text></svg>
+<figcaption>2 · Mitte: 4 Boxen längs (14 breit, 28 tief) = 56 cm, rechts 14 cm frei, z.B. für das weisse Netzteil.</figcaption>
 </figure>
 <figure class="drawing">
 <svg viewBox="0 0 82 60" role="img" aria-labelledby="t-m3"><title id="t-m3">MALM unten: 2× 28×28 und 2× 14×14</title><rect class="korpus" x="6" y="8" width="70" height="40"/><rect class="inhalt" x="6" y="36" width="70" height="12"/><text class="lbl-klein" x="41" y="42" text-anchor="middle" dominant-baseline="central" style="fill:var(--muted)">vorne frei ca. 70×12</text><rect class="schublade neu" x="6.3" y="8.3" width="27.4" height="27.4" rx="1"/><text class="lbl" x="20" y="19.7" text-anchor="middle" dominant-baseline="central">Drucker-</text><text class="lbl" x="20" y="24.3" text-anchor="middle" dominant-baseline="central">zubehör</text><text class="lbl-klein" x="32.7" y="33.6" text-anchor="end" dominant-baseline="central" style="fill:var(--neu);font-size:3.4px">28×28</text><rect class="schublade neu" x="34.3" y="8.3" width="27.4" height="27.4" rx="1"/><text class="lbl" x="48" y="19.7" text-anchor="middle" dominant-baseline="central">Scanner-</text><text class="lbl" x="48" y="24.3" text-anchor="middle" dominant-baseline="central">zubehör</text><text class="lbl-klein" x="60.7" y="33.6" text-anchor="end" dominant-baseline="central" style="fill:var(--neu);font-size:3.4px">28×28</text><rect class="schublade neu" x="62.3" y="8.3" width="13.4" height="13.4" rx="1"/><text class="lbl-klein" x="69" y="13.1" text-anchor="middle" dominant-baseline="central">Klein-</text><text class="lbl-klein" x="69" y="16.9" text-anchor="middle" dominant-baseline="central">teile</text><rect class="schublade neu" x="62.3" y="22.3" width="13.4" height="13.4" rx="1"/><text class="lbl-klein" x="69" y="27.1" text-anchor="middle" dominant-baseline="central">Klein-</text><text class="lbl-klein" x="69" y="30.9" text-anchor="middle" dominant-baseline="central">teile</text><text class="lbl-klein" x="41.0" y="4.5" text-anchor="middle" dominant-baseline="central">innen ca. 70 (geschätzt)</text><text class="lbl-klein" x="3" y="28.0" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 3 28.0)">ca. 40</text><text class="lbl-klein" x="41.0" y="52.5" text-anchor="middle" dominant-baseline="central">vorne (Front)</text></svg>
@@ -282,13 +311,46 @@
 
 <div class="photos">
 <a href="bilder/IMG_0789.jpg"><img src="bilder/klein/IMG_0789.jpg" alt="MALM, untere Schublade offen: Kabel und Werbung" loading="lazy"><span>IMG_0789</span></a>
-<a href="bilder/IMG_0790.jpg"><img src="bilder/klein/IMG_0790.jpg" alt="MALM, mittlere Schublade offen: Kabel und weisse Steckdosenleiste" loading="lazy"><span>IMG_0790</span></a>
+<a href="bilder/IMG_0790.jpg"><img src="bilder/klein/IMG_0790.jpg" alt="MALM, mittlere Schublade offen: Kabel und weisses Netzteil" loading="lazy"><span>IMG_0790</span></a>
 <a href="bilder/IMG_0791.jpg"><img src="bilder/klein/IMG_0791.jpg" alt="MALM, obere Schublade offen: Couverts, Papier, Brillentücher" loading="lazy"><span>IMG_0791</span></a>
 </div>
 </section>
 
+<section class="card" id="malm-oben">
+<h2>Oben auf der MALM <span class="badge offen">Vorschlag</span></h2>
+<p><strong>Kurzfazit:</strong> Es bleiben nur Drucker, Scanner und die Drahtablage als Posteingang. Die zwei angelehnten Bilder kommen an die Wand, Korb und Klappmeter ziehen um.</p>
+<ul class="legend">
+ <li><span class="swatch vorhanden"></span>bleibt</li>
+ <li><span class="swatch umgesetzt"></span>wird aufgehängt</li>
+ <li><span class="swatch raus"></span>kommt weg, Platz bleibt frei</li>
+</ul>
+<div class="cab-section">
+<figure class="drawing">
+<svg class="oben" viewBox="-25 -14 122 83" role="img" aria-labelledby="t-malmoben d-malmoben"><title id="t-malmoben">Oben auf der MALM, Vorschlag: Drucker links, Scanner in der Mitte, Drahtablage rechts</title><desc id="d-malmoben">Draufsicht, Kommodenplatte ca. 80×48 cm. Hinten die Wand mit dem aufgehängten Bild, rechts der PAX links.</desc><rect class="wandstueck" x="-25" y="-8" width="122" height="4"/><text class="lbl-klein" x="-24" y="-11" text-anchor="start" dominant-baseline="central">Wand</text><rect class="haengt" x="-20" y="-4" width="100" height="2.6"/><rect class="seite" x="80.6" y="-4" width="16" height="58"/><text class="lbl-klein" x="89" y="30" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 89 30)">PAX links</text><rect class="korpus" x="0" y="0" width="80" height="48"/><rect class="raus" x="26" y="4" width="31" height="12"/><text class="lbl-klein" x="41.5" y="10.3" text-anchor="middle" dominant-baseline="central">heute Korb</text><rect class="geraet" x="3" y="8" width="21" height="35" rx="1.5"/><rect class="schlitz" x="6" y="12" width="8" height="26" rx="1"/><rect class="geraet" x="26" y="27" width="30" height="17" rx="2"/><line class="schlitzlinie" x1="29" y1="41" x2="53" y2="41"/><rect class="draht" x="60" y="15" width="18.5" height="27"/><path class="drahtlinie" d="M60 21.7H78.5M60 28.5H78.5M60 35.2H78.5M69.2 15V42"/><path class="kabel" d="M73 7.5C66 8 62 12 58.5 19S48 22 46 27"/><path class="kabel" d="M73 4.5C60 0.5 30 0.5 18 8"/><circle class="geraet" cx="75.5" cy="6" r="3"/><circle class="nr-kreis" cx="14" cy="20" r="4.2"/><text class="nr-text" x="14" y="20">1</text><text class="lbl" x="14" y="30" text-anchor="middle" dominant-baseline="central">Drucker</text><circle class="nr-kreis" cx="32" cy="33" r="4.2"/><text class="nr-text" x="32" y="33">2</text><text class="lbl" x="37.5" y="33" text-anchor="start" dominant-baseline="central">Scanner</text><rect x="61" y="30.6" width="16.5" height="7" fill="#fff" opacity="0.9"/><circle class="nr-kreis" cx="69.2" cy="23.5" r="4.2"/><text class="nr-text" x="69.2" y="23.5">3</text><text class="lbl" x="69.2" y="34" text-anchor="middle" dominant-baseline="central">Ablage</text><circle class="nr-kreis" cx="66.5" cy="6" r="4.2"/><text class="nr-text" x="66.5" y="6">4</text><circle class="nr-kreis umgesetzt" cx="-12" cy="-2.7" r="4.2"/><text class="nr-text" x="-12" y="-2.7">5</text><text class="lbl-klein" x="-12" y="5" text-anchor="middle" dominant-baseline="central">Bild</text><text class="lbl-klein" x="40" y="51.8" text-anchor="middle" dominant-baseline="central">vorne (Schubladen)</text><g aria-hidden="true"><line class="massstab" x1="0" y1="57" x2="80" y2="57"/><line class="massstab" x1="0" y1="57" x2="0" y2="60"/><text class="massstab-text" x="0" y="63.5" text-anchor="middle" dominant-baseline="central">0</text><line class="massstab" x1="10" y1="57" x2="10" y2="58.5"/><line class="massstab" x1="20" y1="57" x2="20" y2="58.5"/><line class="massstab" x1="30" y1="57" x2="30" y2="58.5"/><line class="massstab" x1="40" y1="57" x2="40" y2="58.5"/><line class="massstab" x1="50" y1="57" x2="50" y2="60"/><text class="massstab-text" x="50" y="63.5" text-anchor="middle" dominant-baseline="central">50</text><line class="massstab" x1="60" y1="57" x2="60" y2="58.5"/><line class="massstab" x1="70" y1="57" x2="70" y2="58.5"/><line class="massstab" x1="80" y1="57" x2="80" y2="60"/><text class="massstab-text" x="80" y="63.5" text-anchor="middle" dominant-baseline="central">80</text></g></svg>
+<figcaption>Draufsicht, Vorschlag. 1 Einheit = 1 cm. Platte ca. 80×48, Geräte und Bild aus den Fotos geschätzt (IMG_0786, IMG_0789 bis IMG_0791). Gestrichelt grau: Kabel.</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th>Heute (Foto)</th><th>Vorschlag</th></tr></thead>
+<tbody>
+<tr><td class="nr">1</td><td>Drucker, links</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">2</td><td>Scanner, Mitte vorne</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">3</td><td>Drahtablage (kupfer), rechts</td><td><span class="badge vorhanden">bleibt</span> Nur Posteingang. «Zu erledigen» kommt in den <a href="#pax-rechts">PAX rechts</a>, Nr. 6.</td></tr>
+<tr><td class="nr">4</td><td>Weisser Mehrfachstecker an einer Verlängerung, hinten rechts</td><td><span class="badge vorhanden">bleibt</span> Vorläufig, nur für Drucker und Scanner. Nichts weiter einstecken, sichtbar und zugänglich lassen.</td></tr>
+<tr class="is-umgesetzt"><td class="nr">5</td><td>Breites Bild «goldene Bäume», hinten angelehnt</td><td><span class="badge umgesetzt">aufhängen</span> An derselben Wand über der MALM (<a href="#licht-deko">Bilder</a>).</td></tr>
+<tr class="is-umgesetzt"><td class="nr">–</td><td>Gerahmte Zeichnung, rechts an den PAX gelehnt</td><td><span class="badge umgesetzt">aufhängen</span> Wand über dem Schreibtisch (<a href="#schreibtisch-oben">Nr. 10</a>).</td></tr>
+<tr class="is-umgesetzt"><td class="nr">–</td><td>Seegraskorb mit Kabeln, hinten Mitte</td><td><span class="badge umgesetzt">umstellen</span> Leeren: häufige Ladekabel in die <a href="#malm">MALM Mitte</a>, der Rest in die <a href="#kabel">Kabelschublade</a>. Leerer Korb → <a href="wohnen-eingang.html#garderobe">Garderobenbank</a>, rechts hinten, als Ablagekorb. Länge messen; passt er nicht: Schreibtisch.</td></tr>
+<tr class="is-raus"><td class="nr">–</td><td>Klappmeter, auf dem Korb</td><td><span class="badge raus">wegräumen</span> Erst nach allen Messungen → <a href="#pax-links">PAX links</a>, untere Schublade (Nr. 6).</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="photos">
+<a href="bilder/IMG_0786.jpg"><img src="bilder/klein/IMG_0786.jpg" alt="MALM heute: Drucker, Scanner und Drahtablage, dahinter zwei angelehnte Bilder" loading="lazy"><span>IMG_0786 (heute)</span></a>
+</div>
+</section>
+
 <section class="card" id="schreibtisch">
-<h2>Schreibtisch, Bilder, TV-Karton</h2>
+<h2>Schreibtisch: Kabel, Bilder, TV-Karton</h2>
 <p><strong>Kurzfazit:</strong> Kabel bündeln, Steckdosenleiste unter die Platte, Bilder aufhängen. Der TV-Karton bleibt vorerst stehen.</p>
 <div class="grid grid-2">
 <div>
@@ -296,7 +358,8 @@
 <ul>
  <li>Kabel mit dem vorhandenen Klettband bündeln.</li>
  <li>Eine vorhandene Steckdosenleiste aus der Kabelschublade unter die Platte. <span class="badge offen">offen</span> Gibt es keine weitere: später eine kaufen, zusammen mit einer Kabelwanne. Die geplante Leiste an der Kücheninsel hängt evtl. an derselben Wandsteckdose: beide Leisten direkt in die Wand, keine in die andere. Vorhandene Leisten zuerst zählen und Insel und Schreibtisch getrennt zuteilen. → <a href="kueche.html#insel-strom">Küche</a></li>
- <li>Nicht die weisse Leiste aus der MALM nehmen: Die gehört zum alten TV, der später ins Schlafzimmer zieht.</li>
+ <li>Beim Zählen 1 Leiste für den alten TV reservieren, der später ins Schlafzimmer zieht. <span class="badge offen">offen</span> Leiste noch suchen (evtl. in der obersten MALM-Schublade, IMG_0791).</li>
+ <li>Was auf der Platte steht: <a href="#schreibtisch-oben">Auf dem Schreibtisch</a>.</li>
 </ul>
 <p class="small muted">Lage (IMG_0804): Schreibtisch am Fenster, davor der Bürostuhl, zum Raum hin die Rückseite der Kücheninsel. Vorne links die MALM mit dem Drucker und der TV-Karton.</p>
 </div>
@@ -304,6 +367,7 @@
 <h3>Bilder (IMG_0786)</h3>
 <ul>
  <li>Die angelehnten Bilder aufhängen, gegen Ende des Einräumens (mit der Leiter).</li>
+ <li>Welches Bild wohin kommt: <a href="#bilder">Bilder</a>.</li>
  <li>Die grosse Leiter erst danach in den <a href="keller.html#aus-wohnung">Keller</a>, und nur wenn es in der Wohnung einen Tritt gibt.</li>
 </ul>
 </div>
@@ -317,6 +381,71 @@
 <a href="bilder/IMG_0786.jpg"><img src="bilder/klein/IMG_0786.jpg" alt="Büro: MALM mit Drucker und Scanner, angelehnte Bilder, beide PAX, TV-Karton (geht zurück)" loading="lazy"><span>IMG_0786</span></a>
 <a href="bilder/IMG_0804.jpg"><img src="bilder/klein/IMG_0804.jpg" alt="Büro von der Küche aus: Schreibtisch am Fenster, Bürostuhl, TV-Karton (geht zurück), Drucker auf der MALM, Rückseite der Kücheninsel" loading="lazy"><span>IMG_0804</span></a>
 </div>
+</section>
+
+<section class="card" id="schreibtisch-oben">
+<h2>Auf dem Schreibtisch <span class="badge vorhanden">bleibt</span></h2>
+<p><strong>Kurzfazit:</strong> Die Arbeitsgeräte bleiben, wo sie sind. Zu tun: Kabel bündeln, Kleinkram wegräumen, zwei Bilder an die Wand darüber.</p>
+<ul class="legend">
+ <li><span class="swatch vorhanden"></span>bleibt</li>
+ <li><span class="swatch umgesetzt"></span>wird aufgehängt (Vorschlag)</li>
+</ul>
+<div class="cab-section">
+<figure class="drawing breit">
+<svg class="oben tisch" viewBox="-36 -16 206 148" role="img" aria-labelledby="t-tischoben d-tischoben"><title id="t-tischoben">Schreibtisch von oben: Monitor in der Mitte, Regallautsprecher links und rechts</title><desc id="d-tischoben">Draufsicht, Tischplatte ca. 160×80 cm. Hinten die Wand mit zwei aufgehängten Bildern, links das Fenster mit der Pflanze, rechts die Kücheninsel.</desc><rect class="wandstueck" x="-36" y="-9" width="206" height="5"/><rect class="fenster" x="-36" y="-4" width="4" height="124"/><text class="lbl-klein" x="170" y="-12" text-anchor="end" dominant-baseline="central">Wand</text><text class="lbl-klein" x="-27.5" y="74" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 -27.5 74)">Fenster</text><text class="lbl-klein" x="167" y="44" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 167 44)">Kücheninsel</text><rect class="haengt" x="4" y="-4" width="44" height="2.6"/><rect class="haengt" x="114" y="-4" width="44" height="2.6"/><circle class="stuhl" cx="66" cy="95" r="24"/><path class="lehne" d="M45 109A25.5 25.5 0 0 0 87 109"/><circle class="hocker" cx="133" cy="80" r="17"/><circle class="laub" cx="-15" cy="20" r="15"/><circle class="topf" cx="-15" cy="20" r="8"/><rect class="korpus" x="0" y="0" width="160" height="80"/><rect class="geraet" x="26" y="6" width="22" height="20" rx="1.5" transform="rotate(-14 37 16)"/><rect class="dunkel" x="8" y="36" width="30" height="4" rx="1" transform="rotate(-8 23 38)"/><rect class="geraet" x="17" y="33.5" width="12" height="9" rx="1" transform="rotate(-8 23 38)"/><rect class="geraet" x="68" y="8" width="24" height="18" rx="1.5"/><rect class="dunkel" x="50" y="15" width="60" height="5" rx="1"/><rect class="kabelhaufen" x="114" y="6" width="16" height="11" rx="3"/><rect class="geraet" x="110" y="25" width="18" height="13" rx="1"/><rect class="geraet" x="133" y="11" width="23" height="26" rx="1.5" transform="rotate(14 144 24)"/><rect class="dunkelhell" x="30" y="50" width="46" height="14" rx="1.5"/><rect class="dunkelhell" x="80" y="46" width="32" height="28" rx="1.5"/><ellipse class="dunkel" cx="118" cy="57" rx="4" ry="6"/><circle class="dunkel" cx="138" cy="49" r="5"/><rect class="dunkel" x="130" y="61" width="26" height="5" rx="1" transform="rotate(-8 143 63)"/><circle class="nr-kreis" cx="57" cy="17.5" r="5.2"/><text class="nr-text" x="57" y="17.5">1</text><text class="lbl" x="80" y="31.5" text-anchor="middle" dominant-baseline="central">Monitor</text><circle class="nr-kreis" cx="14" cy="27" r="5.2"/><text class="nr-text" x="14" y="27">2</text><circle class="nr-kreis" cx="37" cy="15.5" r="5.2"/><text class="nr-text" x="37" y="15.5">3</text><circle class="nr-kreis" cx="144.5" cy="24" r="5.2"/><text class="nr-text" x="144.5" y="24">3</text><circle class="nr-kreis" cx="119" cy="31.5" r="5.2"/><text class="nr-text" x="119" y="31.5">4</text><circle class="nr-kreis" cx="38" cy="57" r="5.2"/><text class="nr-text" x="38" y="57">5</text><text class="lbl" x="45.5" y="57" text-anchor="start" dominant-baseline="central">Tastatur</text><circle class="nr-kreis" cx="88" cy="54" r="5.2"/><text class="nr-text" x="88" y="54">6</text><text class="lbl" x="84" y="67" text-anchor="start" dominant-baseline="central">Matte</text><circle class="nr-kreis" cx="128.5" cy="49" r="5.2"/><text class="nr-text" x="128.5" y="49">7</text><circle class="nr-kreis" cx="143" cy="70.5" r="5.2"/><text class="nr-text" x="143" y="70.5">8</text><circle class="nr-kreis" cx="122" cy="11.5" r="5.2"/><text class="nr-text" x="122" y="11.5">9</text><circle class="nr-kreis umgesetzt" cx="136" cy="-6.5" r="5.2"/><text class="nr-text" x="136" y="-6.5">10</text><circle class="nr-kreis umgesetzt" cx="26" cy="-6.5" r="5.2"/><text class="nr-text" x="26" y="-6.5">11</text><circle class="nr-kreis" cx="66" cy="90" r="5.2"/><text class="nr-text" x="66" y="90">12</text><text class="lbl" x="66" y="101" text-anchor="middle" dominant-baseline="central">Stuhl</text><circle class="nr-kreis" cx="133" cy="89" r="5.2"/><text class="nr-text" x="133" y="89">13</text><text class="lbl" x="133" y="103" text-anchor="middle" dominant-baseline="central">Hocker</text><circle class="nr-kreis" cx="-15" cy="20" r="5.2"/><text class="nr-text" x="-15" y="20">14</text><text class="lbl-klein" x="-15" y="41" text-anchor="middle" dominant-baseline="central">Pflanze</text><g aria-hidden="true"><line class="massstab" x1="0" y1="121" x2="160" y2="121"/><line class="massstab" x1="0" y1="121" x2="0" y2="124"/><text class="massstab-text" x="0" y="127.5" text-anchor="middle" dominant-baseline="central">0</text><line class="massstab" x1="10" y1="121" x2="10" y2="122.5"/><line class="massstab" x1="20" y1="121" x2="20" y2="122.5"/><line class="massstab" x1="30" y1="121" x2="30" y2="122.5"/><line class="massstab" x1="40" y1="121" x2="40" y2="122.5"/><line class="massstab" x1="50" y1="121" x2="50" y2="124"/><text class="massstab-text" x="50" y="127.5" text-anchor="middle" dominant-baseline="central">50</text><line class="massstab" x1="60" y1="121" x2="60" y2="122.5"/><line class="massstab" x1="70" y1="121" x2="70" y2="122.5"/><line class="massstab" x1="80" y1="121" x2="80" y2="122.5"/><line class="massstab" x1="90" y1="121" x2="90" y2="122.5"/><line class="massstab" x1="100" y1="121" x2="100" y2="124"/><text class="massstab-text" x="100" y="127.5" text-anchor="middle" dominant-baseline="central">100</text><line class="massstab" x1="110" y1="121" x2="110" y2="122.5"/><line class="massstab" x1="120" y1="121" x2="120" y2="122.5"/><line class="massstab" x1="130" y1="121" x2="130" y2="122.5"/><line class="massstab" x1="140" y1="121" x2="140" y2="122.5"/><line class="massstab" x1="150" y1="121" x2="150" y2="122.5"/><line class="massstab" x1="160" y1="121" x2="160" y2="124"/><text class="massstab-text" x="160" y="127.5" text-anchor="middle" dominant-baseline="central">160</text></g></svg>
+<figcaption>Draufsicht, 1 Einheit = 1 cm. Tisch ca. 160×80 und alle Lagen aus den Fotos geschätzt (IMG_0767, IMG_0804). Nr. 10 und 11 sind ein Vorschlag.</figcaption>
+</figure>
+<div>
+<div class="table-wrap"><table>
+<thead><tr><th class="nr">Nr</th><th>Was</th><th>Plan</th></tr></thead>
+<tbody>
+<tr><td class="nr">1</td><td>Monitor, hinten Mitte</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">2</td><td>Arbeitsgerät im Ständer, links</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">3</td><td>2 Regallautsprecher, links hinten und rechts</td><td><span class="badge vorhanden">bleibt</span> Überlange Kabel bündeln.</td></tr>
+<tr><td class="nr">4</td><td>Kleiner Verstärker, rechts vom Monitor</td><td><span class="badge vorhanden">bleibt</span> Nichts darauflegen.</td></tr>
+<tr><td class="nr">5</td><td>Tastatur</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">6</td><td>Matte mit Maus</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">7</td><td>1 Untersetzer</td><td><span class="badge vorhanden">bleibt</span> Die übrigen kommen in die <a href="kueche.html#insel-vorne">Insel</a>, rechts unten.</td></tr>
+<tr><td class="nr">8</td><td>Arbeitsgerät, aufgestellt, vorne rechts (IMG_0804)</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">9</td><td>Kabel und Netzteile, hinten rechts</td><td><span class="badge vorhanden">bleibt</span> Mit Klettband bündeln (<a href="#schreibtisch">Kabel</a>).</td></tr>
+<tr class="is-umgesetzt"><td class="nr">10</td><td>Gerahmte Zeichnung, heute auf der MALM</td><td><span class="badge umgesetzt">aufhängen</span> <span class="badge offen">Vorschlag</span> Wand rechts vom Monitor.</td></tr>
+<tr class="is-umgesetzt"><td class="nr">11</td><td>Fotorahmen, heute auf der <a class="nowrap" href="kueche.html#insel-oben">Insel</a></td><td><span class="badge umgesetzt">aufhängen</span> <span class="badge offen">Vorschlag</span> Wand links vom Monitor, weg von Fett und Hitze.</td></tr>
+<tr><td class="nr">12</td><td>Bürostuhl</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">13</td><td>Grüner Hocker, unter dem Tisch</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td class="nr">14</td><td>Grosse Pflanze, Fensterecke</td><td><span class="badge vorhanden">bleibt</span> (<a href="#licht-deko">Details</a>)</td></tr>
+<tr class="is-raus"><td class="nr">–</td><td>Stift, Tuch, Kleinteile, hinten links</td><td><span class="badge raus">wegräumen</span> <span class="badge offen">Vorschlag</span> Stift in die <a href="#malm">MALM oben</a>, den Rest ansehen und entsorgen.</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="card" id="licht-deko">
+<h2>Licht, Pflanze, Bilder</h2>
+<p><strong>Kurzfazit:</strong> Licht, Pflanze und Vorhänge bleiben. Drei Bilder werden aufgehängt. Neu gekauft wird nichts.</p>
+<h3>Licht, Pflanze, Vorhänge</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Was, wo</th><th>Plan</th></tr></thead>
+<tbody>
+<tr><td>Runde Deckenleuchte</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+<tr><td>Indirekte Leuchte auf dem PAX rechts, etwa in der Mitte (IMG_0788)</td><td><span class="badge vorhanden">bleibt</span> Schrankdach frei lassen: nichts darauf oder daneben lagern.</td></tr>
+<tr><td>Grosse Pflanze (vermutlich Geigenfeige) in der Fensterecke beim Schreibtisch</td><td><span class="badge vorhanden">bleibt</span> <span class="badge offen">Vorschlag</span> Braune Blätter entfernen, Kabel weg vom Topf (Giesswasser).</td></tr>
+<tr><td>Weisse Vorhänge</td><td><span class="badge vorhanden">bleibt</span></td></tr>
+</tbody></table></div>
+<h3 id="bilder">Bilder <span class="badge offen">Vorschlag</span></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Bild</th><th>Heute</th><th>Neu</th></tr></thead>
+<tbody>
+<tr><td>«Goldene Bäume», ca. 100 breit</td><td>auf der MALM angelehnt</td><td><span class="badge umgesetzt">aufhängen</span> Wand über der MALM. Unterkante so hoch, dass die Klappen von Drucker und Scanner ganz aufgehen.</td></tr>
+<tr><td>Gerahmte Zeichnung, hochkant</td><td>auf der MALM, am PAX angelehnt</td><td><span class="badge umgesetzt">aufhängen</span> Wand über dem Schreibtisch.</td></tr>
+<tr><td>Fotorahmen</td><td>auf der Kücheninsel, am Kochfeld</td><td><span class="badge umgesetzt">aufhängen</span> Wand beim Schreibtisch.</td></tr>
+</tbody></table></div>
+<div class="callout">
+<ul class="todo">
+ <li><span class="verb">Entscheiden:</span> Stimmen die Plätze, und darf gebohrt werden? Alle Bilder der Wohnung: <a href="einrichtung.html#bilder">Geräte, Licht &amp; Deko</a></li>
+ <li><span class="verb">Beachten:</span> nicht in die Seitenwand des PAX und nicht in die senkrechte Fuge links über der MALM bohren (IMG_0786).</li>
+</ul>
+</div>
+<p class="small">Im Büro spielen die 2 Regallautsprecher am Schreibtisch. Wo die übrigen Lautsprecher der Wohnung stehen: <a href="einrichtung.html#lautsprecher">Geräte, Licht &amp; Deko</a>.</p>
 </section>
 
 <footer class="page-foot">Stand Dezember 2026 · Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>

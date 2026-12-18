@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geräte, Licht &amp; Deko – Wohnung einrichten</title>
+<meta name="description" content="Was ausserhalb der Schränke steht: Lautsprecher, Licht, Pflanzen, Bilder, freistehende Geräte und was auf welcher Oberfläche bleibt. Mit Plan und Fotos.">
+<meta property="og:title" content="Geräte, Licht &amp; Deko – Wohnung einrichten">
+<meta property="og:description" content="Lautsprecher, Licht, Pflanzen, Bilder und Oberflächen: was wo steht und hängt.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Plan: Geometrie und Wischen wie auf der Übersicht */
+  figure.drawing .plan-scroll svg { min-width: 960px; max-height: none; }
+  @media (min-width: 1000px) { figure.drawing .plan-scroll svg { min-width: 0; } .wisch-hinweis { display: none; } }
+  .gr-wand { fill: #3a3a3a; }
+  .gr-raum, .gr-luecke { fill: #fff; }
+  .gr-balkon { fill: #f1efe9; stroke: #8c8c8c; stroke-width: 2; }
+  .gr-fenster { fill: #cfe3f3; stroke: #7fa6c4; stroke-width: 1; }
+  .gr-zone { stroke: #b9b5ab; stroke-width: 2; stroke-dasharray: 8 6; fill: none; }
+  .gr-moebel > * { fill: #f6f5f2; stroke: #b5b1a8; stroke-width: 1.5; }
+  .gr-moebel > .dunkel { fill: #6b6b6b; }
+  .gr-moebel > .tv { fill: #2b2d30; }
+  .gr-name { font-size: 24px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+  .gr-l { font-size: 16px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+
+  /* Marker: T Kreis, L Quadrat, P Blatt, B Rahmen */
+  .mk { stroke: #fff; stroke-width: 2; }
+  .mk.t { fill: #5e35b1; }
+  .mk.l { fill: #ffd24a; stroke: #6b4e00; }
+  .mk.p { fill: #00695c; }
+  .mk.b { fill: #8d3a1f; }
+  .mk-in { fill: none; stroke: #fff; stroke-width: 1.2; }
+  .mk-t { font-size: 17px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+  .mk-t.l { fill: #3a2a00; }
+  .mk.neu-ort, .mk.offen { fill: #fff; stroke-width: 3; stroke-dasharray: 6 4; }
+  .mk-in.neu-ort, .mk-in.offen, .mk-in.heute { stroke: none; }
+  .mk.neu-ort.b { stroke: #8d3a1f; } .mk-t.neu-ort.b { fill: #8d3a1f; }
+  .mk.offen { fill: var(--offen-bg); stroke: var(--offen); }
+  .mk-t.offen { fill: var(--offen-text); }
+  .mk.heute { fill: #e4e2dc; stroke: #77736a; stroke-width: 1.5; }
+  .mk-t.heute { fill: #55524b; }
+  #plan-svg a:hover .mk, #plan-svg a:focus .mk { stroke: var(--umgesetzt); stroke-width: 5; stroke-dasharray: none; }
+  svg.mini { width: 34px; height: 30px; display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+  .legend svg.mini { width: 28px; height: 25px; }
+  tr:target > * { background: #fff6c9; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* Tabellen: auf dem Handy wird jede Zeile ein Block */
+  table.stapel th.kopf { font-size: 15px; color: var(--ink); font-weight: 600; overflow-wrap: break-word; }
+  table.stapel td.nr, table.stapel th.nr { width: 46px; }
+  table.stapel td a, table.stapel th.kopf a { padding-block: 6px; }
+  table.stapel td[data-l="Status"] .badge { white-space: nowrap; }
+  table.ober th.kopf { width: 24%; }
+  table.ger th.kopf { width: 34%; }
+  @media (max-width: 700px) {
+    table.stapel, table.stapel tbody { display: block; }
+    table.stapel thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table.stapel tr { display: grid; grid-template-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); padding: 10px 0; }
+    table.stapel tr:has(> td.nr) { grid-template-columns: 42px minmax(0, 1fr); }
+    table.stapel tr > * { display: block; border: 0; padding: 0; }
+    table.stapel tr:has(> td.nr) > * { grid-column: 2; }
+    table.stapel tr > td.nr { grid-column: 1; grid-row: 1 / span 5; width: auto; text-align: left; }
+    table.stapel th.kopf { width: auto; padding-bottom: 2px; }
+    table.stapel td[data-l] { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: 6px; padding: 3px 0; }
+    table.stapel td.leer[data-l], table.stapel td[data-l="Status"]::before { display: none; }
+    table.stapel td[data-l="Status"] { display: block; }
+    table.stapel td[data-l]::before { content: attr(data-l); font-size: 13px; line-height: 1.65; color: var(--muted); }
+  }
+  ol.fragen { padding-left: 1.5em; margin: 6px 0; }
+  ol.fragen li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  ol.fragen li::marker { font-weight: 700; color: var(--offen-text); }
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="Seiten"><ul>
+ <li><a href="index.html">Übersicht</a></li>
+ <li><a href="einrichtung.html" aria-current="page">Geräte, Licht &amp; Deko</a></li>
+ <li><a href="buero.html">Büro</a></li>
+ <li><a href="schlafzimmer.html">Schlafzimmer</a></li>
+ <li><a href="kueche.html">Küche</a></li>
+ <li><a href="wohnen-eingang.html">Wohnen &amp; Eingang</a></li>
+ <li><a href="bad-wc.html">Bad &amp; WC</a></li>
+ <li><a href="umbau-skubb.html">Umbau &amp; SKUBB</a></li>
+ <li><a href="keller.html">Keller</a></li>
+</ul></nav>
+<main>
+<h1>Geräte, Licht &amp; Deko</h1>
+<p class="lead">Alles, was nicht in einem Schrank liegt, quer durch die Wohnung: wo Lautsprecher, Lampen, Pflanzen und Bilder sind und was auf welcher Oberfläche stehen bleibt. Es wird nichts gekauft.</p>
+<p class="lesehilfe">So lesen: «Heute» = Stand der Fotos. «Vorschlag» = noch nicht entschieden. <span class="badge vorhanden">bleibt</span> <span class="badge umgesetzt">umstellen</span> <span class="badge umgesetzt">aufhängen</span> <span class="badge raus">wegräumen</span> <span class="badge offen">offen</span> sagen, was zu tun ist. Fachbegriffe erklärt das <a href="index.html#glossar">Glossar</a>.</p>
+
+<div class="callout" id="zuerst">
+<h2>Zuerst erledigen</h2>
+<ul class="todo">
+<li><span class="verb">Wegräumen:</span> alles, was nicht auf die <a href="#oberflaechen">Oberflächen</a> gehört.</li>
+<li><span class="verb">Umstellen:</span> Fotorahmen weg vom Kochfeld, Luftreiniger vom Rudersitz.</li>
+<li><span class="verb">Entscheiden:</span> Plätze der <a href="#bilder">Bilder</a> und der <a href="#p3">Grünlilie</a>, bevor gebohrt wird und der alte TV umzieht.</li>
+</ul>
+</div>
+
+<ul class="toc" aria-label="Sprungmarken">
+<li><a href="#plan">Plan</a></li>
+<li><a href="#lautsprecher">Lautsprecher</a></li>
+<li><a href="#oberflaechen">Oberflächen</a></li>
+<li><a href="#licht">Licht</a></li>
+<li><a href="#pflanzen">Pflanzen</a></li>
+<li><a href="#bilder">Bilder</a></li>
+<li><a href="#geraete">Geräte</a></li>
+<li><a href="#offen">Offene Fragen</a></li>
+</ul>
+
+<section class="card" id="plan">
+<h2>Plan: was wo steht und hängt</h2>
+<p><strong>Kurzfazit:</strong> Lautsprecher und Lampen bleiben am Platz (offen nur das farbige Licht hinter dem TV). Umziehen sollen die Grünlilie, ein Kunst-Lavendel und 5 Bilder bzw. Bildergruppen. Marker antippen springt zur Zeile in der Tabelle.</p>
+<ul class="legend">
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T</text></svg>Lautsprecher</li>
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L</text></svg>Licht</li>
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P</text></svg>Pflanze</li>
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B</text></svg>Bild, Wandschmuck</li>
+</ul>
+<ul class="legend">
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B</text></svg>farbig: ist schon dort</li>
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b heute" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b heute" x="-19" y="-13" width="38" height="26"/><text class="mk-t b heute" x="0" y=".5">B</text></svg>grau: heute, zieht um</li>
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b neu-ort" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b neu-ort" x="-19" y="-13" width="38" height="26"/><text class="mk-t b neu-ort" x="0" y=".5">B</text></svg>gestrichelt: Vorschlag</li>
+<li><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p offen" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p offen" x="0" y=".5">P</text></svg>orange: offen</li>
+</ul>
+<figure class="drawing">
+<p class="wisch-hinweis">Plan seitlich wischen → rechts: Wohnen, Bad, Schlafzimmer</p>
+<div class="plan-scroll">
+<svg id="plan-svg" viewBox="190 70 1310 1000" role="group" aria-labelledby="pl-titel pl-desc">
+<title id="pl-titel">Grundriss mit nummerierten Markern für Lautsprecher, Licht, Pflanzen und Bilder</title>
+<desc id="pl-desc">Schematischer Grundriss. T = Lautsprecher (Kreis), L = Licht (Quadrat), P = Pflanze (Blatt), B = Bild oder Wandschmuck (Rahmen). Jeder Marker führt zur Zeile in der passenden Tabelle.</desc>
+<polygon class="gr-wand" points="200,90 1455,90 1455,330 1490,330 1490,1032 1045,1032 1045,645 655,645 655,1050 200,1050"/>
+<polygon class="gr-raum" points="445,115 1120,115 1120,640 612,640 612,1020 228,1020 228,392 580,392 580,455 598,455 598,372 445,372"/>
+<rect class="gr-raum" x="228" y="115" width="204" height="257"/>
+<rect class="gr-raum" x="1125" y="115" width="307" height="207"/>
+<polygon class="gr-raum" points="1135,335 1440,335 1440,990 1080,990 1080,645 1135,645"/>
+<rect class="gr-balkon" x="655" y="645" width="390" height="387"/>
+<path class="gr-zone" d="M640 178V372 M612 455V640 M228 700H612"/>
+<rect class="gr-luecke" x="468" y="88" width="100" height="29"/>
+<rect class="gr-luecke" x="430" y="208" width="17" height="85"/>
+<rect class="gr-luecke" x="1118" y="522" width="19" height="86"/>
+<rect class="gr-luecke" x="1242" y="320" width="86" height="17"/>
+<rect class="gr-fenster" x="290" y="1022" width="235" height="26"/>
+<rect class="gr-fenster" x="1160" y="992" width="230" height="38"/>
+<rect class="gr-fenster" x="680" y="637" width="165" height="7"/>
+<rect class="gr-fenster" x="845" y="642" width="165" height="7"/>
+
+<g class="gr-moebel" aria-hidden="true">
+<rect x="262" y="122" width="36" height="52" rx="14"/><rect x="330" y="122" width="68" height="62"/>
+<rect x="232" y="305" width="136" height="64"/><rect x="370" y="305" width="58" height="64"/>
+<rect x="455" y="312" width="138" height="58"/>
+<rect x="232" y="394" width="211" height="62"/><rect x="355" y="418" width="44" height="30" rx="3"/><rect x="447" y="394" width="131" height="59"/>
+<rect x="240" y="578" width="210" height="102"/><rect x="284" y="584" width="86" height="56" class="dunkel"/>
+<rect x="556" y="706" width="54" height="88"/><rect x="548" y="798" width="62" height="106"/><rect x="548" y="907" width="62" height="108"/>
+<rect x="232" y="800" width="78" height="165"/>
+<rect x="590" y="118" width="77" height="30"/><rect x="630" y="178" width="45" height="48" rx="7"/><rect x="630" y="268" width="45" height="48" rx="7"/>
+<rect x="680" y="135" width="110" height="242" rx="8"/><path d="M797 125H905V330H985V433H797Z"/><rect x="797" y="125" width="18" height="308"/>
+<circle cx="958" cy="172" r="22"/><circle cx="862" cy="480" r="22"/><rect x="1082" y="188" width="36" height="40" rx="5"/>
+<rect x="1074" y="255" width="44" height="132"/><rect x="1100" y="244" width="6" height="154" rx="2" class="tv"/>
+<rect x="1137" y="337" width="55" height="64"/><rect x="1376" y="340" width="62" height="275"/><rect x="1084" y="660" width="43" height="162"/>
+<rect x="1392" y="622" width="44" height="44"/><rect x="1220" y="678" width="218" height="154"/><rect x="1428" y="672" width="10" height="166"/>
+<rect x="1135" y="901" width="270" height="66" rx="6"/>
+<rect x="1150" y="143" width="52" height="38" rx="14"/><rect x="1139" y="206" width="10" height="98"/><rect x="1150" y="212" width="48" height="86" rx="4"/>
+<rect x="1337" y="118" width="95" height="200"/>
+</g>
+
+<g aria-hidden="true">
+<text class="gr-name" x="330" y="252" style="font-size:20px">WC / Wirtschaftsr.</text>
+<text class="gr-name" x="542" y="240" style="font-size:22px">Eingang</text>
+<text class="gr-name" x="500" y="530">Küche</text>
+<text class="gr-name" x="435" y="765">Büro</text>
+<text class="gr-name" x="985" y="545" style="font-size:28px">Wohnen</text>
+<text class="gr-name" x="1262" y="560">Schlafzimmer</text>
+<text class="gr-name" x="1250" y="142" style="font-size:20px">Dusche / WC</text>
+<text class="gr-name" x="850" y="830">Balkon</text>
+<text class="gr-l" x="518" y="188">Wohnungstür</text>
+<text class="gr-l" x="524" y="341">Garderobe</text>
+<text class="gr-l" x="292" y="434">Arbeitsplatte</text>
+<text class="gr-l" x="512" y="424">Hochschränke</text>
+<text class="gr-l" x="390" y="662">Kücheninsel</text>
+<text class="gr-l" x="327" y="612" style="fill:#fff">Kochfeld</text>
+<text class="gr-l" x="546" y="728" style="text-anchor:end">MALM</text>
+<text class="gr-l" x="579" y="842">PAX</text><text class="gr-l" x="579" y="862">links</text>
+<text class="gr-l" x="579" y="925">rechts</text>
+<text class="gr-l" x="299" y="885" transform="rotate(-90 299 885)">Schreibtisch</text>
+<text class="gr-l" x="628" y="163">Schuhregal</text>
+<text class="gr-l" x="728" y="256" transform="rotate(-90 728 256)">Esstisch</text>
+<text class="gr-l" x="866" y="340">Ecksofa</text>
+<text class="gr-l" x="1072" y="208" style="text-anchor:end">Saugroboter</text>
+<text class="gr-l" x="1064" y="282" style="text-anchor:end">Sideboard, TV</text>
+<text class="gr-l" x="1146" y="420" style="text-anchor:start">weisser PAX</text>
+<text class="gr-l" x="1407" y="478" transform="rotate(-90 1407 478)">PAX-Wand A–D</text>
+<text class="gr-l" x="1105" y="722" transform="rotate(-90 1105 722)">KALLAX</text>
+<text class="gr-l" x="1382" y="645" style="text-anchor:end">Nachttisch</text>
+<text class="gr-l" x="1300" y="722">Bett</text>
+<text class="gr-l" x="1270" y="934">Rudergerät</text>
+<text class="gr-l" x="1384" y="200">Dusche</text>
+<text class="gr-l" x="1206" y="250" style="text-anchor:start">Spiegelschrank</text>
+<text class="gr-l" x="762" y="664">schiebt</text><text class="gr-l" x="927" y="680">fest</text>
+</g>
+
+<a href="#t1" aria-label="T1: Lautsprecher (gross), Arbeitsplatte rechts neben der Spüle"><title>T1: Lautsprecher (gross), Arbeitsplatte rechts neben der Spüle</title><circle class="mk t" cx="423" cy="434" r="20"/><text class="mk-t t " x="423" y="434.5">T1</text></a>
+<a href="#t2" aria-label="T2: kleiner Lautsprecher, Esstisch hintere Ecke"><title>T2: kleiner Lautsprecher, Esstisch hintere Ecke</title><circle class="mk t" cx="770" cy="158" r="20"/><text class="mk-t t " x="770" y="158.5">T2</text></a>
+<a href="#t3" aria-label="T3: kleiner Lautsprecher, Nachttisch"><title>T3: kleiner Lautsprecher, Nachttisch</title><circle class="mk t" cx="1414" cy="641" r="20"/><text class="mk-t t " x="1414" y="641.5">T3</text></a>
+<a href="#t4" aria-label="T4: kleiner Lautsprecher, oben auf dem Spiegelschrank rechts"><title>T4: kleiner Lautsprecher, oben auf dem Spiegelschrank rechts</title><circle class="mk t" cx="1146" cy="214" r="20"/><text class="mk-t t " x="1146" y="214.5">T4</text></a>
+<a href="#t5" aria-label="T5: Soundbar auf dem Sideboard"><title>T5: Soundbar auf dem Sideboard</title><circle class="mk t" cx="1096" cy="318" r="20"/><text class="mk-t t " x="1096" y="318.5">T5</text></a>
+<a href="#t6" aria-label="T6: Regallautsprecher auf dem Schreibtisch, rechts"><title>T6: Regallautsprecher auf dem Schreibtisch, rechts</title><circle class="mk t" cx="262" cy="826" r="20"/><text class="mk-t t " x="262" y="826.5">T6</text></a>
+<a href="#t6" aria-label="T6: Regallautsprecher auf dem Schreibtisch, links"><title>T6: Regallautsprecher auf dem Schreibtisch, links</title><circle class="mk t" cx="262" cy="942" r="20"/><text class="mk-t t " x="262" y="942.5">T6</text></a>
+
+<a href="#l1" aria-label="L1: Deckenspots Küche"><title>L1: Deckenspots Küche</title><rect class="mk l" x="321" y="530" width="38" height="36" rx="3"/><text class="mk-t l " x="340" y="548.5">L1</text></a>
+<a href="#l2" aria-label="L2: Deckenspot Eingang"><title>L2: Deckenspot Eingang</title><rect class="mk l" x="499" y="132" width="38" height="36" rx="3"/><text class="mk-t l " x="518" y="150.5">L2</text></a>
+<a href="#l3" aria-label="L3: Ring-Deckenlampe Wohnen"><title>L3: Ring-Deckenlampe Wohnen</title><rect class="mk l" x="831" y="217" width="38" height="36" rx="3"/><text class="mk-t l " x="850" y="235.5">L3</text></a>
+<a href="#l4" aria-label="L4: Stehlampe mit 3 Spots"><title>L4: Stehlampe mit 3 Spots</title><rect class="mk l" x="1075" y="128" width="38" height="36" rx="3"/><text class="mk-t l " x="1094" y="146.5">L4</text></a>
+<a href="#l5" aria-label="L5: farbiges Licht hinter dem TV"><title>L5: farbiges Licht hinter dem TV</title><rect class="mk l offen" x="1087" y="366" width="38" height="36" rx="3"/><text class="mk-t l offen" x="1106" y="384.5">L5</text></a>
+<a href="#l6" aria-label="L6: runde Deckenleuchte Büro"><title>L6: runde Deckenleuchte Büro</title><rect class="mk l" x="411" y="862" width="38" height="36" rx="3"/><text class="mk-t l " x="430" y="880.5">L6</text></a>
+<a href="#l7" aria-label="L7: Leuchte auf dem PAX rechts"><title>L7: Leuchte auf dem PAX rechts</title><rect class="mk l" x="560" y="946" width="38" height="36" rx="3"/><text class="mk-t l " x="579" y="964.5">L7</text></a>
+<a href="#l8" aria-label="L8: Deckenspots vor der PAX-Wand"><title>L8: Deckenspots vor der PAX-Wand</title><rect class="mk l" x="1266" y="382" width="38" height="36" rx="3"/><text class="mk-t l " x="1285" y="400.5">L8</text></a>
+<a href="#l9" aria-label="L9: Deckenleuchte mit Federschirm"><title>L9: Deckenleuchte mit Federschirm</title><rect class="mk l" x="1271" y="767" width="38" height="36" rx="3"/><text class="mk-t l " x="1290" y="785.5">L9</text></a>
+<a href="#l10" aria-label="L10: Stableuchte neben dem Kopfteil"><title>L10: Stableuchte neben dem Kopfteil</title><rect class="mk l" x="1403" y="846" width="38" height="36" rx="3"/><text class="mk-t l " x="1422" y="864.5">L10</text></a>
+<a href="#l11" aria-label="L11: Leuchte über dem Spiegelschrank"><title>L11: Leuchte über dem Spiegelschrank</title><rect class="mk l" x="1127" y="270" width="38" height="36" rx="3"/><text class="mk-t l " x="1146" y="288.5">L11</text></a>
+
+<a href="#p1" aria-label="P1: Orangenbäumchen"><title>P1: Orangenbäumchen</title><path class="mk p" d="M1076 427H1098A18 18 0 0 1 1116 445V467H1094A18 18 0 0 1 1076 449Z"/><text class="mk-t p " x="1096" y="447.5">P1</text></a>
+<a href="#p2" aria-label="P2: grosse Blattpflanze am freien Tischende"><title>P2: grosse Blattpflanze am freien Tischende</title><path class="mk p" d="M715 388H737A18 18 0 0 1 755 406V428H733A18 18 0 0 1 715 410Z"/><text class="mk-t p " x="735" y="408.5">P2</text></a>
+<a href="#p3" aria-label="P3: Grünlilie, heute auf dem KALLAX"><title>P3: Grünlilie, heute auf dem KALLAX</title><path class="mk p heute" d="M1085 774H1107A18 18 0 0 1 1125 792V814H1103A18 18 0 0 1 1085 796Z"/><text class="mk-t p heute" x="1105" y="794.5">P3</text></a>
+<a href="#p3" aria-label="P3: Grünlilie, Vorschlag am festen Teil des Balkonfensters"><title>P3: Grünlilie, Vorschlag am festen Teil des Balkonfensters</title><path class="mk p offen" d="M950 592H972A18 18 0 0 1 990 610V632H968A18 18 0 0 1 950 614Z"/><text class="mk-t p offen" x="970" y="612.5">P3</text></a>
+<a href="#p4" aria-label="P4: grosse Pflanze in der Fensterecke"><title>P4: grosse Pflanze in der Fensterecke</title><path class="mk p" d="M234 974H256A18 18 0 0 1 274 992V1014H252A18 18 0 0 1 234 996Z"/><text class="mk-t p " x="254" y="994.5">P4</text></a>
+<a href="#p5" aria-label="P5: 2 Kunst-Lavendel auf der Insel"><title>P5: 2 Kunst-Lavendel auf der Insel</title><path class="mk p" d="M238 638H260A18 18 0 0 1 278 656V678H256A18 18 0 0 1 238 660Z"/><text class="mk-t p " x="258" y="658.5">P5</text></a>
+<a href="#p6" aria-label="P6: Topf mit Gras auf dem Balkon"><title>P6: Topf mit Gras auf dem Balkon</title><path class="mk p" d="M810 982H832A18 18 0 0 1 850 1000V1022H828A18 18 0 0 1 810 1004Z"/><text class="mk-t p " x="830" y="1002.5">P6</text></a>
+
+<a href="#b1" aria-label="B1: Bild Hirsch, Vorschlag über der Stirnseite des Esstischs"><title>B1: Bild Hirsch, Vorschlag über der Stirnseite des Esstischs</title><rect class="mk b neu-ort" x="689" y="95" width="46" height="34"/><rect class="mk-in b neu-ort" x="693" y="99" width="38" height="26"/><text class="mk-t b neu-ort" x="712" y="112.5">B1</text></a>
+<a href="#b2" aria-label="B2: Bild goldene Bäume, Vorschlag über der MALM"><title>B2: Bild goldene Bäume, Vorschlag über der MALM</title><rect class="mk b neu-ort" x="573" y="727" width="46" height="34"/><rect class="mk-in b neu-ort" x="577" y="731" width="38" height="26"/><text class="mk-t b neu-ort" x="596" y="744.5">B2</text></a>
+<a href="#b3" aria-label="B3: Zeichnung, heute auf der MALM"><title>B3: Zeichnung, heute auf der MALM</title><rect class="mk b heute" x="557" y="767" width="46" height="34"/><rect class="mk-in b heute" x="561" y="771" width="38" height="26"/><text class="mk-t b heute" x="580" y="784.5">B3</text></a>
+<a href="#b3" aria-label="B3: Zeichnung, Vorschlag über dem Schreibtisch"><title>B3: Zeichnung, Vorschlag über dem Schreibtisch</title><rect class="mk b neu-ort" x="213" y="849" width="46" height="34"/><rect class="mk-in b neu-ort" x="217" y="853" width="38" height="26"/><text class="mk-t b neu-ort" x="236" y="866.5">B3</text></a>
+<a href="#b4" aria-label="B4: Fotorahmen, heute am Kochfeld"><title>B4: Fotorahmen, heute am Kochfeld</title><rect class="mk b heute" x="235" y="589" width="46" height="34"/><rect class="mk-in b heute" x="239" y="593" width="38" height="26"/><text class="mk-t b heute" x="258" y="606.5">B4</text></a>
+<a href="#b4" aria-label="B4: Fotorahmen, Vorschlag Wand beim Schreibtisch"><title>B4: Fotorahmen, Vorschlag Wand beim Schreibtisch</title><rect class="mk b neu-ort" x="213" y="887" width="46" height="34"/><rect class="mk-in b neu-ort" x="217" y="891" width="38" height="26"/><text class="mk-t b neu-ort" x="236" y="904.5">B4</text></a>
+<a href="#b5" aria-label="B5: Rahmengruppe, heute am Boden"><title>B5: Rahmengruppe, heute am Boden</title><rect class="mk b heute" x="1083" y="833" width="46" height="34"/><rect class="mk-in b heute" x="1087" y="837" width="38" height="26"/><text class="mk-t b heute" x="1106" y="850.5">B5</text></a>
+<a href="#b5" aria-label="B5: Rahmengruppe, Vorschlag über dem Bett"><title>B5: Rahmengruppe, Vorschlag über dem Bett</title><rect class="mk b neu-ort" x="1401" y="738" width="46" height="34"/><rect class="mk-in b neu-ort" x="1405" y="742" width="38" height="26"/><text class="mk-t b neu-ort" x="1424" y="755.5">B5</text></a>
+<a href="#b6" aria-label="B6: Makramee vor dem linken Fensterflügel"><title>B6: Makramee vor dem linken Fensterflügel</title><rect class="mk b" x="874" y="625" width="46" height="34"/><rect class="mk-in b " x="878" y="629" width="38" height="26"/><text class="mk-t b " x="897" y="642.5">B6</text></a>
+</svg>
+</div>
+<figcaption>Schematisch nach dem Grundriss, Möbelgrössen und Plätze ca. Von innen gesehen liegt der feste Teil des Balkonfensters links, im Plan rechts.</figcaption>
+</figure>
+<details><summary>Wie gezeichnet?</summary><p class="small muted">Wände und Möbel wie im <a href="index.html#grundriss">Grundriss auf der Übersicht</a>, nach dem Bauplan nachgezeichnet und nicht vermessen. Plätze der Marker aus den Fotos abgeleitet. B1 und B2 stehen heute an derselben Wand am Boden bzw. auf der MALM, deshalb ohne grauen Marker. Der zweite Lavendel (P5) steht heute hinter T1.</p></details>
+</section>
+
+<section class="card" id="lautsprecher">
+<h2>Lautsprecher</h2>
+<p><strong>Kurzfazit:</strong> 4 Lautsprecher mit festem Platz: Küche, Wohnen, Schlafzimmer, Bad. Dazu die Soundbar im Wohnen und 2 Regallautsprecher im Büro. Alle bleiben, wo sie sind.</p>
+<table class="stapel" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" class=nr>Nr</th><th role="columnheader">Raum und Platz</th><th role="columnheader">Status</th><th role="columnheader">Strom</th><th role="columnheader">Hinweis</th></tr></thead><tbody role="rowgroup">
+<tr role="row" id="t1"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T1</text></svg><span class="sr">T1</span></td><th role="rowheader" scope="row" class="kopf">Küche: Lautsprecher (gross), weiss. <a href="kueche.html#arbeitsplatte">Arbeitsplatte</a> rechts neben der Spüle (<span class="nowrap">IMG_0778</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Strom"><div>Wandsteckdose direkt darüber (sehr wahrscheinlich). Dort steckte auch das Verlängerungskabel der Mikrowelle</div></td><td role="cell" data-l="Hinweis"><div>Hinten rechts, weg vom Spritzwasser</div></td></tr>
+<tr role="row" id="t2"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T2</text></svg><span class="sr">T2</span></td><th role="rowheader" scope="row" class="kopf">Wohnen: kleiner Lautsprecher, weiss. <a href="wohnen-eingang.html#esstisch">Esstisch</a>, hintere Ecke bei Wand und Sofa (<span class="nowrap">IMG_0802</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Strom"><div>Kabel geht zwischen Tisch und Sofa zum Boden; Steckdose auf den Fotos nicht zu sehen</div></td><td role="cell" data-l="Hinweis"><div>Ausnahme zur Regel «Tisch leer». Kabel am Tischbein führen</div></td></tr>
+<tr role="row" id="t3"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T3</text></svg><span class="sr">T3</span></td><th role="rowheader" scope="row" class="kopf">Schlafzimmer: kleiner Lautsprecher, schwarz. <a href="schlafzimmer.html#nachttisch">Nachttisch</a> hinten links (<span class="nowrap">IMG_0746</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Strom"><div>Steckdose über dem Nachttisch</div></td><td role="cell" data-l="Hinweis"><div>Kabel mit den Ladekabeln bündeln</div></td></tr>
+<tr role="row" id="t4"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T4</text></svg><span class="sr">T4</span></td><th role="rowheader" scope="row" class="kopf">Bad (Dusche/WC): kleiner Lautsprecher, weiss. Oben auf dem <a href="bad-wc.html#oberflaechen">Spiegelschrank</a>, rechts auf der Leuchtenleiste (<span class="nowrap">IMG_0811</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Strom"><div>Steckdose im Spiegelschrank (wahrscheinlich)</div></td><td role="cell" data-l="Hinweis"><div>Gegen Herunterfallen sichern, Kabel weg vom Scharnier (<span class="nowrap">IMG_0812</span>, <span class="nowrap">IMG_0813</span>), nach dem Duschen lüften</div></td></tr>
+<tr role="row" id="t5"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T5</text></svg><span class="sr">T5</span></td><th role="rowheader" scope="row" class="kopf">Wohnen: Soundbar auf dem <a href="wohnen-eingang.html#sideboard-tv">Sideboard</a> (<span class="nowrap">IMG_0796</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Strom"><div>Im Sideboard rechts</div></td><td role="cell" data-l="Hinweis"><div>Standfuss des neuen TV muss dazu passen (Checkliste dort)</div></td></tr>
+<tr role="row" id="t6"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><circle class="mk t" cx="0" cy="0" r="20"/><text class="mk-t t " x="0" y=".5">T6</text></svg><span class="sr">T6</span></td><th role="rowheader" scope="row" class="kopf">Büro: 2 Regallautsprecher, links und rechts vom Monitor auf dem <a href="buero.html#schreibtisch-oben">Schreibtisch</a> (<span class="nowrap">IMG_0767</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Strom"><div>Über den kleinen Verstärker auf dem Tisch</div></td><td role="cell" data-l="Hinweis"><div>Kabel bündeln</div></td></tr>
+</tbody></table>
+<div class="photos"><a href="bilder/IMG_0778.jpg"><img src="bilder/klein/IMG_0778.jpg" alt="Arbeitsplatte mit grossem Lautsprecher rechts neben der Spüle" loading="lazy"><span>IMG_0778</span></a><a href="bilder/IMG_0802.jpg"><img src="bilder/klein/IMG_0802.jpg" alt="Esstisch mit kleinem Lautsprecher in der hinteren Ecke" loading="lazy"><span>IMG_0802</span></a><a href="bilder/IMG_0746.jpg"><img src="bilder/klein/IMG_0746.jpg" alt="Nachttisch mit kleinem schwarzem Lautsprecher" loading="lazy"><span>IMG_0746</span></a><a href="bilder/IMG_0811.jpg"><img src="bilder/klein/IMG_0811.jpg" alt="Spiegelschrank mit kleinem Lautsprecher oben rechts" loading="lazy"><span>IMG_0811</span></a><a href="bilder/IMG_0796.jpg"><img src="bilder/klein/IMG_0796.jpg" alt="Soundbar auf dem Sideboard" loading="lazy"><span>IMG_0796</span></a><a href="bilder/IMG_0767.jpg"><img src="bilder/klein/IMG_0767.jpg" alt="Schreibtisch mit 2 Regallautsprechern" loading="lazy"><span>IMG_0767</span></a></div>
+</section>
+
+<section class="card" id="oberflaechen">
+<h2>Oberflächen</h2>
+<p><strong>Kurzfazit:</strong> Jede Fläche hat wenige feste Dinge, der Rest kommt weg. Den genauen Platz zeigt die Raumseite (Fläche antippen).</p>
+<table class="stapel ober" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Fläche</th><th role="columnheader">Bleibt</th><th role="columnheader">Muss weg</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="kueche.html#arbeitsplatte">Küche: Arbeitsplatte</a></th><td role="cell" data-l="Bleibt"><div>Kaffeemaschine, Messerblock, Wasserkocher, 1 Spülmittel, Lautsprecher</div></td><td role="cell" data-l="Muss weg"><div>Frischhaltedosen → Insel links oben. Pulverdose → Unterschrank rechts oben (Etikett vorher prüfen). Noppen- und Topfhandschuh → Insel rechts unten. Kunst-Lavendel → Insel. Flasche und Glas → Altglas</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="kueche.html#insel-oben">Küche: Insel</a></th><td role="cell" data-l="Bleibt"><div><em>Vorschlag:</em> Wandende: Küchenrolle und 2 Lavendel (Büroseite), Helfer-Ständer (Küchenseite). Freies Ende: leer oder höchstens 1 Gerät, dazu das Thermo-/Hygrometer. Kochfeld und Lüftungsgitter im Sockel immer frei</div></td><td role="cell" data-l="Muss weg"><div>Fotorahmen → Wand beim Schreibtisch. Untersetzer → Insel rechts unten. Obsthalter nur behalten, wenn benutzt</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="buero.html#malm-oben">Büro: MALM</a></th><td role="cell" data-l="Bleibt"><div>Drucker, Scanner, Drahtablage (= Posteingang)</div></td><td role="cell" data-l="Muss weg"><div>2 Bilder → aufhängen. Seegraskorb leeren → Garderobenbank. Klappmeter nach dem Messen → PAX links, untere Schublade</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="buero.html#schreibtisch-oben">Büro: Schreibtisch</a></th><td role="cell" data-l="Bleibt"><div>Monitor, Arbeitsgeräte, Regallautsprecher mit Verstärker, Tastatur, Maus, Matte, 1 Untersetzer</div></td><td role="cell" data-l="Muss weg"><div>Lose Kleinteile und Papiere. Kabel bündeln</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Büro: Dach des PAX rechts</th><td role="cell" data-l="Bleibt"><div>Nur die indirekte Leuchte</div></td><td role="cell" data-l="Muss weg"><div>Sonst nichts darauf stellen, auch keine Kartons</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="schlafzimmer.html#nachttisch">Schlafzimmer: Nachttisch</a></th><td role="cell" data-l="Bleibt"><div>Kleiner Lautsprecher, Thermo-/Hygrometer, Ladepuck</div></td><td role="cell" data-l="Muss weg"><div>Alles andere in die 3 Schubladen</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="schlafzimmer.html#kallax">Schlafzimmer: KALLAX</a></th><td role="cell" data-l="Bleibt"><div>Später der alte TV, sonst nichts</div></td><td role="cell" data-l="Muss weg"><div>Grünlilie, bevor der TV kommt <span class="badge offen">offen</span></div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="wohnen-eingang.html#sideboard-tv">Wohnen: Sideboard</a></th><td role="cell" data-l="Bleibt"><div>Soundbar und TV, sonst nichts</div></td><td role="cell" data-l="Muss weg" class="leer"><div>–</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Wohnen: Deckel der Saugroboter-Station</th><td role="cell" data-l="Bleibt"><div>Nichts, der Deckel muss aufgehen</div></td><td role="cell" data-l="Muss weg"><div>Pilzförmiges weisses Gerät, neuer Platz <span class="badge offen">offen</span></div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="wohnen-eingang.html#esstisch">Wohnen: Esstisch</a></th><td role="cell" data-l="Bleibt"><div>Vase, Tischsets, kleiner Lautsprecher</div></td><td role="cell" data-l="Muss weg"><div>Post → Drahtablage auf der MALM. Zeitungen → Altpapier. Schere → oberste MALM-Schublade. Karte → Fotorahmen. Untersetzer → Insel rechts unten. Flachpakete werden verbaut</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="wohnen-eingang.html#licht-deko">Wohnen: 2 Beistelltische</a></th><td role="cell" data-l="Bleibt"><div>Freie Ablage fürs Sofa</div></td><td role="cell" data-l="Muss weg"><div>Fernbedienungen → Sideboard links oben</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="wohnen-eingang.html#garderobe">Eingang: Garderobenbank</a></th><td role="cell" data-l="Bleibt"><div>Sitzfläche vorne frei. <em>Vorschlag:</em> rechts hinten der Seegraskorb als Ablage (Länge zuerst messen, sonst Schreibtisch)</div></td><td role="cell" data-l="Muss weg"><div>Kleines rundes Gerät → Seitenwand</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="bad-wc.html#oberflaechen">Bad: Waschtisch</a></th><td role="cell" data-l="Bleibt"><div>Seifenspender, Munddusche</div></td><td role="cell" data-l="Muss weg"><div>Alles andere in die Schubladen</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="bad-wc.html#oberflaechen">Bad: oben auf dem Spiegelschrank</a></th><td role="cell" data-l="Bleibt"><div>Kleiner Lautsprecher rechts, kleines weisses Teil links</div></td><td role="cell" data-l="Muss weg" class="leer"><div>–</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="bad-wc.html#oberflaechen">WR: Waschtisch</a></th><td role="cell" data-l="Bleibt"><div>Seifenspender</div></td><td role="cell" data-l="Muss weg" class="leer"><div>–</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="bad-wc.html#wr-abdeckplatte">WR: Abdeckplatte</a></th><td role="cell" data-l="Bleibt"><div>Leer (Faltfläche)</div></td><td role="cell" data-l="Muss weg"><div>Handstaubsauger → Wand mit Steckdose, Zubehör → Hochschrank. Vorräte → Hochschrank. Glasfläschchen mit Docht weg</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf"><a href="wohnen-eingang.html#balkon">Balkon</a></th><td role="cell" data-l="Bleibt"><div>2 graue Lounge-Sofas, Polster im Winter abdecken. Grastopf bis Frühling</div></td><td role="cell" data-l="Muss weg"><div>Karton weg. Leiter nicht vor den rechten Schiebeflügel stellen</div></td></tr>
+</tbody></table>
+<div class="photos"><a href="bilder/IMG_0778.jpg"><img src="bilder/klein/IMG_0778.jpg" alt="Arbeitsplatte heute" loading="lazy"><span>IMG_0778</span></a><a href="bilder/IMG_0804.jpg"><img src="bilder/klein/IMG_0804.jpg" alt="Kücheninsel heute, dahinter der Schreibtisch" loading="lazy"><span>IMG_0804</span></a><a href="bilder/IMG_0789.jpg"><img src="bilder/klein/IMG_0789.jpg" alt="MALM heute von oben" loading="lazy"><span>IMG_0789</span></a><a href="bilder/IMG_0802.jpg"><img src="bilder/klein/IMG_0802.jpg" alt="Esstisch heute" loading="lazy"><span>IMG_0802</span></a></div>
+</section>
+
+<section class="card" id="licht">
+<h2>Licht</h2>
+<p><strong>Kurzfazit:</strong> Alle Leuchten bleiben. Nur beim farbigen Licht hinter dem TV ist offen, ob es mit dem alten TV umzieht.</p>
+<table class="stapel" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" class=nr>Nr</th><th role="columnheader">Leuchte</th><th role="columnheader">Status</th><th role="columnheader">Hinweis</th></tr></thead><tbody role="rowgroup">
+<tr role="row" id="l1"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L1</text></svg><span class="sr">L1</span></td><th role="rowheader" scope="row" class="kopf">Küche: Deckenspots über Insel und Gang (<span class="nowrap">IMG_0804</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l2"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L2</text></svg><span class="sr">L2</span></td><th role="rowheader" scope="row" class="kopf">Eingang: Deckenspot vor der Wohnungstür (<span class="nowrap">IMG_0760</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l3"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L3</text></svg><span class="sr">L3</span></td><th role="rowheader" scope="row" class="kopf">Wohnen: Ring-Deckenlampe über Sofa und Tischrand (<span class="nowrap">IMG_0795</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l4"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L4</text></svg><span class="sr">L4</span></td><th role="rowheader" scope="row" class="kopf">Wohnen: Stehlampe mit 3 Spots, Ecke bei der TV-Wand (<span class="nowrap">IMG_0796</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l5"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L5</text></svg><span class="sr">L5</span></td><th role="rowheader" scope="row" class="kopf">Wohnen: farbiges Licht hinter dem TV (<span class="nowrap">IMG_0795</span>)</th><td role="cell" data-l="Status"><div><span class="badge offen">offen</span></div></td><td role="cell" data-l="Hinweis"><div>Klebt es am alten TV? Beim TV-Tausch klären</div></td></tr>
+<tr role="row" id="l6"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L6</text></svg><span class="sr">L6</span></td><th role="rowheader" scope="row" class="kopf">Büro: runde Deckenleuchte (<span class="nowrap">IMG_0786</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l7"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L7</text></svg><span class="sr">L7</span></td><th role="rowheader" scope="row" class="kopf">Büro: indirekte Leuchte auf dem PAX rechts, etwa mittig (<span class="nowrap">IMG_0788</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis"><div>Schrankdach frei lassen</div></td></tr>
+<tr role="row" id="l8"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L8</text></svg><span class="sr">L8</span></td><th role="rowheader" scope="row" class="kopf">Schlafzimmer: Deckenspots vor der PAX-Wand (<span class="nowrap">IMG_0746</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l9"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L9</text></svg><span class="sr">L9</span></td><th role="rowheader" scope="row" class="kopf">Schlafzimmer: Deckenleuchte mit Federschirm beim Bett (<span class="nowrap">IMG_0748</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis" class="leer"><div>–</div></td></tr>
+<tr role="row" id="l10"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L10</text></svg><span class="sr">L10</span></td><th role="rowheader" scope="row" class="kopf">Schlafzimmer: Stableuchte neben dem Kopfteil, Fensterseite (<span class="nowrap">IMG_0748</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis"><div>Daneben kommt der Luftreiniger hin (Vorschlag)</div></td></tr>
+<tr role="row" id="l11"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk l" x="-19" y="-18" width="38" height="36" rx="3"/><text class="mk-t l " x="0" y=".5">L11</text></svg><span class="sr">L11</span></td><th role="rowheader" scope="row" class="kopf">Bad: Leuchte über dem Spiegelschrank (<span class="nowrap">IMG_0811</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Hinweis"><div>Darauf steht rechts der kleine Lautsprecher (T4)</div></td></tr>
+</tbody></table>
+<p class="small">Thermostate und Lichtschalter neben den Türen überall frei lassen. Das pilzförmige weisse Gerät auf der Saugroboter-Station könnte auch eine Lampe sein (<a href="#offen">Frage 5</a>).</p>
+<div class="photos"><a href="bilder/IMG_0795.jpg"><img src="bilder/klein/IMG_0795.jpg" alt="Wohnzimmer mit Ring-Deckenlampe, Stehlampe und farbigem Licht hinter dem TV" loading="lazy"><span>IMG_0795</span></a><a href="bilder/IMG_0786.jpg"><img src="bilder/klein/IMG_0786.jpg" alt="Büro mit runder Deckenleuchte und Licht auf dem PAX" loading="lazy"><span>IMG_0786</span></a><a href="bilder/IMG_0748.jpg"><img src="bilder/klein/IMG_0748.jpg" alt="Schlafzimmer mit Federschirm und Stableuchte" loading="lazy"><span>IMG_0748</span></a><a href="bilder/IMG_0804.jpg"><img src="bilder/klein/IMG_0804.jpg" alt="Küche mit Deckenspots" loading="lazy"><span>IMG_0804</span></a></div>
+</section>
+
+<section class="card" id="pflanzen">
+<h2>Pflanzen</h2>
+<p><strong>Kurzfazit:</strong> Nur die Grünlilie muss sicher umziehen, sie steht dort, wo der alte TV hinkommt. Die 2 Kunst-Lavendel kommen zusammen.</p>
+<table class="stapel" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" class=nr>Nr</th><th role="columnheader">Pflanze</th><th role="columnheader">Status</th><th role="columnheader">Platz</th></tr></thead><tbody role="rowgroup">
+<tr role="row" id="p1"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P1</text></svg><span class="sr">P1</span></td><th role="rowheader" scope="row" class="kopf">Orangenbäumchen, Wohnen rechts vom Sideboard (<span class="nowrap">IMG_0796</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Türbereich und Steckdosen frei halten</div></td></tr>
+<tr role="row" id="p2"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P2</text></svg><span class="sr">P2</span></td><th role="rowheader" scope="row" class="kopf">Grosse Blattpflanze, Wohnen am freien Tischende (<span class="nowrap">IMG_0800</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Anderer möglicher Platz: vor dem linken, festen Fensterteil. Nie vor den rechten Schiebeflügel</div></td></tr>
+<tr role="row" id="p3"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P3</text></svg><span class="sr">P3</span></td><th role="rowheader" scope="row" class="kopf">Grünlilie, heute auf dem KALLAX (<span class="nowrap">IMG_0747</span>)</th><td role="cell" data-l="Status"><div><span class="badge offen">offen</span></div></td><td role="cell" data-l="Platz"><div>Muss weg, bevor der alte TV kommt. <em>Vorschlag:</em> Wohnen beim festen (linken) Teil des Balkonfensters, erhöht</div></td></tr>
+<tr role="row" id="p4"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P4</text></svg><span class="sr">P4</span></td><th role="rowheader" scope="row" class="kopf">Grosse Pflanze (vermutlich Geigenfeige), Büro in der Fensterecke (<span class="nowrap">IMG_0767</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Fensterflügel muss aufgehen. Einige Blätter sind braun: Giessen und Zugluft prüfen</div></td></tr>
+<tr role="row" id="p5"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P5</text></svg><span class="sr">P5</span></td><th role="rowheader" scope="row" class="kopf">2 Kunst-Lavendel, Küche. Heute einer auf der Insel, einer auf der Arbeitsplatte (<span class="nowrap">IMG_0778</span>, <span class="nowrap">IMG_0804</span>)</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">umstellen</span></div></td><td role="cell" data-l="Platz"><div><em>Vorschlag:</em> als Paar auf die Insel, Wandende, Büroseite</div></td></tr>
+<tr role="row" id="p6"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><path class="mk p" d="M-20 -20H2A18 18 0 0 1 20 -2V20H-2A18 18 0 0 1 -20 2Z"/><text class="mk-t p " x="0" y=".5">P6</text></svg><span class="sr">P6</span></td><th role="rowheader" scope="row" class="kopf">Topf mit Gras, Balkon (<span class="nowrap">IMG_0792</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Bis Frühling stehen lassen. Giesskanne im Winter hinein</div></td></tr>
+</tbody></table>
+<div class="photos"><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="Grünlilie auf dem KALLAX" loading="lazy"><span>IMG_0747</span></a><a href="bilder/IMG_0796.jpg"><img src="bilder/klein/IMG_0796.jpg" alt="Orangenbäumchen rechts vom Sideboard" loading="lazy"><span>IMG_0796</span></a><a href="bilder/IMG_0800.jpg"><img src="bilder/klein/IMG_0800.jpg" alt="Grosse Blattpflanze am freien Tischende" loading="lazy"><span>IMG_0800</span></a><a href="bilder/IMG_0767.jpg"><img src="bilder/klein/IMG_0767.jpg" alt="Grosse Pflanze in der Fensterecke im Büro" loading="lazy"><span>IMG_0767</span></a><a href="bilder/IMG_0792.jpg"><img src="bilder/klein/IMG_0792.jpg" alt="Balkonfenster, dahinter der Topf mit Gras" loading="lazy"><span>IMG_0792</span></a></div>
+</section>
+
+<section class="card" id="bilder">
+<h2>Bilder</h2>
+<p><strong>Kurzfazit:</strong> 5 Bilder bzw. Gruppen stehen heute angelehnt. Alle Plätze sind Vorschläge: zuerst bestätigen, dann bohren.</p>
+<table class="stapel" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader" class=nr>Nr</th><th role="columnheader">Bild</th><th role="columnheader">Status</th><th role="columnheader">Heute</th><th role="columnheader">Vorschlag</th></tr></thead><tbody role="rowgroup">
+<tr role="row" id="b1"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B1</text></svg><span class="sr">B1</span></td><th role="rowheader" scope="row" class="kopf">Hirsch mit Blumen</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">aufhängen</span></div></td><td role="cell" data-l="Heute"><div>Am Boden angelehnt, neben dem Schuhregal (<span class="nowrap">IMG_0802</span>)</div></td><td role="cell" data-l="Vorschlag"><div>Über der Stirnseite des <a href="wohnen-eingang.html#esstisch">Esstischs</a></div></td></tr>
+<tr role="row" id="b2"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B2</text></svg><span class="sr">B2</span></td><th role="rowheader" scope="row" class="kopf">Goldene Bäume</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">aufhängen</span></div></td><td role="cell" data-l="Heute"><div>Auf der MALM angelehnt (<span class="nowrap">IMG_0789</span>)</div></td><td role="cell" data-l="Vorschlag"><div>Dieselbe Wand, über der <a href="buero.html#malm-oben">MALM</a>. Nicht in die senkrechte Wandfuge bohren</div></td></tr>
+<tr role="row" id="b3"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B3</text></svg><span class="sr">B3</span></td><th role="rowheader" scope="row" class="kopf">Gerahmte Zeichnung</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">aufhängen</span></div></td><td role="cell" data-l="Heute"><div>Auf der MALM angelehnt (<span class="nowrap">IMG_0786</span>)</div></td><td role="cell" data-l="Vorschlag"><div>Wand über dem <a href="buero.html#schreibtisch-oben">Schreibtisch</a></div></td></tr>
+<tr role="row" id="b4"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B4</text></svg><span class="sr">B4</span></td><th role="rowheader" scope="row" class="kopf">Fotorahmen</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">aufhängen</span></div></td><td role="cell" data-l="Heute"><div>Auf der Kücheninsel, direkt am Kochfeld (<span class="nowrap">IMG_0804</span>)</div></td><td role="cell" data-l="Vorschlag"><div>Wand beim Schreibtisch, weg von Fett und Hitze</div></td></tr>
+<tr role="row" id="b5"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B5</text></svg><span class="sr">B5</span></td><th role="rowheader" scope="row" class="kopf">Rahmengruppe: 4 Rahmen sichtbar, evtl. mehr dahinter</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">aufhängen</span></div></td><td role="cell" data-l="Heute"><div>Am Boden zwischen Rudergerät und KALLAX (<span class="nowrap">IMG_0747</span>)</div></td><td role="cell" data-l="Vorschlag"><div>Als Gruppe über dem <a href="schlafzimmer.html#licht-deko">Bett</a>, leicht und fest verschraubt. Neben der Badtür höchstens 1–2 schmale</div></td></tr>
+<tr role="row" id="b6"><td role="cell" class="nr"><svg class="mini" viewBox="-25 -22 50 44" aria-hidden="true"><rect class="mk b" x="-23" y="-17" width="46" height="34"/><rect class="mk-in b " x="-19" y="-13" width="38" height="26"/><text class="mk-t b " x="0" y=".5">B6</text></svg><span class="sr">B6</span></td><th role="rowheader" scope="row" class="kopf">Makramee</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Heute"><div>Vor dem linken Fensterflügel zum Balkon (<span class="nowrap">IMG_0792</span>)</div></td><td role="cell" data-l="Vorschlag"><div>Bleibt, wenn der rechte Flügel frei dahinter schiebt: ausprobieren</div></td></tr>
+</tbody></table>
+<p class="small">Aufhängen am Schluss (<a href="index.html#schritt-9">Schritt 9</a>), solange die Leiter noch da ist. Frei bleiben: die Wand über dem KALLAX (alter TV), Gegensprechanlage, Schalter und Sicherungskasten.</p>
+<div class="photos"><a href="bilder/IMG_0802.jpg"><img src="bilder/klein/IMG_0802.jpg" alt="Bild Hirsch am Boden angelehnt" loading="lazy"><span>IMG_0802</span></a><a href="bilder/IMG_0786.jpg"><img src="bilder/klein/IMG_0786.jpg" alt="2 Bilder auf der MALM angelehnt" loading="lazy"><span>IMG_0786</span></a><a href="bilder/IMG_0747.jpg"><img src="bilder/klein/IMG_0747.jpg" alt="Rahmen am Boden neben dem KALLAX" loading="lazy"><span>IMG_0747</span></a><a href="bilder/IMG_0792.jpg"><img src="bilder/klein/IMG_0792.jpg" alt="Makramee vor dem linken Fensterflügel" loading="lazy"><span>IMG_0792</span></a></div>
+</section>
+
+<section class="card" id="geraete">
+<h2>Freistehende Geräte</h2>
+<p><strong>Kurzfazit:</strong> Umstellen: Luftreiniger und Handstaubsauger. Klären: Strom der Mikrowelle.</p>
+<table class="stapel ger" role="table"><thead role="rowgroup"><tr role="row"><th role="columnheader">Gerät</th><th role="columnheader">Status</th><th role="columnheader">Platz</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Kaffeemaschine, Wasserkocher</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div><a href="kueche.html#arbeitsplatte">Arbeitsplatte</a></div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Toaster (<span class="nowrap">IMG_0784</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Oberfach über dem Backofen. Bei häufiger Nutzung: Vorratsschrank unten (Vorschlag)</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Mikrowelle (<span class="nowrap">IMG_0784</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>In der Nische über dem Backofen. <span class="badge offen">offen</span> Woran hängt sie? Das Verlängerungskabel lag quer am Boden (<span class="nowrap">IMG_0778</span>), auf späteren Fotos nicht mehr</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Drucker, Scanner (<span class="nowrap">IMG_0789</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div><a href="buero.html#malm-oben">MALM oben</a>. Der weisse Mehrfachstecker bleibt vorläufig nur für diese zwei, nichts weiter einstecken</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Luftreiniger (<span class="nowrap">IMG_0797</span>)</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">umstellen</span></div></td><td role="cell" data-l="Platz"><div>Vom Rudersitz → <em>Vorschlag:</em> Boden an der Kopfwand neben der Stableuchte. Ca. 30 cm Platz messen, ausserhalb der Fensterflügel</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Rudergerät (<span class="nowrap">IMG_0797</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div><a href="schlafzimmer.html#raumskizze">Schlafzimmer</a>, vor dem Fenster</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Saugroboter-Station (<span class="nowrap">IMG_0795</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Links vom <a href="wohnen-eingang.html#sideboard-tv">Sideboard</a>. Prüfen, ob der neue TV über die Station ragt</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Handstaubsauger (<span class="nowrap">IMG_0764</span>)</th><td role="cell" data-l="Status"><div><span class="badge umgesetzt">umstellen</span></div></td><td role="cell" data-l="Platz"><div>Von der Abdeckplatte im WR → <em>Vorschlag:</em> Wand mit Steckdose, Zubehör in den <a href="bad-wc.html#wr-hochschrank">Hochschrank</a></div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">2 Thermo-/Hygrometer</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Nachttisch (<span class="nowrap">IMG_0746</span>) und freies Inselende, Büroseite (<span class="nowrap">IMG_0804</span>)</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Munddusche (<span class="nowrap">IMG_0811</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div><a href="bad-wc.html#oberflaechen">Waschtisch im Bad</a></div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Personenwaage, wahrscheinlich (<span class="nowrap">IMG_0746</span>)</th><td role="cell" data-l="Status"><div><span class="badge vorhanden">bleibt</span></div></td><td role="cell" data-l="Platz"><div>Bad, hinter der Tür, ausserhalb des Türschwenks</div></td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="kopf">Kleine weisse Geräte und das pilzförmige Gerät</th><td role="cell" data-l="Status"><div><span class="badge offen">offen</span></div></td><td role="cell" data-l="Platz"><div>Zuerst klären, was es ist (<a href="#offen">Frage 5</a>)</div></td></tr>
+</tbody></table>
+<div class="photos"><a href="bilder/IMG_0784.jpg"><img src="bilder/klein/IMG_0784.jpg" alt="Mikrowelle und Oberfach mit Toaster" loading="lazy"><span>IMG_0784</span></a><a href="bilder/IMG_0789.jpg"><img src="bilder/klein/IMG_0789.jpg" alt="Drucker und Scanner auf der MALM" loading="lazy"><span>IMG_0789</span></a><a href="bilder/IMG_0797.jpg"><img src="bilder/klein/IMG_0797.jpg" alt="Rudergerät mit Luftreiniger vor dem Fenster" loading="lazy"><span>IMG_0797</span></a><a href="bilder/IMG_0764.jpg"><img src="bilder/klein/IMG_0764.jpg" alt="Abdeckplatte im WR mit Handstaubsauger" loading="lazy"><span>IMG_0764</span></a></div>
+</section>
+
+<section class="card" id="offen">
+<h2>Offene Fragen</h2>
+<p><strong>Kurzfazit:</strong> 8 Punkte, die nur vor Ort oder von den Bewohnern beantwortet werden können.</p>
+<ol class="fragen">
+<li>Wohin kommt die Grünlilie, wenn der alte TV aufs KALLAX zieht? Vorschlag: Wohnen, linker Fensterteil.</li>
+<li>Bilder: Stimmen die Plätze, und darf gebohrt werden? (Hirsch: Esstisch; goldene Bäume: MALM; Zeichnung und Fotorahmen: Schreibtisch; Rahmengruppe: Bett)</li>
+<li>Freies Inselende: leer oder ein festes Gerät?</li>
+<li>Gibt es in der Garderobe wirklich keinen geschlossenen Schrankteil?</li>
+<li>Was sind die kleinen weissen Geräte (Esstisch, Beistelltisch, über der Gegensprechanlage, Spiegelschrank, Garderobenbank, WR-Tür) und das pilzförmige Gerät auf der Saugroboter-Station?</li>
+<li>Wo steht der Router?</li>
+<li>Klebt das farbige Licht am alten TV?</li>
+<li>Wunsch nach Neuem (Teppich, Leselampe, zweiter Nachttisch)? Ohne Wunsch kein Kauf.</li>
+</ol>
+<p><a class="weiter" href="index.html#offen">Alle offenen Punkte der Wohnung →</a></p>
+</section>
+<footer class="page-foot">Stand Dezember 2026 · Plätze aus Fotos abgeleitet, Masse mit «ca.» sind geschätzt, nicht gemessen.</footer>
+</main>
+<script>
+(function(){
+  var n=document.querySelector('.topnav'),c=n&&n.querySelector('[aria-current="page"]');
+  if(c&&n.scrollWidth>n.clientWidth)n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2;
+  document.querySelectorAll('ul.check[data-key]').forEach(function(ul){
+    var K=ul.getAttribute('data-key'),st={};
+    try{st=JSON.parse(localStorage.getItem(K)||'{}')||{};}catch(e){}
+    ul.querySelectorAll('input[type=checkbox]').forEach(function(b,i){
+      b.checked=!!st[i];
+      b.addEventListener('change',function(){st[i]=b.checked;try{localStorage.setItem(K,JSON.stringify(st));}catch(e){}});
+    });
+  });
+  document.querySelectorAll('.photos').forEach(function(p){
+    function u(){p.classList.toggle('kann-wischen',p.scrollWidth>p.clientWidth+1);p.classList.toggle('am-ende',p.scrollLeft+p.clientWidth>=p.scrollWidth-2);}
+    u();p.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);
+    p.querySelectorAll('img').forEach(function(i){i.addEventListener('load',u);});
+  });
+  addEventListener('beforeprint',function(){document.querySelectorAll('details:not([open])').forEach(function(d){d.open=true;});});
+})();
+</script>
+</body>
+</html>
