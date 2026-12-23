@@ -11,6 +11,7 @@
   /* Statusfarben (in HTML und SVG gleich verwenden) */
   --neu: #2e7d32;        /* neu gekauft */
   --neu-bg: #e3f1e4;
+  --neu-text: #256b29;   /* Grün für Schrift auf --neu-bg: genug Kontrast */
   --umgesetzt: #1565c0;  /* vorhandenes Teil, wird umgesetzt */
   --umgesetzt-bg: #e2ecf8;
   --vorhanden: #8c8c8c;  /* vorhanden, bleibt */
@@ -29,6 +30,7 @@
 
   --radius: 12px;
   --gap: 14px;
+  --nav-h: 57px;         /* Höhe der festen Navigation */
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -52,7 +54,6 @@ main {
 }
 
 /* Sprungziele nicht unter der festen Navigation verstecken */
-:root { --nav-h: 57px; }
 [id] { scroll-margin-top: calc(var(--nav-h) + 11px); }
 
 /* Sichtbarer Tastatur-Fokus */
@@ -211,7 +212,7 @@ a.tile .ids { font-size: 12px; color: var(--muted); }
   white-space: nowrap;
 }
 td .badge { white-space: normal; line-height: 1.2; }
-.badge.neu      { color: var(--neu);       background: var(--neu-bg); }
+.badge.neu      { color: var(--neu-text);  background: var(--neu-bg); }
 .badge.umgesetzt { color: var(--umgesetzt); background: var(--umgesetzt-bg); }
 .badge.vorhanden { color: #555;             background: var(--vorhanden-bg); }
 .badge.raus      { color: var(--raus);      background: var(--raus-bg); }
@@ -232,7 +233,6 @@ td .badge { white-space: normal; line-height: 1.2; }
 .callout ul { margin: 6px 0 0; padding-left: 20px; }
 .callout li { margin: 4px 0; }
 .callout h2 { margin: 0 0 6px; font-size: 1.1rem; }
-.callout h3 { margin: 10px 0 4px; font-size: 1rem; }
 
 /* Aufgabenlisten: «Messen: …», «Prüfen: …» */
 ul.todo { margin: 6px 0 4px; padding-left: 20px; }
@@ -288,7 +288,7 @@ dl.glossar dd, dl.begriffe dd, details.begriffe dd { margin: 2px 0 0; }
 
 /* ---------- Tabellen (kurz, handytauglich) ---------- */
 
-.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
 
 table {
   width: 100%;
@@ -311,7 +311,6 @@ tr.is-raus td         { color: var(--raus); }
 tr.is-offen td.nr     { color: var(--offen-text); }
 table.kompakt { font-size: 14px; }
 table.kompakt th, table.kompakt td { padding: 6px 5px; }
-.table-wrap { overflow-y: hidden; }
 .table-wrap td a { padding-block: 14px; }   /* Trefferfläche ca. 44 px (inline, Layout unverändert) */
 .h-zeile { font-size: 13px; color: var(--muted); white-space: nowrap; }
 @media (max-width: 480px) {
@@ -361,7 +360,10 @@ figure.drawing figcaption {
   .topnav { position: static; }
   [id] { scroll-margin-top: 8px; }
 }
-/* Wisch-Container für breite Zeichnungen. min-width der SVG setzt jede Seite selbst. */
+/* Grundriss (Übersicht und Geräte-Plan): unter 1000 px seitlich wischen statt winzig */
+figure.drawing .plan-scroll svg { min-width: 960px; max-height: none; }
+@media (min-width: 1000px) { figure.drawing .plan-scroll svg { min-width: 0; } }
+/* Wisch-Container für breite Zeichnungen. min-width der übrigen SVG setzt jede Seite selbst. */
 .plan-scroll, .flow-scroll, .scroll-x, div.wisch { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 /* Fade am Rand, nur dort, wo wirklich gewischt wird. Das Padding sorgt dafür, dass am Ende nichts verdeckt bleibt. */
 @media (max-width: 999px) { .plan-scroll { padding-right: 28px; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px); mask-image: linear-gradient(to left, transparent 0, #000 28px); } }
@@ -370,8 +372,9 @@ figure.drawing figcaption {
   .flow-scroll, .scroll-x { padding-right: 28px; -webkit-mask-image: linear-gradient(to left, transparent 0, #000 28px); mask-image: linear-gradient(to left, transparent 0, #000 28px); }
   .scroll-x.von-rechts { padding-right: 0; padding-left: 28px; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px); mask-image: linear-gradient(to right, transparent 0, #000 28px); }
 }
-/* Hinweis ÜBER der Zeichnung; jede Seite blendet ihn ab ihrem Breakpoint aus */
+/* Hinweis ÜBER der Zeichnung; ab 1000 px weg, mit kleinerem Breakpoint blendet ihn die Seite selbst aus */
 .wisch-hinweis { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+@media (min-width: 1000px) { .wisch-hinweis { display: none; } }
 
 /* SVG-Bausteine. Einheit im viewBox: 1 = 1 cm. */
 svg { font-family: var(--font); }
@@ -386,7 +389,6 @@ svg .schublade.neu { fill: var(--neu-bg); stroke: var(--neu); stroke-width: 1; }
 svg .korb        { fill: url(#korb-muster); stroke: var(--vorhanden); stroke-width: 0.8; }
 svg .korb.umgesetzt { stroke: var(--umgesetzt); stroke-width: 1.1; }
 svg .stange      { stroke: #555; stroke-width: 1.6; stroke-linecap: round; }
-svg .stange.umgesetzt { stroke: var(--umgesetzt); }
 svg .raus        { fill: none; stroke: var(--raus); stroke-width: 1; stroke-dasharray: 3 2; }
 svg .scharnier   { fill: #9aa0a6; stroke: #5f6368; stroke-width: 0.4; }
 svg .scharnier-zone { fill: var(--raus); opacity: 0.10; }
@@ -402,10 +404,16 @@ svg .nr-text     { font-size: 4.2px; font-weight: 700; fill: #fff; text-anchor: 
 svg .lbl         { font-size: 4.2px; fill: var(--ink); }
 svg .lbl-klein   { font-size: 3.4px; fill: var(--muted); }
 svg .lbl-fett    { font-size: 4.6px; font-weight: 700; fill: var(--ink); }
+svg .lbl-offen   { fill: var(--offen-text); font-weight: 600; }   /* nach .lbl und .lbl-klein, sonst gewinnt deren Farbe */
 svg .tuer        { fill: var(--graugruen); stroke: #5d6b5c; stroke-width: 0.8; }
-svg .tuer.weiss  { fill: var(--weiss); stroke: var(--korpus-linie); }
 svg .spiegel     { fill: #dfe8ee; stroke: #7d8f9b; stroke-width: 0.8; }
 svg a:hover .korpus, svg a:focus .korpus { stroke: var(--umgesetzt); stroke-width: 2; }
+
+/* Grundriss: gleiche Bausteine auf der Übersicht und im Geräte-Plan */
+.gr-wand { fill: #3a3a3a; }
+.gr-raum, .gr-luecke { fill: #fff; }
+.gr-zone { stroke: #b9b5ab; stroke-width: 2; stroke-dasharray: 8 6; fill: none; }
+.gr-name { font-size: 24px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
 
 /* ---------- Fotos ---------- */
 
@@ -429,7 +437,7 @@ svg a:hover .korpus, svg a:focus .korpus { stroke: var(--umgesetzt); stroke-widt
 }
 .photos span { display: block; font-size: 12px; margin-top: 3px; text-align: center; }
 @media (min-width: 700px) { .photos img { height: 200px; } .photos span { font-size: 13px; } }
-/* Pfeil-Plakette, solange weitere Fotos folgen (Klassen setzt das Inline-Skript) */
+/* Pfeil-Plakette, solange weitere Fotos folgen (Klassen setzt seite.js) */
 .photos.kann-wischen::after {
   content: "›"; position: sticky; right: 0; align-self: center; flex: 0 0 32px; height: 32px;
   margin-left: -40px; margin-bottom: 18px; display: grid; place-items: center; border-radius: 50%;
@@ -466,15 +474,20 @@ footer.page-foot {
 @media print {
   body { background: #fff; }
   .topnav, .toc { display: none; }
-  .card, figure.drawing { break-inside: avoid; }
+  /* Karten dürfen umbrechen, sonst bleiben halbe Seiten leer */
+  figure.drawing, tr, li, .callout { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  /* Farbflächen auch ohne «Hintergrundgrafiken» drucken, passend zu den Zeichnungen */
+  .badge, .swatch, .nr-bsp { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* Wisch-Container: im Druck ganze Zeichnung zeigen */
-  .wisch, .plan-scroll, .flow-scroll, .scroll-x, figure.drawing.breit { overflow: visible !important; }
+  .plan-scroll, .flow-scroll, .scroll-x, div.wisch { overflow: visible !important; padding-left: 0; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+  figure.drawing.breit { overflow: visible !important; }
   figure.drawing svg, .plan-scroll svg, .flow-scroll svg, .scroll-x svg, .wisch svg { min-width: 0 !important; }
+  figure.drawing svg { max-height: 150mm !important; }
   .photos { flex-wrap: wrap; overflow: visible; }
   .photos img { height: 90px; }
   a { color: inherit; }
   .wisch-hinweis { display: none; }
-  .plan-scroll, .flow-scroll, .scroll-x, div.wisch { padding-left: 0; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
   .photos::after, .photos.kann-wischen::after { display: none; }
   [id] { scroll-margin-top: 0; }
 }
